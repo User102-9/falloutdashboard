@@ -346,8 +346,8 @@
             </div>
             <h3>Beaming Methods</h3>
             <div class="method-url">beamingmethods.lovable.app</div>
-            <p>Open the paid methods site — loads inside the full-screen viewer.</p>
-            <button type="button" class="method-btn" data-open-url="https://beamingmethods.lovable.app/" data-preview-url="https://beamingmethods.lovable.app/" data-open-title="Beaming Methods">Open Site</button>
+            <p>Open the paid methods site — opens in a new tab.</p>
+            <button type="button" class="method-btn" data-open-url="https://beamingmethods.lovable.app/" data-open-title="Beaming Methods">Open Site</button>
           </div>
         </div>
       </div>
@@ -360,12 +360,10 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
             </div>
             <h3>Fallout Tools</h3>
-            <p>Open the Fallout Tools dashboard on airo.ai — opens a sign-in popup first, then loads inside the viewer.</p>
+            <p>Open the Fallout Tools dashboard on airo.ai — opens in a new tab (sign in there if prompted).</p>
             <button type="button" class="tools-btn-hero" id="toolsBtn"
               data-open-url="https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6VXV3MG1aeGFnOU43"
-              data-preview-url="https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6VXV3MG1aeGFnOU43"
-              data-open-title="Fallout Tools"
-              data-popup-auth="true">Open Tools</button>
+              data-open-title="Fallout Tools">Open Tools</button>
           </div>
         </div>
       </div>
@@ -457,7 +455,7 @@
 
 <div class="auth-banner" id="authBanner">
   <span id="authBannerText">Waiting for Discord authorization...</span>
-  <button type="button" class="auth-banner-btn" id="authPreviewBtn">Preview site</button>
+  <button type="button" class="auth-banner-btn" id="authPreviewBtn">Open site now</button>
   <button type="button" class="auth-banner-btn" id="authCancelBtn">Cancel</button>
 </div>
 
@@ -869,7 +867,7 @@
     return hashAccent(site.name || 'site');
   }
 
-  /* ============ EMBED OVERLAY ============ */
+  /* ============ EMBED OVERLAY (kept, but nothing opens in-page anymore) ============ */
   const embedOverlay = document.getElementById('embedOverlay');
   const embedIframe = document.getElementById('embedIframe');
   const embedTitle = document.getElementById('embedTitle');
@@ -908,31 +906,39 @@
   const authPreviewBtn = document.getElementById('authPreviewBtn');
   const authCancelBtn = document.getElementById('authCancelBtn');
 
-  /* ============ DISCORD DIRECT AUTH POPUP (Hooked Sites) ============ */
+  /* ============ DISCORD AUTH POPUP (Hooked Sites) ============
+     Flow: Discord OAuth popup -> when it closes -> open the site in a NEW TAB */
   let discordAuthPopup = null, discordAuthPoll = null, discordPending = null;
 
-  function finishDiscordAuth(openPreview){
+  function finishDiscordAuth(openSite){
     clearInterval(discordAuthPoll); discordAuthPoll = null;
     authBanner.classList.remove('active');
     if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
     discordAuthPopup = null;
-    if (openPreview && discordPending) openEmbed(discordPending.url, discordPending.title);
+    if (openSite && discordPending) {
+      // Open the site in a new tab (user gesture if triggered by the banner button)
+      window.open(discordPending.url, '_blank', 'noopener');
+    }
     discordPending = null;
   }
 
-  function openDiscordAuthPopup(url, previewUrl, title){
+  function openDiscordAuthPopup(url, siteUrl, title){
     if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
     clearInterval(discordAuthPoll);
     const w = 620, h = 780;
     const left = Math.max(0, (window.screen.width - w) / 2);
     const top = Math.max(0, (window.screen.height - h) / 2);
     const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
-    if (!popup) { openEmbed(previewUrl, title); return; }
+    if (!popup) {
+      // Popup blocked -> just go straight to the site in a new tab
+      window.open(siteUrl, '_blank', 'noopener');
+      return;
+    }
     discordAuthPopup = popup;
-    discordPending = { url: previewUrl, title };
+    discordPending = { url: siteUrl, title };
 
     authBannerText.textContent = 'Waiting for Discord authorization...';
-    authPreviewBtn.textContent = 'Preview site';
+    authPreviewBtn.textContent = 'Open site now';
     authCancelBtn.textContent = 'Cancel';
     authPreviewBtn.onclick = () => finishDiscordAuth(true);
     authCancelBtn.onclick = () => finishDiscordAuth(false);
@@ -943,81 +949,33 @@
     }, 400);
   }
 
-  /* ============ SITE POPUP AUTH (airo.ai / Tools) ============ */
-  let siteAuthPopup = null, siteAuthPoll = null, siteAuthTarget = null;
-
-  function finishSiteAuth(loadEmbed){
-    clearInterval(siteAuthPoll); siteAuthPoll = null;
-    authBanner.classList.remove('active');
-    if (siteAuthPopup && !siteAuthPopup.closed) { try { siteAuthPopup.close(); } catch{} }
-    siteAuthPopup = null;
-    if (loadEmbed && siteAuthTarget) openEmbed(siteAuthTarget.url, siteAuthTarget.title);
-    siteAuthTarget = null;
-  }
-
-  function openSiteAuthPopup(url, title){
-    if (siteAuthPopup && !siteAuthPopup.closed) { try { siteAuthPopup.close(); } catch{} }
-    clearInterval(siteAuthPoll);
-    const w = 620, h = 780;
-    const left = Math.max(0, (window.screen.width - w) / 2);
-    const top = Math.max(0, (window.screen.height - h) / 2);
-    const popup = window.open(url, 'SiteAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
-    if (!popup) { window.open(url, '_blank', 'noopener'); return; }
-    siteAuthPopup = popup;
-    siteAuthTarget = { url, title };
-
-    authBannerText.textContent = 'Sign in inside the popup, then close it to load the site';
-    authPreviewBtn.textContent = 'Load site now';
-    authCancelBtn.textContent = 'Cancel';
-    authPreviewBtn.onclick = () => finishSiteAuth(true);
-    authCancelBtn.onclick = () => finishSiteAuth(false);
-    authBanner.classList.add('active');
-
-    siteAuthPoll = setInterval(() => {
-      if (!siteAuthPopup || siteAuthPopup.closed) finishSiteAuth(true);
-    }, 500);
-  }
-
-  /* ============ UNIFIED OPEN HANDLER ============ */
+  /* ============ UNIFIED OPEN HANDLER ============
+     EVERYTHING opens in a new tab.
+     Hooked sites (Discord OAuth URLs) do the Discord popup auth FIRST,
+     then open the site in a new tab. Everything else opens directly. */
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-url]');
     if (!btn) return;
     const url = btn.dataset.openUrl;
-    const previewUrl = btn.dataset.previewUrl || url;
+    const siteUrl = btn.dataset.previewUrl || url;
     const title = btn.dataset.openTitle || 'View';
-    const popupAuth = btn.dataset.popupAuth === 'true';
     if (!url || btn.dataset.busy === '1') return;
     const original = btn.textContent;
 
-    if (isMobileView()) {
-      window.open(url, '_blank', 'noopener');
-      btn.textContent = 'Opened';
-      setTimeout(() => btn.textContent = original, 1100);
-      return;
-    }
-
-    // Site needs its own popup auth (e.g. airo.ai redirects to Discord)
-    if (popupAuth) {
-      btn.disabled = true; btn.textContent = 'Opening...';
-      openSiteAuthPopup(url, title);
-      setTimeout(() => { btn.disabled = false; btn.textContent = original; }, 900);
-      return;
-    }
-
-    // Direct Discord OAuth link (Hooked Sites)
+    // Hooked site -> Discord popup auth, then new tab
     if (isDiscordAuthUrl(url)) {
       btn.disabled = true; btn.textContent = 'Opening...';
-      openDiscordAuthPopup(url, previewUrl, title);
+      openDiscordAuthPopup(url, siteUrl, title);
       setTimeout(() => { btn.disabled = false; btn.textContent = original; }, 900);
       return;
     }
 
-    // Normal embeddable site
-    btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Connecting...';
+    // Everything else -> straight to a new tab
+    btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Opening...';
+    window.open(url, '_blank', 'noopener');
     setTimeout(() => {
-      openEmbed(url, title);
       btn.disabled = false; btn.textContent = original; btn.dataset.busy = '0';
-    }, 450);
+    }, 700);
   });
 
   /* ============ RENDER SITES ============ */
@@ -1093,7 +1051,7 @@
 
   backBtn.addEventListener('click', () => {
     clearTimers(); busy = false;
-    finishDiscordAuth(false); finishSiteAuth(false); closeEmbed();
+    finishDiscordAuth(false); closeEmbed();
     atomOverlay.classList.remove('active');
     enterBtn.disabled = false; enterBtn.classList.remove('pressed');
     enterLabel.textContent = 'Enter Dashboard';
