@@ -6,14 +6,72 @@
 <title>Fallout Beaming Dashboard</title>
 <style>
   :root {
-    --bg:#fff; --ink:#141414; --muted:#555; --accent:#5b6cff; --accent-hover:#4a5ae8;
-    --line:rgba(20,20,20,.22); --panel:rgba(255,255,255,.74); --card:rgba(255,255,255,.9);
-    --orbit:rgba(20,20,20,.55); --shutter:#fff;
+    --bg:#eef5f7;
+    --ink:#141a19;
+    --muted:#4f625f;
+    --accent:#5b6cff;
+    --accent-hover:#4a5ae8;
+    --line:rgba(20,26,25,.20);
+    --panel:rgba(255,255,255,.82);
+    --card:rgba(255,255,255,.88);
+    --card-solid:#f7fbfc;
+    --panel-solid:rgba(255,255,255,.72);
+    --head-bg:rgba(255,255,255,.78);
+    --footer-bg:rgba(255,255,255,.84);
+    --glass-border:rgba(20,26,25,.16);
+    --search-bg:rgba(255,255,255,.94);
+    --search-text:#141a19;
+    --input-bg:#ffffff;
+    --input-text:#141a19;
+    --orbit:rgba(20,26,25,.55);
+    --shutter:#eef5f7;
+    --rain-bg-1:#e6f3f6;
+    --rain-bg-2:#f6fbfc;
+    --rain-bg-3:#cfe4ea;
+    --rain-streak-a:rgba(58,104,120,0);
+    --rain-streak-b:rgba(58,104,120,.42);
+    --rain-streak-c:rgba(22,54,68,.72);
+    --rain-scrim:linear-gradient(180deg, rgba(244,251,252,.28), rgba(206,230,236,.46));
+    --hover-border:#3f6f7a;
+    --dash-base:#eef5f7;
+    --swatch-bg:#ffffff;
+    --switch-off:rgba(20,26,25,.25);
+    --switch-thumb:#ffffff;
+    --range-track:rgba(20,26,25,.22);
+    --seg-border:rgba(20,26,25,.22);
   }
   body.dark {
-    --bg:#0d0d10; --ink:#f2f2f4; --muted:#9a9aa6; --line:rgba(255,255,255,.20);
-    --panel:rgba(20,20,24,.8); --card:rgba(26,26,32,.92); --orbit:rgba(255,255,255,.55);
+    --bg:#0d0d10;
+    --ink:#f2f2f4;
+    --muted:#b7d1c8;
+    --line:rgba(255,255,255,.20);
+    --panel:rgba(20,20,24,.8);
+    --card:rgba(26,26,32,.92);
+    --card-solid:#071d17;
+    --panel-solid:rgba(4,16,14,.50);
+    --head-bg:rgba(3,12,10,.64);
+    --footer-bg:rgba(4,16,12,.78);
+    --glass-border:rgba(255,255,255,.18);
+    --search-bg:rgba(0,0,0,.38);
+    --search-text:#ffffff;
+    --input-bg:rgba(0,0,0,.35);
+    --input-text:#ffffff;
+    --orbit:rgba(255,255,255,.55);
     --shutter:#0d0d10;
+    --rain-bg-1:#09211d;
+    --rain-bg-2:#051411;
+    --rain-bg-3:#030b0a;
+    --rain-streak-a:rgba(190,245,255,0);
+    --rain-streak-b:rgba(190,245,255,.55);
+    --rain-streak-c:rgba(235,255,255,.95);
+    --rain-scrim:linear-gradient(180deg, rgba(4,18,16,.28), rgba(2,10,9,.56));
+    --hover-border:#7ee8d0;
+    --dash-base:#04100e;
+    --swatch-bg:#0d0d10;
+    --switch-off:rgba(255,255,255,.25);
+    --switch-thumb:#ffffff;
+    --range-track:rgba(255,255,255,.28);
+    --seg-border:rgba(255,255,255,.25);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;background:var(--bg);font-family:"Courier New",Courier,monospace;color:var(--ink);overflow:hidden;transition:background .3s,color .3s}
@@ -73,7 +131,7 @@
   @keyframes o2{from{transform:rotate(60deg)}to{transform:rotate(-300deg)}}
   @keyframes o3{from{transform:rotate(120deg)}to{transform:rotate(480deg)}}
 
-  .dashboard{position:fixed;inset:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}
+  .dashboard{position:fixed;inset:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden;background:var(--dash-base)}
   .dashboard.visible{opacity:1;pointer-events:auto}
   .shutter{position:absolute;left:0;right:0;height:50%;background:var(--shutter);z-index:5;pointer-events:none;transition:background .3s}
   .shutter-top{top:0;border-bottom:1px solid var(--ink);transform:translateY(-100%)}
@@ -82,20 +140,21 @@
   .dashboard.visible .shutter-bottom{animation:sBot 1.5s cubic-bezier(.7,0,.3,1) forwards}
   @keyframes sTop{0%{transform:translateY(-100%)}30%{transform:translateY(0)}50%{transform:translateY(0)}100%{transform:translateY(-100%)}}
   @keyframes sBot{0%{transform:translateY(100%)}30%{transform:translateY(0)}50%{transform:translateY(0)}100%{transform:translateY(100%)}}
-  .dash-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleY(.15);opacity:0;text-align:center;z-index:3;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.15),top .65s cubic-bezier(.2,.8,.2,1)}
+  .dash-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleY(.15);opacity:0;text-align:center;z-index:6;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.15),top .65s cubic-bezier(.2,.8,.2,1)}
   .dashboard.visible .dash-title{opacity:1;transform:translate(-50%,-50%) scaleY(1);transition-delay:.65s,.65s,0s}
   .dashboard.settled .dash-title{top:18px;transform:translate(-50%,0) scaleY(1);transition-delay:0s,0s,0s}
-  .dash-title h1{font-size:clamp(20px,3.4vw,36px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-  .dash-title .rule{width:100px;margin:8px auto 0}
+  .dash-title h1{font-size:clamp(20px,3.4vw,36px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink);text-shadow:0 2px 12px rgba(0,0,0,.22)}
+  body.dark .dash-title h1{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .dash-title .rule{width:100px;margin:8px auto 0;background:var(--ink)}
 
-  /* Full background inside dashboard behind everything */
+  /* FULL DASHBOARD SPEEDING RAIN BACKGROUND */
   .dash-full-bg{
     position:absolute;
     inset:0;
     z-index:0;
     pointer-events:none;
     overflow:hidden;
-    opacity:.85;
+    background:var(--rain-bg-2);
   }
 
   .dash-inner{position:absolute;inset:0;z-index:3;padding:86px 32px 50px;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .45s ease .05s}
@@ -104,7 +163,7 @@
   .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
   .tab{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);font:inherit;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .2s}
   .tab:hover{border-color:var(--ink);transform:translateY(-1px)}
-  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
   .panels{flex:1;min-height:0;display:flex}
   .panel{
@@ -113,69 +172,51 @@
     min-height:0;
     display:none;
     flex-direction:column;
-    border:1px solid var(--line);
+    border:1px solid var(--glass-border);
     border-radius:14px;
-    background:rgba(6,22,17,.58);
+    background:var(--panel-solid);
     backdrop-filter:blur(8px);
     overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,.28);
-    transition:background .3s;
-  }
-  body:not(.dark) .panel{
-    background:rgba(8,28,22,.52);
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
   }
   .panel.active{display:flex;animation:panelIn .35s ease}
   @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  .panel-head{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.16);flex-wrap:wrap;background:rgba(4,16,12,.55);color:#f2f7f5}
-  .panel-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f2f7f5}
-  .count{font-size:9px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);color:#b7d1c8;text-transform:uppercase}
-  .search{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);font:inherit;font-size:10px;color:#fff;outline:none;width:210px;transition:all .2s}
-  .search::placeholder{color:#a9c5bc}
-  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.28)}
+  .panel-head{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--glass-border);flex-wrap:wrap;background:var(--head-bg)}
+  .panel-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+  .count{font-size:9px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;background:rgba(128,128,128,.22);color:var(--muted);text-transform:uppercase}
+  .search{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid var(--glass-border);background:var(--search-bg);font:inherit;font-size:10px;color:var(--search-text);outline:none;width:210px;transition:all .2s}
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.25)}
 
   .panel-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
   .panel-body.sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .panel-body::-webkit-scrollbar{width:6px}
-  .panel-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:999px}
+  .panel-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
 
-  .empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-size:10px;letter-spacing:.14em;color:#b7d1c8;text-transform:uppercase}
+  .empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 
-  /* REUSABLE MONEY GIF BACKGROUND LAYER */
-  .money-bg{
+  /* REUSABLE SPEEDING RAIN LAYER (full bg + every card) */
+  .rain-bg{
     position:absolute;
     inset:0;
     z-index:0;
     overflow:hidden;
     pointer-events:none;
-    background:#04130f;
+    background:var(--rain-bg-1);
   }
-  .money-bg canvas.money-canvas{
+  .rain-bg canvas.rain-canvas{
     position:absolute;
     inset:0;
     width:100%;
     height:100%;
     display:block;
   }
-  .money-bg img.money-gif{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:0;
-    transition:opacity .25s;
-    pointer-events:none;
-  }
-  .money-bg img.money-gif.loaded{
-    opacity:1;
-  }
-  /* Readability scrim over the money gif inside cards */
-  .money-bg::after{
+  .rain-bg::after{
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(180deg, rgba(3,14,11,.42) 0%, rgba(3,14,11,.58) 100%);
+    background:var(--rain-scrim);
     pointer-events:none;
   }
 
@@ -184,42 +225,45 @@
     overflow:hidden;
     isolation:isolate;
   }
-  .item > *:not(.money-bg),
-  .method-card > *:not(.money-bg),
-  .tools-card-hero > *:not(.money-bg),
-  .setting-row > *:not(.money-bg){
+  .item > *:not(.rain-bg),
+  .method-card > *:not(.rain-bg),
+  .tools-card-hero > *:not(.rain-bg),
+  .setting-row > *:not(.rain-bg){
     position:relative;
     z-index:2;
   }
 
   .item{
-    border:1px solid rgba(255,255,255,.22);
+    border:1px solid var(--glass-border);
     border-radius:10px;
-    background:#071d17;
+    background:var(--card-solid);
     padding:12px;
     display:flex;
     flex-direction:column;
     gap:6px;
-    color:#f2f7f5;
+    color:var(--ink);
     transition:transform .18s,box-shadow .18s,border-color .18s;
     animation:cardIn .4s ease backwards;
   }
   .item:nth-child(1){animation-delay:.02s}.item:nth-child(2){animation-delay:.06s}.item:nth-child(3){animation-delay:.10s}.item:nth-child(4){animation-delay:.14s}.item:nth-child(5){animation-delay:.18s}.item:nth-child(6){animation-delay:.22s}
   @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .item:hover{transform:translateY(-2px);border-color:#6ef0b0;box-shadow:0 6px 18px rgba(0,0,0,.32)}
+  .item:hover{transform:translateY(-2px);border-color:var(--hover-border);box-shadow:0 6px 18px rgba(0,0,0,.22)}
 
-  .item-name{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
-  .item-url{font-size:10px;color:#b7d1c8;word-break:break-all}
-  .item-desc{font-size:10px;line-height:1.5;color:#c2dcd3}
+  .item-name{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .item-url{font-size:10px;color:var(--muted);word-break:break-all}
+  .item-desc{font-size:10px;line-height:1.5;color:var(--muted)}
 
   .pill-tag{font-size:8px;font-weight:700;letter-spacing:.11em;padding:2px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-  .pill-tag.live{background:rgba(31,157,85,.28);color:#7af5b2}
-  .pill-tag.down{background:rgba(192,57,43,.28);color:#ff9d90}
-  .pill-tag.testing{background:rgba(183,121,31,.3);color:#f5c16c}
+  .pill-tag.live{background:rgba(31,157,85,.18);color:#0f6b3b}
+  .pill-tag.down{background:rgba(192,57,43,.18);color:#9e2b20}
+  .pill-tag.testing{background:rgba(183,121,31,.22);color:#7c5210}
+  body.dark .pill-tag.live{background:rgba(31,157,85,.28);color:#7af5b2}
+  body.dark .pill-tag.down{background:rgba(192,57,43,.28);color:#ff9d90}
+  body.dark .pill-tag.testing{background:rgba(183,121,31,.3);color:#f5c16c}
 
   /* FALLOUT ICON STYLING */
   .site-card{align-items:center;text-align:center;padding:16px 12px;gap:6px}
-  .site-card .icon-badge{width:96px;height:72px;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:#fff;overflow:hidden;background:#d7dad8;border:1px solid rgba(0,0,0,.18);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .site-card .icon-badge{width:96px;height:72px;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:#fff;overflow:hidden;background:#d7dad8;border:1px solid rgba(0,0,0,.18);box-shadow:0 4px 14px rgba(0,0,0,.22)}
   .site-card:hover .icon-badge{transform:scale(1.08) rotate(-2deg)}
   .site-card .item-name{font-size:12px;letter-spacing:.09em}
   .site-card .item-desc{max-width:95%;font-size:10px}
@@ -235,15 +279,15 @@
   .auth-btn:disabled,.method-btn:disabled,.tools-btn-hero:disabled{opacity:.75;cursor:default}
 
   .method-hero,.tools-hero{position:relative;z-index:2;flex:1;min-height:0;display:flex;padding:18px;overflow:auto;gap:18px;align-items:stretch}
-  .method-card,.tools-card-hero{flex:1 1 0;min-width:0;min-height:0;width:100%;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#071d17;color:#f2f7f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px 20px;transition:border-color .2s,box-shadow .2s}
-  .method-card:hover,.tools-card-hero:hover{border-color:#6ef0b0;box-shadow:0 8px 24px rgba(0,0,0,.34)}
-  .method-icon,.tools-icon{width:124px;height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite;color:#fff;overflow:hidden;background:#d9dcdb;border:1px solid rgba(0,0,0,.2);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .method-card,.tools-card-hero{flex:1 1 0;min-width:0;min-height:0;width:100%;border:1px solid var(--glass-border);border-radius:12px;background:var(--card-solid);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px 20px;transition:border-color .2s,box-shadow .2s}
+  .method-card:hover,.tools-card-hero:hover{border-color:var(--hover-border);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .method-icon,.tools-icon{width:124px;height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite;color:#fff;overflow:hidden;background:#d9dcdb;border:1px solid rgba(0,0,0,.2);box-shadow:0 8px 24px rgba(0,0,0,.24)}
   .method-icon{animation-delay:0s}
   .tools-icon{animation-delay:-1.5s}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .method-card h3,.tools-card-hero h3{font-size:clamp(17px,2.4vw,22px);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-  .method-url{font-size:11px;letter-spacing:.06em;color:#b7d1c8;word-break:break-all;max-width:480px}
-  .method-card p,.tools-card-hero p{font-size:11px;line-height:1.6;color:#c2dcd3;max-width:420px}
+  .method-card h3,.tools-card-hero h3{font-size:clamp(17px,2.4vw,22px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .method-url{font-size:11px;letter-spacing:.06em;color:var(--muted);word-break:break-all;max-width:480px}
+  .method-card p,.tools-card-hero p{font-size:11px;line-height:1.6;color:var(--muted);max-width:420px}
   .method-btn,.tools-btn-hero{padding:12px 34px;font-size:12px}
   .tools-btn-hero{background:#00c2a8;box-shadow:0 0 20px rgba(0,194,168,.45)}
   .tools-btn-hero:hover:not(:disabled){background:#00a88f;box-shadow:0 0 28px rgba(0,194,168,.65)}
@@ -274,11 +318,11 @@
 
   .settings-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
   .settings-body::-webkit-scrollbar{width:6px}
-  .settings-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:999px}
-  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:#071d17;color:#f2f7f5;transition:all .2s;flex-wrap:wrap}
-  .setting-row:hover{border-color:#6ef0b0}
-  .setting-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;flex-shrink:0;color:#fff}
-  .setting-label .val{color:#b7d1c8;font-weight:400;margin-left:6px;letter-spacing:.06em}
+  .settings-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid var(--glass-border);border-radius:9px;background:var(--card-solid);color:var(--ink);transition:all .2s;flex-wrap:wrap}
+  .setting-row:hover{border-color:var(--hover-border)}
+  .setting-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;flex-shrink:0;color:var(--ink)}
+  .setting-label .val{color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:.06em}
   .setting-control{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .setting-row .swatch-circle{width:20px;height:20px}
   .setting-row .swatch-label{display:none}
@@ -286,39 +330,42 @@
   .color-mini .swatch{padding:0}
   .color-mini .swatch-circle{width:20px;height:20px}
 
-  input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:3px;background:rgba(255,255,255,.28);border-radius:2px;outline:none;cursor:pointer}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:3px;background:var(--range-track);border-radius:2px;outline:none;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 0 3px rgba(91,108,255,.2);transition:box-shadow .2s}
   input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(91,108,255,.3)}
   input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--accent);border:none;cursor:pointer}
 
   .switch{position:relative;display:inline-block;width:34px;height:18px;cursor:pointer}
   .switch input{opacity:0;width:0;height:0}
-  .switch span{position:absolute;inset:0;background:rgba(255,255,255,.25);border-radius:999px;transition:background .25s}
-  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+  .switch span{position:absolute;inset:0;background:var(--switch-off);border-radius:999px;transition:background .25s}
+  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--switch-thumb);border-radius:50%;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
   .switch input:checked + span{background:var(--accent)}
   .switch input:checked + span::before{transform:translateX(16px)}
 
-  .seg{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
-  .seg button{padding:5px 12px;border:none;background:transparent;color:#fff;font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .seg button.active{background:#fff;color:#071d17}
-  .seg button:not(.active):hover{background:rgba(255,255,255,.12)}
+  .seg{display:inline-flex;border:1px solid var(--seg-border);border-radius:999px;overflow:hidden}
+  .seg button{padding:5px 12px;border:none;background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+  .seg button.active{background:var(--ink);color:var(--bg)}
+  .seg button:not(.active):hover{background:rgba(128,128,128,.15)}
 
   .music-row{flex-direction:column;align-items:stretch;gap:8px}
   .music-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .music-input{flex:1;min-width:120px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:10px;outline:none;transition:all .2s}
-  .music-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.15)}
-  .file-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .file-btn:hover{border-color:#fff;background:rgba(255,255,255,.15)}
-  .music-player{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(0,0,0,.32)}
+  .music-input{flex:1;min-width:120px;padding:6px 12px;border-radius:999px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--input-text);font:inherit;font-size:10px;outline:none;transition:all .2s}
+  .music-input::placeholder{color:var(--muted)}
+  .music-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.2)}
+  .file-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+  .file-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.15)}
+  .music-player{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--glass-border);border-radius:9px;background:rgba(128,128,128,.08)}
   .music-play{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
   .music-play:hover{background:var(--accent-hover);transform:scale(1.06)}
   .music-play:active{transform:scale(.94)}
-  .music-info{flex:1;font-size:10px;color:#b7d1c8;letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .music-info.playing{color:#fff}
-  .reset-btn{padding:6px 14px;border-radius:999px;border:1px solid #ff6b6b;background:transparent;color:#ff8b8b;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-left:auto}
+  .music-info{flex:1;font-size:10px;color:var(--muted);letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .music-info.playing{color:var(--ink)}
+  .reset-btn{padding:6px 14px;border-radius:999px;border:1px solid #d33;background:transparent;color:#d33;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-left:auto}
   .reset-btn:hover{background:#d33;color:#fff}
+  body.dark .reset-btn{border-color:#ff6b6b;color:#ff8b8b}
+  body.dark .reset-btn:hover{background:#d33;color:#fff}
 
-  .dash-footer{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid rgba(255,255,255,.18);background:rgba(4,16,12,.78);backdrop-filter:blur(6px);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#b7d1c8;opacity:0;transition:opacity .4s ease .1s,background .3s}
+  .dash-footer{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid var(--glass-border);background:var(--footer-bg);backdrop-filter:blur(6px);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .4s ease .1s,background .3s}
   .dashboard.settled .dash-footer{opacity:1}
   .foot-left{display:inline-flex;align-items:center;gap:6px}
   .dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 8px rgba(31,157,85,.7);animation:pulse 2s infinite}
@@ -332,7 +379,7 @@
   .eq span:nth-child(4){height:10px;animation-delay:.45s}
   @keyframes eqBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 
-  /* Back button hidden / removed */
+  /* Back button removed */
   .back-btn{display:none!important}
 
   /* SVG rain animation for FALLOUT icon */
@@ -410,7 +457,7 @@
 </div>
 
 <div class="dashboard" id="dashboard">
-  <!-- Full-screen money GIF background behind everything -->
+  <!-- Full-screen speeding rain background behind everything -->
   <div class="dash-full-bg" id="dashFullBg"></div>
 
   <div class="shutter shutter-top"></div>
@@ -566,52 +613,40 @@
 <audio id="musicAudio" preload="none"></audio>
 
 <script>
-  /* ============ GIF CONFIG ============
-     Save your falling green $ GIF as `money.gif` in the same folder (or replace with a URL).
-     Also falls back to a built-in animated falling-dollar-bill canvas matching the GIF. */
-  const MONEY_GIF_URL = 'money.gif';
-  const FALLOUT_GIF_URL = 'fallout.gif';
-
-  /* ============ MONEY BG HTML + CANVAS FALLBACK ANIMATION ============ */
-  function moneyBgHTML(){
+  /* ============ SPEEDING RAIN BACKGROUND (FULL BG + EVERY CARD) ============ */
+  function rainBgHTML(){
     return `
-      <div class="money-bg">
-        <canvas class="money-canvas"></canvas>
-        <img class="money-gif" src="${MONEY_GIF_URL}" alt="" loading="lazy"
-             onload="this.classList.add('loaded')"
-             onerror="this.remove()">
+      <div class="rain-bg">
+        <canvas class="rain-canvas"></canvas>
       </div>`;
   }
 
-  const moneyCanvases = [];
+  const rainCanvases = [];
 
-  function initMoneyCanvas(canvas){
-    const bills = [];
-    const count = 38;
+  function initRainCanvas(canvas){
+    const drops = [];
+    const count = 46;
     for (let i = 0; i < count; i++) {
-      bills.push({
+      drops.push({
         x: Math.random(),
         y: Math.random(),
-        z: Math.random() * 0.8 + 0.4,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.9,
-        vx: (Math.random() - 0.5) * 0.03,
-        vy: 0.04 + Math.random() * 0.09,
-        w: 18 + Math.random() * 14,
-        h: 11 + Math.random() * 8,
-        tone: Math.floor(Math.random() * 4)
+        len: 0.08 + Math.random() * 0.18,
+        speed: 0.65 + Math.random() * 1.35,
+        alpha: 0.2 + Math.random() * 0.65,
+        width: 0.8 + Math.random() * 1.6,
+        drift: -0.16 + Math.random() * 0.06
       });
     }
-    const entry = { canvas, ctx: canvas.getContext('2d'), bills, w: 0, h: 0 };
-    moneyCanvases.push(entry);
-    resizeMoneyCanvas(entry);
+    const entry = { canvas, ctx: canvas.getContext('2d'), drops, w: 0, h: 0 };
+    rainCanvases.push(entry);
+    resizeRainCanvas(entry);
     return entry;
   }
 
-  function resizeMoneyCanvas(entry){
+  function resizeRainCanvas(entry){
     const c = entry.canvas;
     const rect = c.getBoundingClientRect();
-    const w = Math.max(120, Math.floor(rect.width || 260));
+    const w = Math.max(100, Math.floor(rect.width || 260));
     const h = Math.max(80, Math.floor(rect.height || 180));
     if (c.width !== w || c.height !== h) {
       c.width = w;
@@ -621,166 +656,182 @@
     entry.h = h;
   }
 
-  const BILL_TONES = [
-    { fill:'#176842', edge:'#0c3d26', mark:'#062417' },
-    { fill:'#229457', edge:'#115732', mark:'#062417' },
-    { fill:'#5ed48b', edge:'#278a50', mark:'#0a3a24' },
-    { fill:'#a9efc5', edge:'#3c9e63', mark:'#0a3a24' }
-  ];
-
-  function drawMoneyBill(ctx, x, y, w, h, rot, tone){
-    const t = BILL_TONES[tone % BILL_TONES.length];
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    // shadow
-    ctx.fillStyle = 'rgba(0,0,0,.38)';
-    ctx.fillRect(-w/2 + 2, -h/2 + 3, w, h);
-    // bill body
-    ctx.fillStyle = t.fill;
-    ctx.fillRect(-w/2, -h/2, w, h);
-    // inner border
-    ctx.strokeStyle = t.edge;
-    ctx.lineWidth = Math.max(1, w * 0.045);
-    ctx.strokeRect(-w/2 + 2, -h/2 + 2, w - 4, h - 4);
-    // dollar sign
-    ctx.fillStyle = t.mark;
-    ctx.font = `bold ${Math.max(9, Math.floor(h * 0.62))}px "Courier New", monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('$', 0, 1);
-    ctx.restore();
-  }
-
-  function animateMoney(now){
+  function animateRain(now){
     const t = now * 0.001;
-    for (const entry of moneyCanvases) {
-      const { ctx, w, h, bills } = entry;
+    const dark = document.body.classList.contains('dark');
+
+    for (const entry of rainCanvases) {
+      const { ctx, w, h, drops } = entry;
       if (!w || !h) continue;
-      ctx.fillStyle = '#04130f';
-      ctx.fillRect(0, 0, w, h);
-      // subtle radial teal glow
-      const grad = ctx.createRadialGradient(w*0.5, h*0.4, 10, w*0.5, h*0.5, Math.max(w,h)*0.75);
-      grad.addColorStop(0, 'rgba(16,66,52,.55)');
-      grad.addColorStop(1, 'rgba(2,10,8,.95)');
-      ctx.fillStyle = grad;
+      ctx.clearRect(0, 0, w, h);
+
+      // Backdrop adapts to light/dark mode
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      if (dark) {
+        bg.addColorStop(0, '#09211d');
+        bg.addColorStop(0.55, '#051411');
+        bg.addColorStop(1, '#030b0a');
+      } else {
+        bg.addColorStop(0, '#e8f4f7');
+        bg.addColorStop(0.55, '#f6fbfc');
+        bg.addColorStop(1, '#cfe4ea');
+      }
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const sorted = bills.slice().sort((a,b) => a.z - b.z);
-      for (const b of sorted) {
-        b.y += b.vy * 0.012;
-        b.x += b.vx * 0.012 + Math.sin(t * 1.6 + b.z * 9) * 0.0006;
-        if (b.y > 1.18) { b.y = -0.18; b.x = Math.random(); }
-        if (b.x < -0.15) b.x = 1.15;
-        if (b.x > 1.15) b.x = -0.15;
-        b.rot += b.vr * 0.012;
+      // Subtle vertical glass reflections
+      ctx.save();
+      ctx.globalAlpha = dark ? 0.08 : 0.12;
+      for (let i = 0; i < 4; i++) {
+        const gx = (w / 4) * i + Math.sin(t * 0.7 + i) * 4;
+        ctx.fillStyle = dark
+          ? (i % 2 ? '#b9f3ff' : '#2f7d6c')
+          : (i % 2 ? '#5f93a6' : '#a9cfdb');
+        ctx.fillRect(gx, 0, 2, h);
+      }
+      ctx.restore();
 
-        const px = b.x * w;
-        const py = b.y * h;
-        const scale = b.z * Math.min(w / 220, h / 150);
-        const bw = b.w * scale;
-        const bh = b.h * scale;
-        drawMoneyBill(ctx, px, py, bw, bh, b.rot, b.tone);
+      // Fast streaking rain lines
+      for (const d of drops) {
+        d.y += d.speed * 0.045;
+        d.x += d.drift * 0.012;
+        if (d.y > 1.25) {
+          d.y = -0.25;
+          d.x = Math.random();
+        }
+        if (d.x < -0.1) d.x = 1.1;
+        if (d.x > 1.1) d.x = -0.1;
+
+        const px = d.x * w;
+        const py = d.y * h;
+        const lenPx = d.len * h;
+
+        const grad = ctx.createLinearGradient(px, py - lenPx, px, py);
+        if (dark) {
+          grad.addColorStop(0, 'rgba(190,245,255,0)');
+          grad.addColorStop(0.75, `rgba(190,245,255,${d.alpha * 0.55})`);
+          grad.addColorStop(1, `rgba(235,255,255,${d.alpha})`);
+        } else {
+          grad.addColorStop(0, 'rgba(42,84,100,0)');
+          grad.addColorStop(0.75, `rgba(42,84,100,${d.alpha * 0.42})`);
+          grad.addColorStop(1, `rgba(22,54,68,${d.alpha * 0.78})`);
+        }
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = d.width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px, py - lenPx);
+        ctx.lineTo(px + d.drift * 38, py);
+        ctx.stroke();
+
+        // Drop head
+        ctx.fillStyle = dark
+          ? `rgba(235,255,255,${d.alpha})`
+          : `rgba(22,54,68,${d.alpha * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(px + d.drift * 38, py, d.width * 0.65, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
-    requestAnimationFrame(animateMoney);
+    requestAnimationFrame(animateRain);
   }
 
-  function attachMoneyBgToCards(){
-    // Full dashboard background
+  function attachRainBgToCards(){
     const full = document.getElementById('dashFullBg');
-    if (full && !full.querySelector('.money-bg')) {
-      full.innerHTML = moneyBgHTML();
-      full.querySelectorAll('canvas.money-canvas').forEach(initMoneyCanvas);
+    if (full && !full.querySelector('.rain-bg')) {
+      full.innerHTML = rainBgHTML();
+      full.querySelectorAll('canvas.rain-canvas').forEach(initRainCanvas);
     }
-    // Every card / row
     document.querySelectorAll('.item, .method-card, .tools-card-hero, .setting-row').forEach(el => {
-      if (!el.querySelector(':scope > .money-bg')) {
-        el.insertAdjacentHTML('afterbegin', moneyBgHTML());
-        el.querySelectorAll(':scope > .money-bg canvas.money-canvas').forEach(initMoneyCanvas);
+      if (!el.querySelector(':scope > .rain-bg')) {
+        el.insertAdjacentHTML('afterbegin', rainBgHTML());
+        el.querySelectorAll(':scope > .rain-bg canvas.rain-canvas').forEach(initRainCanvas);
       }
     });
   }
 
-  /* ============ FALLOUT ICON CONFIG ============ */
-  const FALLOUT_ICON_SVG = `
-    <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#eff1f0"/>
-          <stop offset="45%" stop-color="#d2d6d4"/>
-          <stop offset="100%" stop-color="#c3c8c6"/>
-        </linearGradient>
-        <radialGradient id="mist1" cx="30%" cy="25%" r="55%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="mist2" cx="75%" cy="75%" r="60%">
-          <stop offset="0%" stop-color="#9ea5a2" stop-opacity=".45"/>
-          <stop offset="100%" stop-color="#9ea5a2" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="3.2"/>
-        </filter>
-      </defs>
-
-      <rect width="160" height="120" fill="url(#fBg)"/>
-      <rect width="160" height="120" fill="url(#mist1)"/>
-      <rect width="160" height="120" fill="url(#mist2)"/>
-
-      <g filter="url(#softBlur)" opacity="0.75">
-        <line x1="22" y1="0" x2="22" y2="120" stroke="#7c8481" stroke-width="1.4"/>
-        <line x1="48" y1="0" x2="48" y2="120" stroke="#ffffff" stroke-width="1.8"/>
-        <line x1="71" y1="0" x2="71" y2="120" stroke="#6d7572" stroke-width="1.2"/>
-        <line x1="96" y1="0" x2="96" y2="120" stroke="#ffffff" stroke-width="1.6"/>
-        <line x1="121" y1="0" x2="121" y2="120" stroke="#6e7673" stroke-width="1.4"/>
-        <line x1="143" y1="0" x2="143" y2="120" stroke="#ffffff" stroke-width="1.8"/>
-      </g>
-
-      <g class="rain-streak-1">
-        <line x1="14" y1="-20" x2="14" y2="40" stroke="#5c6461" stroke-width="1.6" opacity=".65"/>
-        <line x1="16" y1="-20" x2="16" y2="40" stroke="#ffffff" stroke-width="1" opacity=".7"/>
-      </g>
-      <g class="rain-streak-2">
-        <line x1="60" y1="-20" x2="60" y2="45" stroke="#59615e" stroke-width="1.3" opacity=".6"/>
-        <line x1="106" y1="-20" x2="106" y2="35" stroke="#5e6663" stroke-width="1.5" opacity=".6"/>
-      </g>
-      <g class="rain-streak-3">
-        <line x1="134" y1="-20" x2="134" y2="48" stroke="#ffffff" stroke-width="1.8" opacity=".8"/>
-        <line x1="84" y1="-20" x2="84" y2="38" stroke="#5d6562" stroke-width="1.2" opacity=".55"/>
-      </g>
-
-      <g class="rain-drop-1">
-        <path d="M126 -4 C130 3 133 7 133 12 A6.5 6.5 0 1 1 119 12 C119 7 122 3 126 -4 Z"
-              fill="#8d9693" fill-opacity=".55" stroke="#3e4643" stroke-width="1.4"/>
-        <ellipse cx="123.5" cy="12" rx="2" ry="3.2" fill="#ffffff" opacity=".85"/>
-      </g>
-      <g class="rain-drop-2">
-        <path d="M34 -4 C38 3 41 7 41 12 A6.5 6.5 0 1 1 27 12 C27 7 30 3 34 -4 Z"
-              fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
-        <ellipse cx="31.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
-      </g>
-      <g class="rain-drop-3">
-        <path d="M146 -4 C150 3 153 7 153 12 A6.5 6.5 0 1 1 139 12 C139 7 142 3 146 -4 Z"
-              fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
-        <ellipse cx="143.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
-      </g>
-
-      <g fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd">
-        <path d="M8 47 H27 V53.5 H15 V58 H24 V64 H15 V75 H8 Z"/>
-        <path d="M31 75 V51 Q31 47 35 47 H49 Q53 47 53 51 V75 H46 V64.5 H38 V75 Z M38 58.5 H46 V53.5 H38 Z"/>
-        <path d="M56 47 H63 V68.5 H72 V75 H56 Z"/>
-        <path d="M75 47 H82 V68.5 H91 V75 H75 Z"/>
-        <path d="M94 51 Q94 47 98 47 H112 Q116 47 116 51 V71 Q116 75 112 75 H98 Q94 75 94 71 Z M101 53.5 H109 V68.5 H101 Z"/>
-        <path d="M118 47 H125 V68 H129 V47 H136 V71 Q136 75 132 75 H122 Q118 75 118 71 Z"/>
-        <path d="M139 47 H157 V53.5 H151.5 V75 H144.5 V53.5 H139 Z"/>
-      </g>
-    </svg>`;
+  /* ============ FALLOUT ICON CONFIG (unique SVG IDs per instance) ============ */
+  const FALLOUT_GIF_URL = 'fallout.gif';
+  let falloutIconSeq = 0;
 
   function falloutIconHTML(){
+    falloutIconSeq++;
+    const uid = 'fal' + falloutIconSeq;
     return `
       <div class="fallout-icon-wrap">
-        ${FALLOUT_ICON_SVG}
+        <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#eff1f0"/>
+              <stop offset="45%" stop-color="#d2d6d4"/>
+              <stop offset="100%" stop-color="#c3c8c6"/>
+            </linearGradient>
+            <radialGradient id="mist1-${uid}" cx="30%" cy="25%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mist2-${uid}" cx="75%" cy="75%" r="60%">
+              <stop offset="0%" stop-color="#9ea5a2" stop-opacity=".45"/>
+              <stop offset="100%" stop-color="#9ea5a2" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softBlur-${uid}" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.2"/>
+            </filter>
+          </defs>
+
+          <rect width="160" height="120" fill="url(#fBg-${uid})"/>
+          <rect width="160" height="120" fill="url(#mist1-${uid})"/>
+          <rect width="160" height="120" fill="url(#mist2-${uid})"/>
+
+          <g filter="url(#softBlur-${uid})" opacity="0.75">
+            <line x1="22" y1="0" x2="22" y2="120" stroke="#7c8481" stroke-width="1.4"/>
+            <line x1="48" y1="0" x2="48" y2="120" stroke="#ffffff" stroke-width="1.8"/>
+            <line x1="71" y1="0" x2="71" y2="120" stroke="#6d7572" stroke-width="1.2"/>
+            <line x1="96" y1="0" x2="96" y2="120" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="121" y1="0" x2="121" y2="120" stroke="#6e7673" stroke-width="1.4"/>
+            <line x1="143" y1="0" x2="143" y2="120" stroke="#ffffff" stroke-width="1.8"/>
+          </g>
+
+          <g class="rain-streak-1">
+            <line x1="14" y1="-20" x2="14" y2="40" stroke="#5c6461" stroke-width="1.6" opacity=".65"/>
+            <line x1="16" y1="-20" x2="16" y2="40" stroke="#ffffff" stroke-width="1" opacity=".7"/>
+          </g>
+          <g class="rain-streak-2">
+            <line x1="60" y1="-20" x2="60" y2="45" stroke="#59615e" stroke-width="1.3" opacity=".6"/>
+            <line x1="106" y1="-20" x2="106" y2="35" stroke="#5e6663" stroke-width="1.5" opacity=".6"/>
+          </g>
+          <g class="rain-streak-3">
+            <line x1="134" y1="-20" x2="134" y2="48" stroke="#ffffff" stroke-width="1.8" opacity=".8"/>
+            <line x1="84" y1="-20" x2="84" y2="38" stroke="#5d6562" stroke-width="1.2" opacity=".55"/>
+          </g>
+
+          <g class="rain-drop-1">
+            <path d="M126 -4 C130 3 133 7 133 12 A6.5 6.5 0 1 1 119 12 C119 7 122 3 126 -4 Z"
+                  fill="#8d9693" fill-opacity=".55" stroke="#3e4643" stroke-width="1.4"/>
+            <ellipse cx="123.5" cy="12" rx="2" ry="3.2" fill="#ffffff" opacity=".85"/>
+          </g>
+          <g class="rain-drop-2">
+            <path d="M34 -4 C38 3 41 7 41 12 A6.5 6.5 0 1 1 27 12 C27 7 30 3 34 -4 Z"
+                  fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
+            <ellipse cx="31.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
+          </g>
+          <g class="rain-drop-3">
+            <path d="M146 -4 C150 3 153 7 153 12 A6.5 6.5 0 1 1 139 12 C139 7 142 3 146 -4 Z"
+                  fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
+            <ellipse cx="143.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
+          </g>
+
+          <g fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd">
+            <path d="M8 47 H27 V53.5 H15 V58 H24 V64 H15 V75 H8 Z"/>
+            <path d="M31 75 V51 Q31 47 35 47 H49 Q53 47 53 51 V75 H46 V64.5 H38 V75 Z M38 58.5 H46 V53.5 H38 Z"/>
+            <path d="M56 47 H63 V68.5 H72 V75 H56 Z"/>
+            <path d="M75 47 H82 V68.5 H91 V75 H75 Z"/>
+            <path d="M94 51 Q94 47 98 47 H112 Q116 47 116 51 V71 Q116 75 112 75 H98 Q94 75 94 71 Z M101 53.5 H109 V68.5 H101 Z"/>
+            <path d="M118 47 H125 V68 H129 V47 H136 V71 Q136 75 132 75 H122 Q118 75 118 71 Z"/>
+            <path d="M139 47 H157 V53.5 H151.5 V75 H144.5 V53.5 H139 Z"/>
+          </g>
+        </svg>
         <img class="fallout-gif-overlay" src="${FALLOUT_GIF_URL}" alt="FALLOUT" loading="lazy"
              onload="this.classList.add('loaded')"
              onerror="this.remove()">
@@ -811,7 +862,7 @@
   /* ============ SETTINGS ============ */
   const SETTINGS_KEY = 'fb-settings';
   const SETTINGS = {
-    theme: 'dark', starColor: 'theme', textColor: '',
+    theme: 'light', starColor: 'theme', textColor: '',
     density: 1200, speed: 1, trail: 100, cursor: true, shooters: true,
     musicUrl: '', musicVol: 0.5
   };
@@ -1036,7 +1087,7 @@
     trail.length = 0;
     if (isMobileView() || !SETTINGS.cursor) cursorDot.style.opacity = '0';
     document.getElementById('starStat').textContent = 'Stars: ' + count.toLocaleString();
-    moneyCanvases.forEach(resizeMoneyCanvas);
+    rainCanvases.forEach(resizeRainCanvas);
   }
 
   function addTrailPoint(x, y){
@@ -1256,7 +1307,7 @@
     }, 400);
   }
 
-  /* ============ UNIFIED OPEN HANDLER ============ */
+  /* ============ UNIFIED OPEN HANDLER (NEW TAB FOR EVERYTHING) ============ */
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-url]');
     if (!btn) return;
@@ -1295,7 +1346,7 @@
       const hasUrl = s.url && s.url !== '#';
       return `
         <div class="item site-card">
-          ${moneyBgHTML()}
+          ${rainBgHTML()}
           <div class="icon-badge">${falloutIconHTML()}</div>
           <div class="item-name">${esc(s.name)}</div>
           <div class="item-url">${esc(hostOf(s.url))}</div>
@@ -1304,13 +1355,13 @@
           <button type="button" class="auth-btn" data-open-url="${esc(s.url)}" data-preview-url="${esc(s.preview || s.url)}" data-open-title="${esc(s.name)}" ${hasUrl ? '' : 'disabled'}>Authorize with Discord</button>
         </div>`;
     }).join('');
-    siteList.querySelectorAll('canvas.money-canvas').forEach(initMoneyCanvas);
+    siteList.querySelectorAll('canvas.rain-canvas').forEach(initRainCanvas);
   }
   document.getElementById('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
   renderSites();
 
-  /* Attach money backgrounds to remaining cards + full dashboard bg */
-  attachMoneyBgToCards();
+  /* Attach speeding rain backgrounds to full dashboard + all cards */
+  attachRainBgToCards();
 
   /* ============ TABS ============ */
   const tabs = document.querySelectorAll('.tab');
@@ -1319,7 +1370,7 @@
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.toggle('active', t === tab));
       panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
-      setTimeout(() => moneyCanvases.forEach(resizeMoneyCanvas), 60);
+      setTimeout(() => rainCanvases.forEach(resizeRainCanvas), 60);
     });
   });
 
@@ -1351,7 +1402,7 @@
       dashboard.classList.add('visible');
       after(1600, () => {
         dashboard.classList.add('settled');
-        moneyCanvases.forEach(resizeMoneyCanvas);
+        rainCanvases.forEach(resizeRainCanvas);
       });
     });
   });
@@ -1371,7 +1422,7 @@
   refreshColorUI();
   resize();
   requestAnimationFrame(draw);
-  requestAnimationFrame(animateMoney);
+  requestAnimationFrame(animateRain);
 </script>
 
 </body>
