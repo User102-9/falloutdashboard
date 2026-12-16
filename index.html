@@ -88,78 +88,162 @@
   .dash-title h1{font-size:clamp(20px,3.4vw,36px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
   .dash-title .rule{width:100px;margin:8px auto 0}
 
+  /* Full background inside dashboard behind everything */
+  .dash-full-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+    opacity:.85;
+  }
+
   .dash-inner{position:absolute;inset:0;z-index:3;padding:86px 32px 50px;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .45s ease .05s}
   .dashboard.settled .dash-inner{opacity:1;pointer-events:auto}
 
   .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-  .tab{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(4px);font:inherit;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .2s}
+  .tab{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);font:inherit;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .2s}
   .tab:hover{border-color:var(--ink);transform:translateY(-1px)}
   .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.15)}
 
   .panels{flex:1;min-height:0;display:flex}
-  .panel{flex:1;min-height:0;display:none;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);backdrop-filter:blur(6px);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:background .3s}
+  .panel{
+    position:relative;
+    flex:1;
+    min-height:0;
+    display:none;
+    flex-direction:column;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:rgba(6,22,17,.58);
+    backdrop-filter:blur(8px);
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+    transition:background .3s;
+  }
+  body:not(.dark) .panel{
+    background:rgba(8,28,22,.52);
+  }
   .panel.active{display:flex;animation:panelIn .35s ease}
   @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  .panel-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .panel-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-  .count{font-size:9px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;background:rgba(128,128,128,.18);color:var(--muted);text-transform:uppercase}
-  .search{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:10px;color:var(--ink);outline:none;width:210px;transition:all .2s}
-  .search::placeholder{color:var(--muted)}
-  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.15)}
+  .panel-head{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.16);flex-wrap:wrap;background:rgba(4,16,12,.55);color:#f2f7f5}
+  .panel-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f2f7f5}
+  .count{font-size:9px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);color:#b7d1c8;text-transform:uppercase}
+  .search{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);font:inherit;font-size:10px;color:#fff;outline:none;width:210px;transition:all .2s}
+  .search::placeholder{color:#a9c5bc}
+  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.28)}
 
-  .panel-body{flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
+  .panel-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
   .panel-body.sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .panel-body::-webkit-scrollbar{width:6px}
-  .panel-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
+  .panel-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:999px}
 
-  .empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-size:10px;letter-spacing:.14em;color:#b7d1c8;text-transform:uppercase}
 
-  .item{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s,background .3s;animation:cardIn .4s ease backwards}
+  /* REUSABLE MONEY GIF BACKGROUND LAYER */
+  .money-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    background:#04130f;
+  }
+  .money-bg canvas.money-canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .money-bg img.money-gif{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .25s;
+    pointer-events:none;
+  }
+  .money-bg img.money-gif.loaded{
+    opacity:1;
+  }
+  /* Readability scrim over the money gif inside cards */
+  .money-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(3,14,11,.42) 0%, rgba(3,14,11,.58) 100%);
+    pointer-events:none;
+  }
+
+  .item,.method-card,.tools-card-hero,.setting-row{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .item > *:not(.money-bg),
+  .method-card > *:not(.money-bg),
+  .tools-card-hero > *:not(.money-bg),
+  .setting-row > *:not(.money-bg){
+    position:relative;
+    z-index:2;
+  }
+
+  .item{
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;
+    background:#071d17;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    color:#f2f7f5;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+    animation:cardIn .4s ease backwards;
+  }
   .item:nth-child(1){animation-delay:.02s}.item:nth-child(2){animation-delay:.06s}.item:nth-child(3){animation-delay:.10s}.item:nth-child(4){animation-delay:.14s}.item:nth-child(5){animation-delay:.18s}.item:nth-child(6){animation-delay:.22s}
   @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .item::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s;pointer-events:none}
-  .item:hover::before{left:100%}
-  .item:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .item:hover{transform:translateY(-2px);border-color:#6ef0b0;box-shadow:0 6px 18px rgba(0,0,0,.32)}
 
-  .item-name{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .item-url{font-size:10px;color:var(--muted);word-break:break-all}
-  .item-desc{font-size:10px;line-height:1.5;color:var(--muted)}
-  .item-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+  .item-name{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .item-url{font-size:10px;color:#b7d1c8;word-break:break-all}
+  .item-desc{font-size:10px;line-height:1.5;color:#c2dcd3}
 
   .pill-tag{font-size:8px;font-weight:700;letter-spacing:.11em;padding:2px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-  .pill-tag.live{background:rgba(31,157,85,.16);color:#157347}
-  .pill-tag.down{background:rgba(192,57,43,.15);color:#a93226}
-  .pill-tag.testing{background:rgba(183,121,31,.18);color:#8a5a12}
-  .pill-tag.paid{background:rgba(91,108,255,.16);color:#3b48c9}
-  body.dark .pill-tag.live{background:rgba(31,157,85,.22);color:#6ee7a8}
-  body.dark .pill-tag.down{background:rgba(192,57,43,.22);color:#ff8b7d}
-  body.dark .pill-tag.testing{background:rgba(183,121,31,.25);color:#f0b35a}
-  body.dark .pill-tag.paid{background:rgba(91,108,255,.25);color:#9aa6ff}
+  .pill-tag.live{background:rgba(31,157,85,.28);color:#7af5b2}
+  .pill-tag.down{background:rgba(192,57,43,.28);color:#ff9d90}
+  .pill-tag.testing{background:rgba(183,121,31,.3);color:#f5c16c}
 
+  /* FALLOUT ICON STYLING */
   .site-card{align-items:center;text-align:center;padding:16px 12px;gap:6px}
-  .site-card .icon-badge{width:46px;height:46px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:#fff}
-  .site-card:hover .icon-badge{transform:scale(1.08) rotate(-3deg)}
-  .site-card .icon-badge::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
-  .site-card .icon-badge svg{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  .site-card .icon-badge{width:96px;height:72px;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:#fff;overflow:hidden;background:#d7dad8;border:1px solid rgba(0,0,0,.18);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .site-card:hover .icon-badge{transform:scale(1.08) rotate(-2deg)}
   .site-card .item-name{font-size:12px;letter-spacing:.09em}
   .site-card .item-desc{max-width:95%;font-size:10px}
+
+  .fallout-icon-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#d9dcdb}
+  .fallout-icon-wrap svg{width:100%;height:100%;display:block}
+  .fallout-gif-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s;pointer-events:none}
+  .fallout-gif-overlay.loaded{opacity:1}
 
   .auth-btn,.method-btn,.tools-btn-hero{margin-top:4px;padding:8px 18px;border:none;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 14px rgba(91,108,255,.4);transition:all .2s;position:relative;overflow:hidden}
   .auth-btn:hover:not(:disabled),.method-btn:hover:not(:disabled),.tools-btn-hero:hover:not(:disabled){background:var(--accent-hover);box-shadow:0 0 22px rgba(91,108,255,.65);transform:translateY(-1px)}
   .auth-btn:active:not(:disabled),.method-btn:active:not(:disabled),.tools-btn-hero:active:not(:disabled){transform:scale(.96)}
   .auth-btn:disabled,.method-btn:disabled,.tools-btn-hero:disabled{opacity:.75;cursor:default}
 
-  .method-hero,.tools-hero{flex:1;min-height:0;display:flex;padding:18px;overflow:auto}
-  .method-card,.tools-card-hero{flex:1;min-height:100%;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px 22px;transition:background .3s;position:relative;overflow:hidden}
-  .method-icon,.tools-icon{width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite;color:#fff}
-  .method-icon{background:linear-gradient(135deg,#5b6cff,#a259ff);box-shadow:0 0 30px rgba(91,108,255,.45)}
-  .tools-icon{background:linear-gradient(135deg,#00c2a8,#2b7fff);box-shadow:0 0 30px rgba(0,194,168,.42);animation-delay:-1.5s}
+  .method-hero,.tools-hero{position:relative;z-index:2;flex:1;min-height:0;display:flex;padding:18px;overflow:auto;gap:18px;align-items:stretch}
+  .method-card,.tools-card-hero{flex:1 1 0;min-width:0;min-height:0;width:100%;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#071d17;color:#f2f7f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px 20px;transition:border-color .2s,box-shadow .2s}
+  .method-card:hover,.tools-card-hero:hover{border-color:#6ef0b0;box-shadow:0 8px 24px rgba(0,0,0,.34)}
+  .method-icon,.tools-icon{width:124px;height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite;color:#fff;overflow:hidden;background:#d9dcdb;border:1px solid rgba(0,0,0,.2);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .method-icon{animation-delay:0s}
+  .tools-icon{animation-delay:-1.5s}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .method-icon svg,.tools-icon svg{width:42px;height:42px}
-  .method-card h3,.tools-card-hero h3{font-size:clamp(17px,2.4vw,22px);letter-spacing:.12em;text-transform:uppercase}
-  .method-url{font-size:11px;letter-spacing:.06em;color:var(--muted);word-break:break-all;max-width:480px}
-  .method-card p,.tools-card-hero p{font-size:11px;line-height:1.6;color:var(--muted);max-width:420px}
+  .method-card h3,.tools-card-hero h3{font-size:clamp(17px,2.4vw,22px);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .method-url{font-size:11px;letter-spacing:.06em;color:#b7d1c8;word-break:break-all;max-width:480px}
+  .method-card p,.tools-card-hero p{font-size:11px;line-height:1.6;color:#c2dcd3;max-width:420px}
   .method-btn,.tools-btn-hero{padding:12px 34px;font-size:12px}
   .tools-btn-hero{background:#00c2a8;box-shadow:0 0 20px rgba(0,194,168,.45)}
   .tools-btn-hero:hover:not(:disabled){background:#00a88f;box-shadow:0 0 28px rgba(0,194,168,.65)}
@@ -188,13 +272,13 @@
   .auth-banner-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
   .auth-banner-btn:hover{background:var(--ink);color:var(--bg)}
 
-  .settings-body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+  .settings-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
   .settings-body::-webkit-scrollbar{width:6px}
-  .settings-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
-  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);transition:all .2s;flex-wrap:wrap}
-  .setting-row:hover{border-color:var(--ink);background:var(--card)}
-  .setting-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;flex-shrink:0}
-  .setting-label .val{color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:.06em}
+  .settings-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:999px}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:#071d17;color:#f2f7f5;transition:all .2s;flex-wrap:wrap}
+  .setting-row:hover{border-color:#6ef0b0}
+  .setting-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;flex-shrink:0;color:#fff}
+  .setting-label .val{color:#b7d1c8;font-weight:400;margin-left:6px;letter-spacing:.06em}
   .setting-control{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .setting-row .swatch-circle{width:20px;height:20px}
   .setting-row .swatch-label{display:none}
@@ -202,39 +286,39 @@
   .color-mini .swatch{padding:0}
   .color-mini .swatch-circle{width:20px;height:20px}
 
-  input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:3px;background:var(--line);border-radius:2px;outline:none;cursor:pointer}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:3px;background:rgba(255,255,255,.28);border-radius:2px;outline:none;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 0 3px rgba(91,108,255,.2);transition:box-shadow .2s}
   input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(91,108,255,.3)}
   input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--accent);border:none;cursor:pointer}
 
   .switch{position:relative;display:inline-block;width:34px;height:18px;cursor:pointer}
   .switch input{opacity:0;width:0;height:0}
-  .switch span{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:background .25s}
-  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--bg);border-radius:50%;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+  .switch span{position:absolute;inset:0;background:rgba(255,255,255,.25);border-radius:999px;transition:background .25s}
+  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
   .switch input:checked + span{background:var(--accent)}
   .switch input:checked + span::before{transform:translateX(16px)}
 
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .seg button{padding:5px 12px;border:none;background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .seg button.active{background:var(--ink);color:var(--bg)}
-  .seg button:not(.active):hover{background:rgba(128,128,128,.12)}
+  .seg{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+  .seg button{padding:5px 12px;border:none;background:transparent;color:#fff;font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+  .seg button.active{background:#fff;color:#071d17}
+  .seg button:not(.active):hover{background:rgba(255,255,255,.12)}
 
   .music-row{flex-direction:column;align-items:stretch;gap:8px}
   .music-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .music-input{flex:1;min-width:120px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:10px;outline:none;transition:all .2s}
+  .music-input{flex:1;min-width:120px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:10px;outline:none;transition:all .2s}
   .music-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.15)}
-  .file-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .file-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.12)}
-  .music-player{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+  .file-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+  .file-btn:hover{border-color:#fff;background:rgba(255,255,255,.15)}
+  .music-player{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(0,0,0,.32)}
   .music-play{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
   .music-play:hover{background:var(--accent-hover);transform:scale(1.06)}
   .music-play:active{transform:scale(.94)}
-  .music-info{flex:1;font-size:10px;color:var(--muted);letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .music-info.playing{color:var(--ink)}
-  .reset-btn{padding:6px 14px;border-radius:999px;border:1px solid #d33;background:transparent;color:#d33;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-left:auto}
+  .music-info{flex:1;font-size:10px;color:#b7d1c8;letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .music-info.playing{color:#fff}
+  .reset-btn{padding:6px 14px;border-radius:999px;border:1px solid #ff6b6b;background:transparent;color:#ff8b8b;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-left:auto}
   .reset-btn:hover{background:#d33;color:#fff}
 
-  .dash-footer{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid var(--line);background:var(--panel);backdrop-filter:blur(4px);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .4s ease .1s,background .3s}
+  .dash-footer{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid rgba(255,255,255,.18);background:rgba(4,16,12,.78);backdrop-filter:blur(6px);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#b7d1c8;opacity:0;transition:opacity .4s ease .1s,background .3s}
   .dashboard.settled .dash-footer{opacity:1}
   .foot-left{display:inline-flex;align-items:center;gap:6px}
   .dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 8px rgba(31,157,85,.7);animation:pulse 2s infinite}
@@ -248,17 +332,31 @@
   .eq span:nth-child(4){height:10px;animation-delay:.45s}
   @keyframes eqBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 
-  .back-btn{position:absolute;top:16px;right:22px;z-index:6;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .back-btn:hover{background:var(--ink);color:var(--bg)}
+  /* Back button hidden / removed */
+  .back-btn{display:none!important}
+
+  /* SVG rain animation for FALLOUT icon */
+  @keyframes rainDropDown {
+    0% { transform: translateY(-30px); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(140px); opacity: 0; }
+  }
+  .rain-streak-1 { animation: rainDropDown 3.2s linear infinite; }
+  .rain-streak-2 { animation: rainDropDown 4.1s linear infinite 0.8s; }
+  .rain-streak-3 { animation: rainDropDown 2.7s linear infinite 1.4s; }
+  .rain-drop-1 { animation: rainDropDown 5.0s ease-in infinite 0.3s; }
+  .rain-drop-2 { animation: rainDropDown 6.2s ease-in infinite 2.1s; }
+  .rain-drop-3 { animation: rainDropDown 4.6s ease-in infinite 3.4s; }
 
   @media (max-width:900px){
     .dash-inner{padding:80px 14px 46px}
     .top-left{left:12px}
     .color-panel{left:12px}
-    .back-btn{right:12px}
     .search{width:100%;margin-left:0}
     .dash-footer{padding:0 14px}
-    .method-card,.tools-card-hero{padding:22px 14px}
+    .method-hero,.tools-hero{flex-direction:column;align-items:stretch}
+    .method-card,.tools-card-hero{flex:0 0 auto;min-height:230px;padding:22px 14px}
   }
   @media (max-width:560px){
     .panel-body.sites-grid{grid-template-columns:1fr}
@@ -312,6 +410,9 @@
 </div>
 
 <div class="dashboard" id="dashboard">
+  <!-- Full-screen money GIF background behind everything -->
+  <div class="dash-full-bg" id="dashFullBg"></div>
+
   <div class="shutter shutter-top"></div>
   <div class="shutter shutter-bottom"></div>
   <div class="dash-title">
@@ -340,10 +441,8 @@
       <div class="panel" data-panel="methods">
         <div class="panel-head"><h2>Paid Methods</h2><span class="count">1 Site</span></div>
         <div class="method-hero">
-          <div class="method-card">
-            <div class="method-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg>
-            </div>
+          <div class="method-card" id="methodCard">
+            <div class="method-icon" id="methodIcon"></div>
             <h3>Beaming Methods</h3>
             <div class="method-url">beamingmethods.lovable.app</div>
             <p>Open the paid methods site — opens in a new tab.</p>
@@ -353,17 +452,24 @@
       </div>
 
       <div class="panel" data-panel="tools">
-        <div class="panel-head"><h2>Tools</h2><span class="count">Airo</span></div>
+        <div class="panel-head"><h2>Tools</h2><span class="count">2 Tools</span></div>
         <div class="tools-hero">
-          <div class="tools-card-hero">
-            <div class="tools-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-            </div>
+          <div class="tools-card-hero" id="toolsCard1">
+            <div class="tools-icon" id="toolsIcon1"></div>
             <h3>Fallout Tools</h3>
             <p>Open the Fallout Tools dashboard on airo.ai — opens in a new tab (sign in there if prompted).</p>
             <button type="button" class="tools-btn-hero" id="toolsBtn"
               data-open-url="https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6VXV3MG1aeGFnOU43"
               data-open-title="Fallout Tools">Open Tools</button>
+          </div>
+
+          <div class="tools-card-hero" id="toolsCard2">
+            <div class="tools-icon" id="toolsIcon2"></div>
+            <h3>Gamepass Tool</h3>
+            <p>Open the Gamepass Tool dashboard on airo.ai — opens in a new tab (sign in there if prompted).</p>
+            <button type="button" class="tools-btn-hero"
+              data-open-url="https://airo.ai/share/NnYyNXU3a3d0dDpjMzU6Sk9oNkZrdXBjZEpW"
+              data-open-title="Gamepass Tool">Open Gamepass Tool</button>
           </div>
         </div>
       </div>
@@ -433,8 +539,6 @@
     <span id="starStat">Stars: 0</span>
     <span id="clock">--:--:--</span>
   </div>
-
-  <button class="back-btn" id="backBtn">← Back</button>
 </div>
 
 <div class="embed-overlay" id="embedOverlay">
@@ -462,37 +566,252 @@
 <audio id="musicAudio" preload="none"></audio>
 
 <script>
-  /* ============ CUSTOM ICONS ============ */
-  const ICONS = {
-    shield: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>',
-    beacon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.5 15.5a5 5 0 0 1 0-7"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 18.5a10 10 0 0 1 0-13"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M19 5.5a10 10 0 0 1 0 13"/></svg>',
-    spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"/></svg>'
-  };
+  /* ============ GIF CONFIG ============
+     Save your falling green $ GIF as `money.gif` in the same folder (or replace with a URL).
+     Also falls back to a built-in animated falling-dollar-bill canvas matching the GIF. */
+  const MONEY_GIF_URL = 'money.gif';
+  const FALLOUT_GIF_URL = 'fallout.gif';
+
+  /* ============ MONEY BG HTML + CANVAS FALLBACK ANIMATION ============ */
+  function moneyBgHTML(){
+    return `
+      <div class="money-bg">
+        <canvas class="money-canvas"></canvas>
+        <img class="money-gif" src="${MONEY_GIF_URL}" alt="" loading="lazy"
+             onload="this.classList.add('loaded')"
+             onerror="this.remove()">
+      </div>`;
+  }
+
+  const moneyCanvases = [];
+
+  function initMoneyCanvas(canvas){
+    const bills = [];
+    const count = 38;
+    for (let i = 0; i < count; i++) {
+      bills.push({
+        x: Math.random(),
+        y: Math.random(),
+        z: Math.random() * 0.8 + 0.4,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.9,
+        vx: (Math.random() - 0.5) * 0.03,
+        vy: 0.04 + Math.random() * 0.09,
+        w: 18 + Math.random() * 14,
+        h: 11 + Math.random() * 8,
+        tone: Math.floor(Math.random() * 4)
+      });
+    }
+    const entry = { canvas, ctx: canvas.getContext('2d'), bills, w: 0, h: 0 };
+    moneyCanvases.push(entry);
+    resizeMoneyCanvas(entry);
+    return entry;
+  }
+
+  function resizeMoneyCanvas(entry){
+    const c = entry.canvas;
+    const rect = c.getBoundingClientRect();
+    const w = Math.max(120, Math.floor(rect.width || 260));
+    const h = Math.max(80, Math.floor(rect.height || 180));
+    if (c.width !== w || c.height !== h) {
+      c.width = w;
+      c.height = h;
+    }
+    entry.w = w;
+    entry.h = h;
+  }
+
+  const BILL_TONES = [
+    { fill:'#176842', edge:'#0c3d26', mark:'#062417' },
+    { fill:'#229457', edge:'#115732', mark:'#062417' },
+    { fill:'#5ed48b', edge:'#278a50', mark:'#0a3a24' },
+    { fill:'#a9efc5', edge:'#3c9e63', mark:'#0a3a24' }
+  ];
+
+  function drawMoneyBill(ctx, x, y, w, h, rot, tone){
+    const t = BILL_TONES[tone % BILL_TONES.length];
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    // shadow
+    ctx.fillStyle = 'rgba(0,0,0,.38)';
+    ctx.fillRect(-w/2 + 2, -h/2 + 3, w, h);
+    // bill body
+    ctx.fillStyle = t.fill;
+    ctx.fillRect(-w/2, -h/2, w, h);
+    // inner border
+    ctx.strokeStyle = t.edge;
+    ctx.lineWidth = Math.max(1, w * 0.045);
+    ctx.strokeRect(-w/2 + 2, -h/2 + 2, w - 4, h - 4);
+    // dollar sign
+    ctx.fillStyle = t.mark;
+    ctx.font = `bold ${Math.max(9, Math.floor(h * 0.62))}px "Courier New", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('$', 0, 1);
+    ctx.restore();
+  }
+
+  function animateMoney(now){
+    const t = now * 0.001;
+    for (const entry of moneyCanvases) {
+      const { ctx, w, h, bills } = entry;
+      if (!w || !h) continue;
+      ctx.fillStyle = '#04130f';
+      ctx.fillRect(0, 0, w, h);
+      // subtle radial teal glow
+      const grad = ctx.createRadialGradient(w*0.5, h*0.4, 10, w*0.5, h*0.5, Math.max(w,h)*0.75);
+      grad.addColorStop(0, 'rgba(16,66,52,.55)');
+      grad.addColorStop(1, 'rgba(2,10,8,.95)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const sorted = bills.slice().sort((a,b) => a.z - b.z);
+      for (const b of sorted) {
+        b.y += b.vy * 0.012;
+        b.x += b.vx * 0.012 + Math.sin(t * 1.6 + b.z * 9) * 0.0006;
+        if (b.y > 1.18) { b.y = -0.18; b.x = Math.random(); }
+        if (b.x < -0.15) b.x = 1.15;
+        if (b.x > 1.15) b.x = -0.15;
+        b.rot += b.vr * 0.012;
+
+        const px = b.x * w;
+        const py = b.y * h;
+        const scale = b.z * Math.min(w / 220, h / 150);
+        const bw = b.w * scale;
+        const bh = b.h * scale;
+        drawMoneyBill(ctx, px, py, bw, bh, b.rot, b.tone);
+      }
+    }
+    requestAnimationFrame(animateMoney);
+  }
+
+  function attachMoneyBgToCards(){
+    // Full dashboard background
+    const full = document.getElementById('dashFullBg');
+    if (full && !full.querySelector('.money-bg')) {
+      full.innerHTML = moneyBgHTML();
+      full.querySelectorAll('canvas.money-canvas').forEach(initMoneyCanvas);
+    }
+    // Every card / row
+    document.querySelectorAll('.item, .method-card, .tools-card-hero, .setting-row').forEach(el => {
+      if (!el.querySelector(':scope > .money-bg')) {
+        el.insertAdjacentHTML('afterbegin', moneyBgHTML());
+        el.querySelectorAll(':scope > .money-bg canvas.money-canvas').forEach(initMoneyCanvas);
+      }
+    });
+  }
+
+  /* ============ FALLOUT ICON CONFIG ============ */
+  const FALLOUT_ICON_SVG = `
+    <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#eff1f0"/>
+          <stop offset="45%" stop-color="#d2d6d4"/>
+          <stop offset="100%" stop-color="#c3c8c6"/>
+        </linearGradient>
+        <radialGradient id="mist1" cx="30%" cy="25%" r="55%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="mist2" cx="75%" cy="75%" r="60%">
+          <stop offset="0%" stop-color="#9ea5a2" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#9ea5a2" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.2"/>
+        </filter>
+      </defs>
+
+      <rect width="160" height="120" fill="url(#fBg)"/>
+      <rect width="160" height="120" fill="url(#mist1)"/>
+      <rect width="160" height="120" fill="url(#mist2)"/>
+
+      <g filter="url(#softBlur)" opacity="0.75">
+        <line x1="22" y1="0" x2="22" y2="120" stroke="#7c8481" stroke-width="1.4"/>
+        <line x1="48" y1="0" x2="48" y2="120" stroke="#ffffff" stroke-width="1.8"/>
+        <line x1="71" y1="0" x2="71" y2="120" stroke="#6d7572" stroke-width="1.2"/>
+        <line x1="96" y1="0" x2="96" y2="120" stroke="#ffffff" stroke-width="1.6"/>
+        <line x1="121" y1="0" x2="121" y2="120" stroke="#6e7673" stroke-width="1.4"/>
+        <line x1="143" y1="0" x2="143" y2="120" stroke="#ffffff" stroke-width="1.8"/>
+      </g>
+
+      <g class="rain-streak-1">
+        <line x1="14" y1="-20" x2="14" y2="40" stroke="#5c6461" stroke-width="1.6" opacity=".65"/>
+        <line x1="16" y1="-20" x2="16" y2="40" stroke="#ffffff" stroke-width="1" opacity=".7"/>
+      </g>
+      <g class="rain-streak-2">
+        <line x1="60" y1="-20" x2="60" y2="45" stroke="#59615e" stroke-width="1.3" opacity=".6"/>
+        <line x1="106" y1="-20" x2="106" y2="35" stroke="#5e6663" stroke-width="1.5" opacity=".6"/>
+      </g>
+      <g class="rain-streak-3">
+        <line x1="134" y1="-20" x2="134" y2="48" stroke="#ffffff" stroke-width="1.8" opacity=".8"/>
+        <line x1="84" y1="-20" x2="84" y2="38" stroke="#5d6562" stroke-width="1.2" opacity=".55"/>
+      </g>
+
+      <g class="rain-drop-1">
+        <path d="M126 -4 C130 3 133 7 133 12 A6.5 6.5 0 1 1 119 12 C119 7 122 3 126 -4 Z"
+              fill="#8d9693" fill-opacity=".55" stroke="#3e4643" stroke-width="1.4"/>
+        <ellipse cx="123.5" cy="12" rx="2" ry="3.2" fill="#ffffff" opacity=".85"/>
+      </g>
+      <g class="rain-drop-2">
+        <path d="M34 -4 C38 3 41 7 41 12 A6.5 6.5 0 1 1 27 12 C27 7 30 3 34 -4 Z"
+              fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
+        <ellipse cx="31.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
+      </g>
+      <g class="rain-drop-3">
+        <path d="M146 -4 C150 3 153 7 153 12 A6.5 6.5 0 1 1 139 12 C139 7 142 3 146 -4 Z"
+              fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
+        <ellipse cx="143.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
+      </g>
+
+      <g fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd">
+        <path d="M8 47 H27 V53.5 H15 V58 H24 V64 H15 V75 H8 Z"/>
+        <path d="M31 75 V51 Q31 47 35 47 H49 Q53 47 53 51 V75 H46 V64.5 H38 V75 Z M38 58.5 H46 V53.5 H38 Z"/>
+        <path d="M56 47 H63 V68.5 H72 V75 H56 Z"/>
+        <path d="M75 47 H82 V68.5 H91 V75 H75 Z"/>
+        <path d="M94 51 Q94 47 98 47 H112 Q116 47 116 51 V71 Q116 75 112 75 H98 Q94 75 94 71 Z M101 53.5 H109 V68.5 H101 Z"/>
+        <path d="M118 47 H125 V68 H129 V47 H136 V71 Q136 75 132 75 H122 Q118 75 118 71 Z"/>
+        <path d="M139 47 H157 V53.5 H151.5 V75 H144.5 V53.5 H139 Z"/>
+      </g>
+    </svg>`;
+
+  function falloutIconHTML(){
+    return `
+      <div class="fallout-icon-wrap">
+        ${FALLOUT_ICON_SVG}
+        <img class="fallout-gif-overlay" src="${FALLOUT_GIF_URL}" alt="FALLOUT" loading="lazy"
+             onload="this.classList.add('loaded')"
+             onerror="this.remove()">
+      </div>`;
+  }
 
   /* ============ SITE DATA ============ */
   const HOOKED_SITES = [
     {
       name: "Logged.tg",
-      icon: ICONS.shield,
       url: "https://discord.com/oauth2/authorize?client_id=1579572663339188438&redirect_uri=https://www.logged.tg/api/auth&response_type=code&scope=identify&prompt=none&state=eyJyZWZlcnJhbCI6ImZhbGxvdXQiLCJfX0xPQ0FMX1BBU1NFRCI6eyJfX0lOSVRJQUxfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2F1dGgvZmFsbG91dCIsIl9fUkVESVJFQ1RfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2Rhc2hib2FyZCIsIl9fQ0FMTEJBQ0tfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2FwaS9hdXRoIiwiX19TV0FQX0hPU1QiOiJ3d3cubG9nZ2VkLnRnIn19",
       preview: "https://www.logged.tg/dashboard",
-      status: "live", desc: "Discord OAuth site — logged.tg",
-      accent: ["#6a5cff", "#b06bff", "rgba(106,92,255,.45)"]
+      status: "live", desc: "Discord OAuth site — logged.tg"
     },
     {
       name: "Beamers.si",
-      icon: ICONS.beacon,
       url: "https://discord.com/oauth2/authorize?client_id=1485166413864763473&redirect_uri=https%3A%2F%2Fapp.beamers.si%2Fauth%2Fcallback&response_type=code&scope=identify&state=MTU0NzY2NDE5MTIyODM0NjQzOQ.56a9ab6056c06668adf7320c8a9031894af19d29c8122b1f84905ca81483dd79",
       preview: "https://app.beamers.si/",
-      status: "live", desc: "Discord OAuth site — app.beamers.si",
-      accent: ["#00c2a8", "#2b7fff", "rgba(0,194,168,.42)"]
+      status: "live", desc: "Discord OAuth site — app.beamers.si"
     }
   ];
+
+  /* Populate FALLOUT icons */
+  document.getElementById('methodIcon').innerHTML = falloutIconHTML();
+  document.getElementById('toolsIcon1').innerHTML = falloutIconHTML();
+  document.getElementById('toolsIcon2').innerHTML = falloutIconHTML();
 
   /* ============ SETTINGS ============ */
   const SETTINGS_KEY = 'fb-settings';
   const SETTINGS = {
-    theme: 'light', starColor: 'theme', textColor: '',
+    theme: 'dark', starColor: 'theme', textColor: '',
     density: 1200, speed: 1, trail: 100, cursor: true, shooters: true,
     musicUrl: '', musicVol: 0.5
   };
@@ -717,6 +1036,7 @@
     trail.length = 0;
     if (isMobileView() || !SETTINGS.cursor) cursorDot.style.opacity = '0';
     document.getElementById('starStat').textContent = 'Stars: ' + count.toLocaleString();
+    moneyCanvases.forEach(resizeMoneyCanvas);
   }
 
   function addTrailPoint(x, y){
@@ -856,18 +1176,8 @@
   /* ============ HELPERS ============ */
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function hostOf(url){ try { return new URL(url).hostname; } catch { return url || '—'; } }
-  function hashAccent(name){
-    let h = 0;
-    for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-    const hue = h % 360;
-    return [`hsl(${hue},85%,56%)`, `hsl(${(hue+40)%360},85%,50%)`, `hsla(${hue},85%,56%,.42)`];
-  }
-  function accentFor(site){
-    if (Array.isArray(site.accent) && site.accent.length >= 2) return site.accent;
-    return hashAccent(site.name || 'site');
-  }
 
-  /* ============ EMBED OVERLAY (kept, but nothing opens in-page anymore) ============ */
+  /* ============ EMBED OVERLAY ============ */
   const embedOverlay = document.getElementById('embedOverlay');
   const embedIframe = document.getElementById('embedIframe');
   const embedTitle = document.getElementById('embedTitle');
@@ -900,14 +1210,13 @@
   }
   embedBackBtn.addEventListener('click', closeEmbed);
 
-  /* ============ AUTH BANNER (shared) ============ */
+  /* ============ AUTH BANNER ============ */
   const authBanner = document.getElementById('authBanner');
   const authBannerText = document.getElementById('authBannerText');
   const authPreviewBtn = document.getElementById('authPreviewBtn');
   const authCancelBtn = document.getElementById('authCancelBtn');
 
-  /* ============ DISCORD AUTH POPUP (Hooked Sites) ============
-     Flow: Discord OAuth popup -> when it closes -> open the site in a NEW TAB */
+  /* ============ DISCORD AUTH POPUP (Hooked Sites) ============ */
   let discordAuthPopup = null, discordAuthPoll = null, discordPending = null;
 
   function finishDiscordAuth(openSite){
@@ -916,7 +1225,6 @@
     if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
     discordAuthPopup = null;
     if (openSite && discordPending) {
-      // Open the site in a new tab (user gesture if triggered by the banner button)
       window.open(discordPending.url, '_blank', 'noopener');
     }
     discordPending = null;
@@ -930,7 +1238,6 @@
     const top = Math.max(0, (window.screen.height - h) / 2);
     const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
     if (!popup) {
-      // Popup blocked -> just go straight to the site in a new tab
       window.open(siteUrl, '_blank', 'noopener');
       return;
     }
@@ -949,10 +1256,7 @@
     }, 400);
   }
 
-  /* ============ UNIFIED OPEN HANDLER ============
-     EVERYTHING opens in a new tab.
-     Hooked sites (Discord OAuth URLs) do the Discord popup auth FIRST,
-     then open the site in a new tab. Everything else opens directly. */
+  /* ============ UNIFIED OPEN HANDLER ============ */
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-url]');
     if (!btn) return;
@@ -962,7 +1266,6 @@
     if (!url || btn.dataset.busy === '1') return;
     const original = btn.textContent;
 
-    // Hooked site -> Discord popup auth, then new tab
     if (isDiscordAuthUrl(url)) {
       btn.disabled = true; btn.textContent = 'Opening...';
       openDiscordAuthPopup(url, siteUrl, title);
@@ -970,7 +1273,6 @@
       return;
     }
 
-    // Everything else -> straight to a new tab
     btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Opening...';
     window.open(url, '_blank', 'noopener');
     setTimeout(() => {
@@ -991,11 +1293,10 @@
       const status = (s.status || 'live').toLowerCase();
       const label = status === 'live' ? 'LIVE' : status === 'down' ? 'DOWN' : 'TESTING';
       const hasUrl = s.url && s.url !== '#';
-      const [c1, c2, glow] = accentFor(s);
-      const icon = s.icon || ICONS.spark;
       return `
         <div class="item site-card">
-          <div class="icon-badge" style="background:linear-gradient(135deg,${c1},${c2});box-shadow:0 0 18px ${glow};">${icon}</div>
+          ${moneyBgHTML()}
+          <div class="icon-badge">${falloutIconHTML()}</div>
           <div class="item-name">${esc(s.name)}</div>
           <div class="item-url">${esc(hostOf(s.url))}</div>
           <div class="item-desc">${esc(s.desc || '')}</div>
@@ -1003,9 +1304,13 @@
           <button type="button" class="auth-btn" data-open-url="${esc(s.url)}" data-preview-url="${esc(s.preview || s.url)}" data-open-title="${esc(s.name)}" ${hasUrl ? '' : 'disabled'}>Authorize with Discord</button>
         </div>`;
     }).join('');
+    siteList.querySelectorAll('canvas.money-canvas').forEach(initMoneyCanvas);
   }
   document.getElementById('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
   renderSites();
+
+  /* Attach money backgrounds to remaining cards + full dashboard bg */
+  attachMoneyBgToCards();
 
   /* ============ TABS ============ */
   const tabs = document.querySelectorAll('.tab');
@@ -1014,6 +1319,7 @@
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.toggle('active', t === tab));
       panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
+      setTimeout(() => moneyCanvases.forEach(resizeMoneyCanvas), 60);
     });
   });
 
@@ -1022,17 +1328,15 @@
   function tick(){ clockEl.textContent = new Date().toLocaleTimeString(); }
   tick(); setInterval(tick, 1000);
 
-  /* ============ NAVIGATION ============ */
+  /* ============ NAVIGATION (NO BACK BUTTON) ============ */
   const stage = document.getElementById('stage');
   const dashboard = document.getElementById('dashboard');
   const enterBtn = document.getElementById('enterBtn');
   const enterLabel = document.getElementById('enterLabel');
-  const backBtn = document.getElementById('backBtn');
   const atomOverlay = document.getElementById('atomOverlay');
 
   let busy = false, timers = [];
   function after(ms, fn){ timers.push(setTimeout(fn, ms)); }
-  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
   enterBtn.addEventListener('click', () => {
     if (busy) return; busy = true;
@@ -1045,18 +1349,11 @@
       stage.classList.add('hidden');
       dashboard.classList.remove('settled');
       dashboard.classList.add('visible');
-      after(1600, () => dashboard.classList.add('settled'));
+      after(1600, () => {
+        dashboard.classList.add('settled');
+        moneyCanvases.forEach(resizeMoneyCanvas);
+      });
     });
-  });
-
-  backBtn.addEventListener('click', () => {
-    clearTimers(); busy = false;
-    finishDiscordAuth(false); closeEmbed();
-    atomOverlay.classList.remove('active');
-    enterBtn.disabled = false; enterBtn.classList.remove('pressed');
-    enterLabel.textContent = 'Enter Dashboard';
-    dashboard.classList.remove('visible', 'settled');
-    stage.classList.remove('hidden');
   });
 
   /* ============ KEYBOARD SHORTCUTS ============ */
@@ -1074,6 +1371,7 @@
   refreshColorUI();
   resize();
   requestAnimationFrame(draw);
+  requestAnimationFrame(animateMoney);
 </script>
 
 </body>
