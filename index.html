@@ -62,45 +62,25 @@
   .top-right{position:fixed;top:18px;right:24px;z-index:30}
   .discord-pill{
     position:relative;
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:13px 24px;
-    border-radius:14px;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:13px 24px;border-radius:14px;
     border:1px solid rgba(130,150,255,.7);
     background:linear-gradient(135deg,#5865F2 0%,#4752c4 55%,#3c45a5 100%);
-    color:#ffffff;
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    text-decoration:none;
-    overflow:hidden;
+    color:#ffffff;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;overflow:hidden;
     box-shadow:0 0 22px rgba(88,101,242,.65), 0 8px 24px rgba(0,0,0,.45);
     animation:discordPulse 2.2s ease-in-out infinite;
     transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .discord-pill:hover{
-    transform:translateY(-2px) scale(1.04);
-    box-shadow:0 0 34px rgba(88,101,242,.98), 0 12px 30px rgba(0,0,0,.55);
-    filter:brightness(1.13);
-  }
+  .discord-pill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 34px rgba(88,101,242,.98), 0 12px 30px rgba(0,0,0,.55);filter:brightness(1.13)}
   .discord-pill:active{transform:scale(.97)}
   .discord-pill svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
   .discord-pill::before{
-    content:"";
-    position:absolute;
-    top:0;left:-120%;
-    width:65%;height:100%;
+    content:"";position:absolute;top:0;left:-120%;width:65%;height:100%;
     background:linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
-    transform:skewX(-20deg);
-    animation:discordShine 2.8s infinite;
-    pointer-events:none;
+    transform:skewX(-20deg);animation:discordShine 2.8s infinite;pointer-events:none;
   }
-  @keyframes discordShine{
-    0%{left:-120%}
-    45%,100%{left:160%}
-  }
+  @keyframes discordShine{0%{left:-120%}45%,100%{left:160%}}
   @keyframes discordPulse{
     0%,100%{box-shadow:0 0 18px rgba(88,101,242,.55), 0 8px 24px rgba(0,0,0,.45)}
     50%{box-shadow:0 0 34px rgba(88,101,242,.98), 0 0 50px rgba(114,137,218,.55), 0 8px 24px rgba(0,0,0,.45)}
@@ -115,49 +95,27 @@
 
   .hero{text-align:center;margin-bottom:26px;user-select:none;position:relative}
   .hero h1{
-    position:relative;
-    display:inline-block;
-    font-size:clamp(44px,6.8vw,84px);
-    font-weight:900;
-    letter-spacing:-.02em;
-    line-height:1.05;
+    position:relative;display:inline-block;
+    font-size:clamp(44px,6.8vw,84px);font-weight:900;letter-spacing:-.02em;line-height:1.05;
     background:linear-gradient(115deg,#ffffff 0%,#9aa8b8 28%,#ffffff 48%,#788694 68%,#ffffff 100%);
-    background-size:220% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
     animation:falloutShine 4.2s linear infinite, falloutFloat 3.8s ease-in-out infinite;
     filter:drop-shadow(0 0 16px rgba(91,108,255,.45)) drop-shadow(0 6px 24px rgba(0,0,0,.75));
   }
   body.light .hero h1{
     background:linear-gradient(115deg,#000000 0%,#2d2d2d 30%,#000000 50%,#383838 70%,#000000 100%);
-    background-size:220% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 4px 14px rgba(0,0,0,.18));
   }
-  @keyframes falloutShine{
-    0%{background-position:200% 50%}
-    100%{background-position:-200% 50%}
-  }
-  @keyframes falloutFloat{
-    0%,100%{transform:translateY(0) scale(1)}
-    50%{transform:translateY(-6px) scale(1.025)}
-  }
+  @keyframes falloutShine{0%{background-position:200% 50%}100%{background-position:-200% 50%}}
+  @keyframes falloutFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.025)}}
 
   .hero-sub{
-    margin-top:12px;
-    font-size:clamp(11px,1.3vw,14px);
-    font-weight:800;
-    letter-spacing:.45em;
-    text-transform:lowercase;
-    color:var(--muted);
+    margin-top:12px;font-size:clamp(11px,1.3vw,14px);font-weight:800;
+    letter-spacing:.45em;text-transform:lowercase;color:var(--muted);
     animation:subPulse 2.6s ease-in-out infinite, subTracking 5s ease-in-out infinite alternate;
   }
-  body.light .hero-sub{
-    animation:subPulseLight 2.6s ease-in-out infinite, subTracking 5s ease-in-out infinite alternate;
-  }
+  body.light .hero-sub{animation:subPulseLight 2.6s ease-in-out infinite, subTracking 5s ease-in-out infinite alternate}
   @keyframes subPulse{
     0%,100%{text-shadow:0 0 6px rgba(255,255,255,.15);opacity:.84}
     50%{text-shadow:0 0 18px rgba(120,255,220,.55), 0 0 32px rgba(91,108,255,.40);opacity:1}
@@ -166,10 +124,7 @@
     0%,100%{text-shadow:0 1px 0 rgba(255,255,255,.3);opacity:.86}
     50%{text-shadow:0 0 10px rgba(0,0,0,.2);opacity:1}
   }
-  @keyframes subTracking{
-    from{letter-spacing:.36em}
-    to{letter-spacing:.54em}
-  }
+  @keyframes subTracking{from{letter-spacing:.36em}to{letter-spacing:.54em}}
 
   .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
   .tab{
@@ -213,6 +168,7 @@
     width:100%;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
     display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;
     border-bottom:1px solid var(--row-border);transition:background .14s;font:inherit;
+    text-decoration:none;
   }
   .list-row:last-child{border-bottom:none}
   .list-row:hover{background:rgba(128,128,128,.08)}
@@ -259,6 +215,7 @@
     width:100%;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
     display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;
     border-bottom:1px solid var(--row-border);transition:background .14s;font:inherit;
+    text-decoration:none;
   }
   .tm-row:last-child{border-bottom:none}
   .tm-row:hover{background:rgba(128,128,128,.08)}
@@ -366,7 +323,7 @@
     display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:10px;
     border:1px solid rgba(255,255,255,.09);background:rgba(12,14,14,.85);color:#cfd8d6;
     font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
-    text-align:left;
+    text-align:left;text-decoration:none;
   }
   body.light .lh-item{border-color:rgba(20,20,20,.16);background:rgba(245,247,248,.88);color:#181c20}
   .lh-item:hover{border-color:rgba(255,255,255,.28);background:rgba(24,28,28,.95);color:#fff;transform:translateY(-1px)}
@@ -385,7 +342,7 @@
   .auth-banner-btn{
     padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
     background:transparent;color:#fff;font:inherit;font-size:10px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;
   }
   body.light .auth-banner-btn{border-color:rgba(20,20,20,.22);color:#111}
   .auth-banner-btn:hover{background:rgba(255,255,255,.12)}
@@ -469,34 +426,34 @@
             <h3>Tutorials</h3>
           </div>
           <div class="tm-list" id="tutorialsList">
-            <button type="button" class="tm-row" data-open-url="https://www.youtube.com/watch?v=fKksxz2Gdnc">
+            <a class="tm-row" href="https://www.youtube.com/watch?v=fKksxz2Gdnc" target="_blank" rel="noopener">
               <span class="row-info">
                 <span class="row-title">Webhook Setup</span>
                 <span class="row-desc">Configure webhooks for real-time notifications</span>
               </span>
               <span class="row-arrow">↗</span>
-            </button>
-            <button type="button" class="tm-row" data-open-url="https://streamable.com/dq8b82">
+            </a>
+            <a class="tm-row" href="https://streamable.com/dq8b82" target="_blank" rel="noopener">
               <span class="row-info">
                 <span class="row-title">Cookie Log iOS</span>
                 <span class="row-desc">Basic cookie extraction tutorial</span>
               </span>
               <span class="row-arrow">↗</span>
-            </button>
-            <button type="button" class="tm-row" data-open-url="https://streamable.com/ajao1g">
+            </a>
+            <a class="tm-row" href="https://streamable.com/ajao1g" target="_blank" rel="noopener">
               <span class="row-info">
                 <span class="row-title">Cookie Log PC</span>
                 <span class="row-desc">Basic cookie extraction tutorial</span>
               </span>
               <span class="row-arrow">↗</span>
-            </button>
-            <button type="button" class="tm-row" data-open-url="https://streamable.com/fgmhpd">
+            </a>
+            <a class="tm-row" href="https://streamable.com/fgmhpd" target="_blank" rel="noopener">
               <span class="row-info">
                 <span class="row-title">Cookie Log Android</span>
                 <span class="row-desc">Basic cookie extraction tutorial</span>
               </span>
               <span class="row-arrow">↗</span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -597,7 +554,7 @@
 
 <div class="auth-banner" id="authBanner">
   <span id="authBannerText">Waiting for Discord authorization...</span>
-  <button type="button" class="auth-banner-btn" id="authPreviewBtn">Open site now</button>
+  <a class="auth-banner-btn" id="authPreviewBtn" href="#" target="_blank" rel="noopener">Open site now</a>
   <button type="button" class="auth-banner-btn" id="authCancelBtn">Cancel</button>
 </div>
 
@@ -607,7 +564,7 @@
   const TAU = Math.PI * 2;
   const $ = (id) => document.getElementById(id);
 
-  /* Declare music elements FIRST so no TDZ / ReferenceError during init */
+  /* ============ DOM REFS ============ */
   const musicAudio = $('musicAudio');
   const musicUrl = $('musicUrl');
   const musicFile = $('musicFile');
@@ -615,14 +572,14 @@
   const musicInfo = $('musicInfo');
   const musicVol = $('musicVol');
 
-  function setMusicSource(src, name){
-    if (!musicAudio) return;
-    musicAudio.src = src || '';
-    musicInfo.textContent = name || 'No track loaded';
-    musicPlay.textContent = '▶';
-  }
+  const starCanvas = $('stars');
+  const starCtx = starCanvas.getContext('2d');
+  const rainCanvases = [];
+  const shooters = [];
+  let shootTimer = 0;
+  let stars = [];
 
-  /* ============ SITES / TOOLS / LINK HIDER DATA ============ */
+  /* ============ DATA ============ */
   const SITES = [
     {
       name: "Aeuther sites",
@@ -691,6 +648,14 @@
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+  function isDiscordAuthUrl(url){
+    try {
+      const h = new URL(url).hostname.toLowerCase();
+      return h === 'discord.com' || h.endsWith('.discord.com') || h === 'discord.gg' || h.endsWith('.discord.gg');
+    } catch { return /discord\.(com|gg)/i.test(url||''); }
+  }
+
+  /* ============ RENDER SITES AS REAL LINKS (works on Vercel/GitHub) ============ */
   function renderSites(filter = ''){
     const q = filter.trim().toLowerCase();
     const rows = SITES.filter(s => !q || s.name.toLowerCase().includes(q) || (s.desc||'').toLowerCase().includes(q));
@@ -699,19 +664,26 @@
       $('sitesList').innerHTML = `<div class="empty-msg">No sites found</div>`;
       return;
     }
-    $('sitesList').innerHTML = rows.map(s => `
-      <button type="button" class="list-row" data-open-url="${esc(s.url)}" data-preview-url="${esc(s.preview || s.url)}" data-open-title="${esc(s.name)}">
-        <span class="row-info">
-          <span class="row-title">${esc(s.name)}</span>
-          <span class="row-desc">${esc(s.desc)}</span>
-        </span>
-        <span class="row-arrow">↗</span>
-      </button>
-    `).join('');
+    $('sitesList').innerHTML = rows.map(s => {
+      const discord = isDiscordAuthUrl(s.url);
+      const href = discord ? (s.preview || s.url) : s.url;
+      return `
+        <a class="list-row" href="${esc(href)}" target="_blank" rel="noopener"
+           data-discord-auth="${discord ? '1' : '0'}"
+           data-discord-url="${esc(s.url)}"
+           data-open-title="${esc(s.name)}">
+          <span class="row-info">
+            <span class="row-title">${esc(s.name)}</span>
+            <span class="row-desc">${esc(s.desc)}</span>
+          </span>
+          <span class="row-arrow">↗</span>
+        </a>`;
+    }).join('');
   }
   $('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
   renderSites();
 
+  /* TOOLS AS REAL LINKS */
   $('toolsList').innerHTML = TOOLS.map(t => {
     if (t.action === 'linkhider') {
       return `
@@ -724,34 +696,28 @@
         </button>`;
     }
     return `
-      <button type="button" class="list-row" data-open-url="${esc(t.url)}" data-open-title="${esc(t.name)}">
+      <a class="list-row" href="${esc(t.url)}" target="_blank" rel="noopener" data-open-title="${esc(t.name)}">
         <span class="row-info">
           <span class="row-title">${esc(t.name)}</span>
           <span class="row-desc">${esc(t.desc)}</span>
         </span>
         <span class="row-arrow">↗</span>
-      </button>`;
+      </a>`;
   }).join('');
 
+  /* LINK HIDER ITEMS AS REAL LINKS */
   $('lhGrid').innerHTML = LINK_HIDER_ITEMS.map(item => `
-    <button type="button" class="lh-item" data-open-url="${esc(item.url)}" data-open-title="${esc(item.name)}">
+    <a class="lh-item" href="${esc(item.url)}" target="_blank" rel="noopener">
       <span>${esc(item.name)}</span>
       ${item.badge ? `<span class="lh-badge">${esc(item.badge)}</span>` : ''}
-    </button>
+    </a>
   `).join('');
 
   $('lhBackBtn').addEventListener('click', () => {
     $('linkHiderView').classList.remove('active');
   });
 
-  /* ============ DISCORD AUTH POPUP ============ */
-  function isDiscordAuthUrl(url){
-    try {
-      const h = new URL(url).hostname.toLowerCase();
-      return h === 'discord.com' || h.endsWith('.discord.com') || h === 'discord.gg' || h.endsWith('.discord.gg');
-    } catch { return /discord\.(com|gg)/i.test(url||''); }
-  }
-
+  /* ============ DISCORD AUTH POPUP FLOW ============ */
   const authBanner = $('authBanner');
   const authBannerText = $('authBannerText');
   const authPreviewBtn = $('authPreviewBtn');
@@ -764,7 +730,20 @@
     authBanner.classList.remove('active');
     if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
     discordAuthPopup = null;
-    if (openSite && discordPending) window.open(discordPending.url, '_blank', 'noopener');
+
+    if (openSite && discordPending) {
+      // Try to open, but if popup blocker blocks it, leave a direct link in the banner
+      const win = window.open(discordPending.url, '_blank', 'noopener');
+      if (!win) {
+        // Keep banner visible with a real link user can click
+        authPreviewBtn.href = discordPending.url;
+        authPreviewBtn.textContent = 'Click to open ' + (discordPending.title || 'site');
+        authBannerText.textContent = 'Authorization complete — click to open site';
+        authCancelBtn.textContent = 'Close';
+        authCancelBtn.onclick = () => authBanner.classList.remove('active');
+        authBanner.classList.add('active');
+      }
+    }
     discordPending = null;
   }
 
@@ -776,16 +755,23 @@
     const top = Math.max(0, (window.screen.height - h) / 2);
     const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
     if (!popup) {
-      window.open(siteUrl, '_blank', 'noopener');
+      // Popup blocked -> open site directly via anchor click (works on Vercel)
+      const a = document.createElement('a');
+      a.href = siteUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       return;
     }
     discordAuthPopup = popup;
     discordPending = { url: siteUrl, title };
 
     authBannerText.textContent = 'Waiting for Discord authorization...';
+    authPreviewBtn.href = siteUrl;
     authPreviewBtn.textContent = 'Open site now';
     authCancelBtn.textContent = 'Cancel';
-    authPreviewBtn.onclick = () => finishDiscordAuth(true);
     authCancelBtn.onclick = () => finishDiscordAuth(false);
     authBanner.classList.add('active');
 
@@ -794,27 +780,26 @@
     }, 300);
   }
 
+  /* Handle Discord OAuth row clicks (intercept native navigation for popup auth) */
   document.addEventListener('click', (e) => {
     const lhTrigger = e.target.closest('[data-open-linkhider]');
     if (lhTrigger) {
+      e.preventDefault();
       $('linkHiderView').classList.add('active');
       return;
     }
 
-    const btn = e.target.closest('[data-open-url]');
-    if (!btn) return;
-    const url = btn.dataset.openUrl;
-    const siteUrl = btn.dataset.previewUrl || url;
-    const title = btn.dataset.openTitle || 'View';
-    if (!url) return;
-
-    if (isDiscordAuthUrl(url)) {
-      openDiscordAuthPopup(url, siteUrl, title);
-      return;
+    const discordLink = e.target.closest('[data-discord-auth="1"]');
+    if (discordLink) {
+      e.preventDefault();
+      const authUrl = discordLink.dataset.discordUrl;
+      const siteUrl = discordLink.getAttribute('href') || authUrl;
+      const title = discordLink.dataset.openTitle || 'View';
+      openDiscordAuthPopup(authUrl, siteUrl, title);
     }
-    window.open(url, '_blank', 'noopener');
   });
 
+  /* ============ TABS ============ */
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
@@ -825,7 +810,7 @@
   });
 
   /* ============ PER-THEME SETTINGS ============ */
-  const SETTINGS_KEY = 'fb-theme-settings-v2';
+  const SETTINGS_KEY = 'fb-theme-settings-v3';
 
   const DEFAULT_PROFILE = {
     starColor: 'theme',
@@ -852,8 +837,8 @@
       const parsed = JSON.parse(raw);
       if (parsed && parsed.theme) STATE.theme = parsed.theme === 'light' ? 'light' : 'dark';
       if (parsed && parsed.profiles) {
-        if (parsed.profiles.dark) Object.assign(STATE.profiles.dark, parsed.profiles.dark);
-        if (parsed.profiles.light) Object.assign(STATE.profiles.light, parsed.profiles.light);
+        if (parsed.profiles.dark) STATE.profiles.dark = { ...DEFAULT_PROFILE, ...parsed.profiles.dark };
+        if (parsed.profiles.light) STATE.profiles.light = { ...DEFAULT_PROFILE, ...parsed.profiles.light };
       }
     }
   } catch{}
@@ -916,11 +901,14 @@
     });
   }
 
+  /* FIX: apply inline --ink on body (beats body.light CSS rule) */
   function applyTextColor(){
     const prof = currentProfile();
-    const root = document.documentElement;
-    if (prof.textColor) root.style.setProperty('--ink', prof.textColor);
-    else root.style.removeProperty('--ink');
+    if (prof.textColor) {
+      document.body.style.setProperty('--ink', prof.textColor);
+    } else {
+      document.body.style.removeProperty('--ink');
+    }
   }
 
   function applyTheme(theme){
@@ -935,6 +923,13 @@
     syncSettingsUI();
     applyTextColor();
     resizeAll();
+  }
+
+  function setMusicSource(src, name){
+    if (!musicAudio) return;
+    musicAudio.src = src || '';
+    musicInfo.textContent = name || 'No track loaded';
+    musicPlay.textContent = '▶';
   }
 
   function syncSettingsUI(){
@@ -979,7 +974,7 @@
     saveSettings();
   });
 
-  /* Music controls */
+  /* MUSIC LISTENERS */
   musicUrl.addEventListener('change', () => {
     const url = musicUrl.value.trim();
     currentProfile().musicUrl = url;
@@ -1013,7 +1008,6 @@
   });
 
   /* ============ RAIN BACKGROUND ============ */
-  const rainCanvases = [];
   function makeRainDrop(){
     return {
       x: Math.random(), y: Math.random(),
@@ -1118,12 +1112,6 @@
   }
 
   /* ============ STARS + FALLING STARS ============ */
-  const starCanvas = $('stars');
-  const starCtx = starCanvas.getContext('2d');
-  const shooters = [];
-  let shootTimer = 0;
-  let stars = [];
-
   function hexToRgb(hex){
     const h = hex.replace('#',''); const n = parseInt(h, 16);
     return [(n>>16)&255, (n>>8)&255, n&255];
