@@ -6,602 +6,605 @@
 <title>Fallout Beaming Dashboard</title>
 <style>
   :root {
-    --bg:#eef5f7;
-    --ink:#141a19;
-    --muted:#4f625f;
+    --bg:#050707;
+    --panel:rgba(13,15,15,.86);
+    --panel-head:rgba(18,21,21,.92);
+    --row-border:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.09);
+    --ink:#f3f5f5;
+    --ink-custom:#f3f5f5;
+    --muted:#7d8a88;
     --accent:#5b6cff;
     --accent-hover:#4a5ae8;
-    --line:rgba(20,26,25,.20);
-    --panel:rgba(255,255,255,.82);
-    --card:rgba(255,255,255,.88);
-    --card-solid:#f7fbfc;
-    --panel-solid:rgba(255,255,255,.72);
-    --head-bg:rgba(255,255,255,.78);
-    --footer-bg:rgba(255,255,255,.84);
-    --glass-border:rgba(20,26,25,.16);
-    --search-bg:rgba(255,255,255,.94);
-    --search-text:#141a19;
-    --input-bg:#ffffff;
-    --input-text:#141a19;
-    --orbit:rgba(20,26,25,.55);
-    --shutter:#eef5f7;
-    --rain-bg-1:#e6f3f6;
-    --rain-bg-2:#f6fbfc;
-    --rain-bg-3:#cfe4ea;
-    --rain-streak-a:rgba(58,104,120,0);
-    --rain-streak-b:rgba(58,104,120,.42);
-    --rain-streak-c:rgba(22,54,68,.72);
-    --rain-scrim:linear-gradient(180deg, rgba(244,251,252,.28), rgba(206,230,236,.46));
-    --hover-border:#3f6f7a;
-    --dash-base:#eef5f7;
-    --swatch-bg:#ffffff;
-    --switch-off:rgba(20,26,25,.25);
-    --switch-thumb:#ffffff;
-    --range-track:rgba(20,26,25,.22);
-    --seg-border:rgba(20,26,25,.22);
+    --rain-bg:#06110f;
+    --rain-scrim:linear-gradient(180deg, rgba(3,8,7,.38), rgba(2,6,5,.62));
+    --grid-line:rgba(255,255,255,.025);
+    --switch-off:rgba(255,255,255,.22);
+    --range-track:rgba(255,255,255,.22);
+    --input-bg:rgba(0,0,0,.4);
+    --input-text:#fff;
   }
-  body.dark {
-    --bg:#0d0d10;
-    --ink:#f2f2f4;
-    --muted:#b7d1c8;
-    --line:rgba(255,255,255,.20);
-    --panel:rgba(20,20,24,.8);
-    --card:rgba(26,26,32,.92);
-    --card-solid:#071d17;
-    --panel-solid:rgba(4,16,14,.50);
-    --head-bg:rgba(3,12,10,.64);
-    --footer-bg:rgba(4,16,12,.78);
-    --glass-border:rgba(255,255,255,.18);
-    --search-bg:rgba(0,0,0,.38);
-    --search-text:#ffffff;
-    --input-bg:rgba(0,0,0,.35);
-    --input-text:#ffffff;
-    --orbit:rgba(255,255,255,.55);
-    --shutter:#0d0d10;
-    --rain-bg-1:#09211d;
-    --rain-bg-2:#051411;
-    --rain-bg-3:#030b0a;
-    --rain-streak-a:rgba(190,245,255,0);
-    --rain-streak-b:rgba(190,245,255,.55);
-    --rain-streak-c:rgba(235,255,255,.95);
-    --rain-scrim:linear-gradient(180deg, rgba(4,18,16,.28), rgba(2,10,9,.56));
-    --hover-border:#7ee8d0;
-    --dash-base:#04100e;
-    --swatch-bg:#0d0d10;
-    --switch-off:rgba(255,255,255,.25);
-    --switch-thumb:#ffffff;
-    --range-track:rgba(255,255,255,.28);
-    --seg-border:rgba(255,255,255,.25);
+  body.light {
+    --bg:#e3e5e7;
+    --panel:rgba(235,237,239,.84);
+    --panel-head:rgba(228,230,232,.84);
+    --row-border:rgba(20,20,20,.12);
+    --border:rgba(20,20,20,.16);
+    --ink:#111315;
+    --ink-custom:#111315;
+    --muted:#4b5156;
+    --rain-bg:#e3e5e7;
+    --rain-scrim:linear-gradient(180deg, rgba(227,229,231,.10), rgba(215,218,221,.20));
+    --grid-line:rgba(0,0,0,.035);
+    --switch-off:rgba(20,20,20,.24);
+    --range-track:rgba(20,20,20,.24);
+    --input-bg:rgba(255,255,255,.72);
+    --input-text:#111315;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:var(--bg);font-family:"Courier New",Courier,monospace;color:var(--ink);overflow:hidden;transition:background .3s,color .3s}
-  #stars{position:fixed;inset:0;z-index:0;display:block;pointer-events:none}
-  .cursor-dot{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:200;opacity:0;transition:opacity .2s;will-change:transform,background}
-  @media (hover:none),(pointer:coarse){.cursor-dot{display:none!important}}
+  html,body{height:100%;background:var(--bg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
 
-  .top-left{position:fixed;top:16px;left:22px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .2s}
-  .pill:hover{border-color:var(--ink);transform:translateY(-1px)}
-  .pill.join{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .pill.join:hover{background:var(--accent);color:#fff}
-  .pill svg{width:14px;height:14px;fill:currentColor}
+  .dash-full-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:var(--rain-bg)}
+  .rain-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--rain-bg)}
+  .rain-bg canvas.rain-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .rain-bg::after{content:"";position:absolute;inset:0;background:var(--rain-scrim);pointer-events:none}
 
-  .color-panel{position:fixed;top:58px;left:22px;z-index:40;width:240px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.2);display:none}
-  .color-panel.open{display:block;animation:pop .25s ease}
-  @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
-  .color-panel-title{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  .color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .swatch{background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0;font:inherit}
-  .swatch-circle{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);transition:transform .15s}
+  .grid-overlay{
+    position:fixed;inset:0;z-index:2;pointer-events:none;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at center, rgba(0,0,0,.85), transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse at center, rgba(0,0,0,.85), transparent 85%);
+  }
+
+  #stars{position:fixed;inset:0;z-index:3;display:block;pointer-events:none}
+
+  .top-right{position:fixed;top:18px;right:24px;z-index:30}
+  .discord-pill{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 24px;
+    border-radius:14px;
+    border:1px solid rgba(130,150,255,.7);
+    background:linear-gradient(135deg,#5865F2 0%,#4752c4 55%,#3c45a5 100%);
+    color:#ffffff;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    overflow:hidden;
+    box-shadow:0 0 22px rgba(88,101,242,.65), 0 8px 24px rgba(0,0,0,.45);
+    animation:discordPulse 2.2s ease-in-out infinite;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .discord-pill:hover{
+    transform:translateY(-2px) scale(1.04);
+    box-shadow:0 0 34px rgba(88,101,242,.98), 0 12px 30px rgba(0,0,0,.55);
+    filter:brightness(1.13);
+  }
+  .discord-pill:active{transform:scale(.97)}
+  .discord-pill svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+  .discord-pill::before{
+    content:"";
+    position:absolute;
+    top:0;left:-120%;
+    width:65%;height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+    transform:skewX(-20deg);
+    animation:discordShine 2.8s infinite;
+    pointer-events:none;
+  }
+  @keyframes discordShine{
+    0%{left:-120%}
+    45%,100%{left:160%}
+  }
+  @keyframes discordPulse{
+    0%,100%{box-shadow:0 0 18px rgba(88,101,242,.55), 0 8px 24px rgba(0,0,0,.45)}
+    50%{box-shadow:0 0 34px rgba(88,101,242,.98), 0 0 50px rgba(114,137,218,.55), 0 8px 24px rgba(0,0,0,.45)}
+  }
+
+  .page-view{
+    position:relative;z-index:5;height:100%;overflow-y:auto;padding:52px 20px 60px;
+    display:flex;flex-direction:column;align-items:center;overscroll-behavior:contain;
+  }
+  .page-view::-webkit-scrollbar{width:6px}
+  .page-view::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:999px}
+
+  /* ANIMATED HERO LOGO + SUBTITLE */
+  .hero{text-align:center;margin-bottom:26px;user-select:none;position:relative}
+  .hero h1{
+    position:relative;
+    display:inline-block;
+    font-size:clamp(44px,6.8vw,84px);
+    font-weight:900;
+    letter-spacing:-.02em;
+    line-height:1.05;
+    background:linear-gradient(115deg,#ffffff 0%,#9aa8b8 28%,#ffffff 48%,#788694 68%,#ffffff 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:falloutShine 4.2s linear infinite, falloutFloat 3.8s ease-in-out infinite;
+    filter:drop-shadow(0 0 16px rgba(91,108,255,.45)) drop-shadow(0 6px 24px rgba(0,0,0,.75));
+  }
+  body.light .hero h1{
+    background:linear-gradient(115deg,#000000 0%,#2d2d2d 30%,#000000 50%,#383838 70%,#000000 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 4px 14px rgba(0,0,0,.18));
+  }
+  @keyframes falloutShine{
+    0%{background-position:200% 50%}
+    100%{background-position:-200% 50%}
+  }
+  @keyframes falloutFloat{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-6px) scale(1.025)}
+  }
+
+  .hero-sub{
+    margin-top:12px;
+    font-size:clamp(11px,1.3vw,14px);
+    font-weight:800;
+    letter-spacing:.45em;
+    text-transform:lowercase;
+    color:var(--muted);
+    animation:subPulse 2.6s ease-in-out infinite, subTracking 5s ease-in-out infinite alternate;
+  }
+  body.light .hero-sub{
+    animation:subPulseLight 2.6s ease-in-out infinite, subTracking 5s ease-in-out infinite alternate;
+  }
+  @keyframes subPulse{
+    0%,100%{text-shadow:0 0 6px rgba(255,255,255,.15);opacity:.84}
+    50%{text-shadow:0 0 18px rgba(120,255,220,.55), 0 0 32px rgba(91,108,255,.40);opacity:1}
+  }
+  @keyframes subPulseLight{
+    0%,100%{text-shadow:0 1px 0 rgba(255,255,255,.3);opacity:.86}
+    50%{text-shadow:0 0 10px rgba(0,0,0,.2);opacity:1}
+  }
+  @keyframes subTracking{
+    from{letter-spacing:.36em}
+    to{letter-spacing:.54em}
+  }
+
+  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{
+    padding:9px 20px;border-radius:999px;border:1px solid var(--border);background:var(--panel);
+    color:var(--muted);font:inherit;font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;cursor:pointer;transition:all .15s;
+  }
+  .tab:hover{border-color:var(--ink);color:var(--ink)}
+  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .main-card{
+    width:100%;max-width:1060px;border-radius:16px;border:1px solid var(--border);
+    background:var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;
+    position:relative;isolation:isolate;
+  }
+  body.light .main-card{box-shadow:0 12px 32px rgba(0,0,0,.14)}
+
+  .panel-section{display:none}
+  .panel-section.active{display:block}
+
+  .panel-head{
+    display:flex;align-items:center;gap:12px;padding:16px 20px;
+    background:var(--panel-head);border-bottom:1px solid var(--row-border);flex-wrap:wrap;
+  }
+  .panel-head h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .count{
+    font-size:10px;letter-spacing:.1em;padding:3px 9px;border-radius:999px;
+    background:rgba(128,128,128,.2);color:var(--muted);text-transform:uppercase;
+  }
+  body.light .count{background:rgba(0,0,0,.1);color:#2a2f33}
+  .search{
+    margin-left:auto;padding:8px 14px;border-radius:10px;border:1px solid var(--border);
+    background:var(--input-bg);color:var(--input-text);font:inherit;font-size:12px;
+    outline:none;width:240px;transition:border-color .15s;
+  }
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--accent)}
+
+  .list-rows{display:flex;flex-direction:column}
+  .list-row{
+    width:100%;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;
+    border-bottom:1px solid var(--row-border);transition:background .14s;font:inherit;
+  }
+  .list-row:last-child{border-bottom:none}
+  .list-row:hover{background:rgba(128,128,128,.08)}
+  body.light .list-row:hover{background:rgba(0,0,0,.045)}
+  .row-info{min-width:0;display:flex;flex-direction:column;gap:4px}
+  .row-title{font-size:14px;font-weight:700;color:var(--ink)}
+  .row-desc{font-size:12px;color:var(--muted);line-height:1.35}
+  .row-arrow{flex-shrink:0;color:var(--muted);font-size:15px;transition:transform .14s,color .14s}
+  .list-row:hover .row-arrow{color:var(--ink);transform:translate(2px,-2px)}
+
+  .empty-msg{padding:28px;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* CLASSIC JOIN DISCORD PROMPT UNDER HOOKED SITES */
+  .sites-discord-cta{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:14px;padding:26px 20px 24px;border-top:1px solid var(--row-border);
+  }
+  .sites-discord-cta p{font-size:13px;color:var(--muted);line-height:1.55;max-width:380px}
+  .join-discord-classic{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:12px 26px;border-radius:12px;border:none;background:#cfd8d6;color:#0b0d0d;
+    font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;
+    transition:transform .12s, background .15s;
+  }
+  body.light .join-discord-classic{background:#222528;color:#f3f5f5}
+  .join-discord-classic:hover{background:#ffffff;transform:translateY(-1px)}
+  body.light .join-discord-classic:hover{background:#0e1011;color:#ffffff}
+  .join-discord-classic:active{transform:scale(.97)}
+  .join-discord-classic svg{width:18px;height:18px;fill:currentColor}
+
+  /* TUTORIALS & METHODS */
+  .tm-wrap{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tm-card{border:1px solid var(--border);border-radius:14px;background:var(--panel-head);overflow:hidden;display:flex;flex-direction:column}
+  .tm-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--row-border)}
+  .tm-icon{
+    width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+    background:rgba(128,128,128,.08);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);flex-shrink:0;
+  }
+  body.light .tm-icon{background:rgba(255,255,255,.55)}
+  .tm-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .tm-head h3{font-size:15px;font-weight:700;color:var(--ink)}
+
+  .tm-list{display:flex;flex-direction:column}
+  .tm-row{
+    width:100%;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;
+    border-bottom:1px solid var(--row-border);transition:background .14s;font:inherit;
+  }
+  .tm-row:last-child{border-bottom:none}
+  .tm-row:hover{background:rgba(128,128,128,.08)}
+  body.light .tm-row:hover{background:rgba(0,0,0,.045)}
+  .tm-row .row-title{font-size:13.5px}
+  .tm-row .row-desc{font-size:11.5px}
+
+  .methods-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 24px;gap:18px;min-height:280px}
+  .methods-empty p{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px}
+  .methods-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+
+  .join-methods-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 24px;border-radius:12px;
+    border:none;background:#cfd8d6;color:#0b0d0d;font:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;text-decoration:none;transition:transform .12s,background .15s;min-width:210px;
+  }
+  body.light .join-methods-btn{background:#222528;color:#f3f5f5}
+  .join-methods-btn:hover{background:#ffffff;transform:translateY(-1px)}
+  body.light .join-methods-btn:hover{background:#0e1011;color:#ffffff}
+  .join-methods-btn:active{transform:scale(.97)}
+  .join-methods-btn svg{width:18px;height:18px;fill:currentColor}
+
+  .paid-methods-btn{
+    display:inline-flex;align-items:center;justify-content:center;padding:11px 24px;border-radius:12px;
+    border:1px solid var(--border);background:rgba(128,128,128,.08);color:var(--ink);
+    font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;
+    cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s,transform .12s;min-width:210px;
+  }
+  body.light .paid-methods-btn{background:rgba(255,255,255,.55)}
+  .paid-methods-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.16);transform:translateY(-1px)}
+  body.light .paid-methods-btn:hover{background:rgba(255,255,255,.85)}
+  .paid-methods-btn:active{transform:scale(.97)}
+
+  /* SETTINGS */
+  .settings-body{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+  .setting-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:12px 16px;border:1px solid var(--row-border);border-radius:12px;
+    background:rgba(128,128,128,.04);flex-wrap:wrap;transition:border-color .15s;
+  }
+  body.light .setting-row{background:rgba(255,255,255,.42)}
+  .setting-row:hover{border-color:var(--border)}
+  .setting-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+  .setting-label .val{color:var(--muted);font-weight:400;margin-left:6px}
+  .setting-control{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .color-mini{display:flex;gap:6px;flex-wrap:wrap}
+  .swatch{background:transparent;border:none;cursor:pointer;display:flex;padding:0}
+  .swatch-circle{width:20px;height:20px;border-radius:50%;border:1px solid var(--border)}
   .swatch:hover .swatch-circle{transform:scale(1.15)}
   .swatch-theme{background:linear-gradient(135deg,#111 50%,#fff 50%)}
   .swatch-rainbow{background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#32ade6,#007aff,#af52de,#ff2d95,#ff3b30)}
-  .swatch-label{font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .swatch.selected .swatch-circle{outline:2px solid var(--ink);outline-offset:2px}
-  .swatch.selected .swatch-label{color:var(--ink)}
 
-  .stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .35s}
-  .stage.hidden{opacity:0;pointer-events:none}
-  .stage h1{font-size:clamp(26px,4.5vw,50px);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .rule{width:88px;height:1px;background:var(--ink);margin:16px auto 12px}
-  .subtitle{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
-  .enter-btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:12px 30px;border:none;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 20px rgba(91,108,255,.45);transition:all .2s;overflow:hidden}
-  .enter-btn:hover{background:var(--accent-hover);box-shadow:0 0 28px rgba(91,108,255,.65)}
-  .enter-btn:active{transform:scale(.97)}
-  .enter-btn:disabled{opacity:.85;cursor:default}
-  .enter-btn svg{width:17px;height:17px;fill:currentColor}
-  .enter-btn.pressed{animation:btnPress .42s ease}
-  @keyframes btnPress{0%{transform:scale(1)}35%{transform:scale(.92)}100%{transform:scale(1);box-shadow:0 0 30px rgba(91,108,255,.8)}}
-  .enter-btn::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(91,108,255,.65);opacity:0;pointer-events:none}
-  .enter-btn.pressed::after{animation:btnRing .55s ease-out forwards}
-  @keyframes btnRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-  .footnote{margin-top:22px;font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-
-  .atom-overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .28s,background .3s}
-  .atom-overlay.active{opacity:1;pointer-events:auto}
-  .atom{position:relative;width:140px;height:140px}
-  .nucleus{position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(128,128,128,.12),0 0 18px rgba(128,128,128,.25);animation:nucPulse 1.2s ease-in-out infinite}
-  @keyframes nucPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-  .orbit{position:absolute;top:50%;left:50%;width:130px;height:46px;margin:-23px 0 0 -65px;border:1px solid var(--orbit);border-radius:50%;transform-origin:center}
-  .orbit::after{content:"";position:absolute;top:50%;right:-3.5px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
-  .orbit:nth-child(1){animation:o1 1.4s linear infinite}
-  .orbit:nth-child(2){animation:o2 1.8s linear infinite}
-  .orbit:nth-child(3){animation:o3 2.2s linear infinite}
-  @keyframes o1{to{transform:rotate(360deg)}}
-  @keyframes o2{from{transform:rotate(60deg)}to{transform:rotate(-300deg)}}
-  @keyframes o3{from{transform:rotate(120deg)}to{transform:rotate(480deg)}}
-
-  .dashboard{position:fixed;inset:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden;background:var(--dash-base)}
-  .dashboard.visible{opacity:1;pointer-events:auto}
-  .shutter{position:absolute;left:0;right:0;height:50%;background:var(--shutter);z-index:5;pointer-events:none;transition:background .3s}
-  .shutter-top{top:0;border-bottom:1px solid var(--ink);transform:translateY(-100%)}
-  .shutter-bottom{bottom:0;border-top:1px solid var(--ink);transform:translateY(100%)}
-  .dashboard.visible .shutter-top{animation:sTop 1.5s cubic-bezier(.7,0,.3,1) forwards}
-  .dashboard.visible .shutter-bottom{animation:sBot 1.5s cubic-bezier(.7,0,.3,1) forwards}
-  @keyframes sTop{0%{transform:translateY(-100%)}30%{transform:translateY(0)}50%{transform:translateY(0)}100%{transform:translateY(-100%)}}
-  @keyframes sBot{0%{transform:translateY(100%)}30%{transform:translateY(0)}50%{transform:translateY(0)}100%{transform:translateY(100%)}}
-  .dash-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleY(.15);opacity:0;text-align:center;z-index:6;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.15),top .65s cubic-bezier(.2,.8,.2,1)}
-  .dashboard.visible .dash-title{opacity:1;transform:translate(-50%,-50%) scaleY(1);transition-delay:.65s,.65s,0s}
-  .dashboard.settled .dash-title{top:18px;transform:translate(-50%,0) scaleY(1);transition-delay:0s,0s,0s}
-  .dash-title h1{font-size:clamp(20px,3.4vw,36px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink);text-shadow:0 2px 12px rgba(0,0,0,.22)}
-  body.dark .dash-title h1{text-shadow:0 2px 12px rgba(0,0,0,.7)}
-  .dash-title .rule{width:100px;margin:8px auto 0;background:var(--ink)}
-
-  /* FULL DASHBOARD SPEEDING RAIN BACKGROUND */
-  .dash-full-bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-    overflow:hidden;
-    background:var(--rain-bg-2);
-  }
-
-  .dash-inner{position:absolute;inset:0;z-index:3;padding:86px 32px 50px;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .45s ease .05s}
-  .dashboard.settled .dash-inner{opacity:1;pointer-events:auto}
-
-  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-  .tab{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);font:inherit;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .2s}
-  .tab:hover{border-color:var(--ink);transform:translateY(-1px)}
-  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-
-  .panels{flex:1;min-height:0;display:flex}
-  .panel{
-    position:relative;
-    flex:1;
-    min-height:0;
-    display:none;
-    flex-direction:column;
-    border:1px solid var(--glass-border);
-    border-radius:14px;
-    background:var(--panel-solid);
-    backdrop-filter:blur(8px);
-    overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,.18);
-  }
-  .panel.active{display:flex;animation:panelIn .35s ease}
-  @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  .panel-head{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--glass-border);flex-wrap:wrap;background:var(--head-bg)}
-  .panel-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-  .count{font-size:9px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;background:rgba(128,128,128,.22);color:var(--muted);text-transform:uppercase}
-  .search{margin-left:auto;padding:6px 14px;border-radius:999px;border:1px solid var(--glass-border);background:var(--search-bg);font:inherit;font-size:10px;color:var(--search-text);outline:none;width:210px;transition:all .2s}
-  .search::placeholder{color:var(--muted)}
-  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.25)}
-
-  .panel-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
-  .panel-body.sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .panel-body::-webkit-scrollbar{width:6px}
-  .panel-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
-
-  .empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-
-  /* REUSABLE SPEEDING RAIN LAYER (full bg + every card) */
-  .rain-bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-    overflow:hidden;
-    pointer-events:none;
-    background:var(--rain-bg-1);
-  }
-  .rain-bg canvas.rain-canvas{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    display:block;
-  }
-  .rain-bg::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:var(--rain-scrim);
-    pointer-events:none;
-  }
-
-  .item,.method-card,.tools-card-hero,.setting-row{
-    position:relative;
-    overflow:hidden;
-    isolation:isolate;
-  }
-  .item > *:not(.rain-bg),
-  .method-card > *:not(.rain-bg),
-  .tools-card-hero > *:not(.rain-bg),
-  .setting-row > *:not(.rain-bg){
-    position:relative;
-    z-index:2;
-  }
-
-  .item{
-    border:1px solid var(--glass-border);
-    border-radius:10px;
-    background:var(--card-solid);
-    padding:12px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    color:var(--ink);
-    transition:transform .18s,box-shadow .18s,border-color .18s;
-    animation:cardIn .4s ease backwards;
-  }
-  .item:nth-child(1){animation-delay:.02s}.item:nth-child(2){animation-delay:.06s}.item:nth-child(3){animation-delay:.10s}.item:nth-child(4){animation-delay:.14s}.item:nth-child(5){animation-delay:.18s}.item:nth-child(6){animation-delay:.22s}
-  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .item:hover{transform:translateY(-2px);border-color:var(--hover-border);box-shadow:0 6px 18px rgba(0,0,0,.22)}
-
-  .item-name{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-  .item-url{font-size:10px;color:var(--muted);word-break:break-all}
-  .item-desc{font-size:10px;line-height:1.5;color:var(--muted)}
-
-  .pill-tag{font-size:8px;font-weight:700;letter-spacing:.11em;padding:2px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-  .pill-tag.live{background:rgba(31,157,85,.18);color:#0f6b3b}
-  .pill-tag.down{background:rgba(192,57,43,.18);color:#9e2b20}
-  .pill-tag.testing{background:rgba(183,121,31,.22);color:#7c5210}
-  body.dark .pill-tag.live{background:rgba(31,157,85,.28);color:#7af5b2}
-  body.dark .pill-tag.down{background:rgba(192,57,43,.28);color:#ff9d90}
-  body.dark .pill-tag.testing{background:rgba(183,121,31,.3);color:#f5c16c}
-
-  /* FALLOUT ICON STYLING */
-  .site-card{align-items:center;text-align:center;padding:16px 12px;gap:6px}
-  .site-card .icon-badge{width:96px;height:72px;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:#fff;overflow:hidden;background:#d7dad8;border:1px solid rgba(0,0,0,.18);box-shadow:0 4px 14px rgba(0,0,0,.22)}
-  .site-card:hover .icon-badge{transform:scale(1.08) rotate(-2deg)}
-  .site-card .item-name{font-size:12px;letter-spacing:.09em}
-  .site-card .item-desc{max-width:95%;font-size:10px}
-
-  .fallout-icon-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#d9dcdb}
-  .fallout-icon-wrap svg{width:100%;height:100%;display:block}
-  .fallout-gif-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s;pointer-events:none}
-  .fallout-gif-overlay.loaded{opacity:1}
-
-  .auth-btn,.method-btn,.tools-btn-hero{margin-top:4px;padding:8px 18px;border:none;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 14px rgba(91,108,255,.4);transition:all .2s;position:relative;overflow:hidden}
-  .auth-btn:hover:not(:disabled),.method-btn:hover:not(:disabled),.tools-btn-hero:hover:not(:disabled){background:var(--accent-hover);box-shadow:0 0 22px rgba(91,108,255,.65);transform:translateY(-1px)}
-  .auth-btn:active:not(:disabled),.method-btn:active:not(:disabled),.tools-btn-hero:active:not(:disabled){transform:scale(.96)}
-  .auth-btn:disabled,.method-btn:disabled,.tools-btn-hero:disabled{opacity:.75;cursor:default}
-
-  .method-hero,.tools-hero{position:relative;z-index:2;flex:1;min-height:0;display:flex;padding:18px;overflow:auto;gap:18px;align-items:stretch}
-  .method-card,.tools-card-hero{flex:1 1 0;min-width:0;min-height:0;width:100%;border:1px solid var(--glass-border);border-radius:12px;background:var(--card-solid);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px 20px;transition:border-color .2s,box-shadow .2s}
-  .method-card:hover,.tools-card-hero:hover{border-color:var(--hover-border);box-shadow:0 8px 24px rgba(0,0,0,.22)}
-  .method-icon,.tools-icon{width:124px;height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite;color:#fff;overflow:hidden;background:#d9dcdb;border:1px solid rgba(0,0,0,.2);box-shadow:0 8px 24px rgba(0,0,0,.24)}
-  .method-icon{animation-delay:0s}
-  .tools-icon{animation-delay:-1.5s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .method-card h3,.tools-card-hero h3{font-size:clamp(17px,2.4vw,22px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-  .method-url{font-size:11px;letter-spacing:.06em;color:var(--muted);word-break:break-all;max-width:480px}
-  .method-card p,.tools-card-hero p{font-size:11px;line-height:1.6;color:var(--muted);max-width:420px}
-  .method-btn,.tools-btn-hero{padding:12px 34px;font-size:12px}
-  .tools-btn-hero{background:#00c2a8;box-shadow:0 0 20px rgba(0,194,168,.45)}
-  .tools-btn-hero:hover:not(:disabled){background:#00a88f;box-shadow:0 0 28px rgba(0,194,168,.65)}
-
-  .embed-overlay{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--bg)}
-  .embed-overlay.active{display:flex;animation:fadeIn .3s}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .embed-bar{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);flex-shrink:0}
-  .embed-back-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .embed-back-btn:hover{background:var(--ink);color:var(--bg)}
-  .embed-title{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .embed-spacer{flex:1}
-  .embed-open-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .2s}
-  .embed-open-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .embed-stage{position:relative;flex:1;min-height:0;background:#fff}
-  .embed-iframe{position:absolute;inset:0;width:100%;height:100%;border:none;background:#fff}
-  .embed-loader{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s}
-  .embed-loader.visible{opacity:1;pointer-events:auto}
-  .embed-spinner{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .embed-loader-text{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-
-  .auth-banner{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 12px 34px rgba(0,0,0,.2);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-  .auth-banner.active{display:flex;animation:bannerIn .3s}
-  @keyframes bannerIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-  .auth-banner-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .auth-banner-btn:hover{background:var(--ink);color:var(--bg)}
-
-  .settings-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
-  .settings-body::-webkit-scrollbar{width:6px}
-  .settings-body::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:999px}
-  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid var(--glass-border);border-radius:9px;background:var(--card-solid);color:var(--ink);transition:all .2s;flex-wrap:wrap}
-  .setting-row:hover{border-color:var(--hover-border)}
-  .setting-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;flex-shrink:0;color:var(--ink)}
-  .setting-label .val{color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:.06em}
-  .setting-control{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .setting-row .swatch-circle{width:20px;height:20px}
-  .setting-row .swatch-label{display:none}
-  .color-mini{display:flex;gap:5px;flex-wrap:wrap}
-  .color-mini .swatch{padding:0}
-  .color-mini .swatch-circle{width:20px;height:20px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .seg button{padding:5px 12px;border:none;background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .seg button.active{background:var(--ink);color:var(--bg)}
 
   input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:3px;background:var(--range-track);border-radius:2px;outline:none;cursor:pointer}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 0 3px rgba(91,108,255,.2);transition:box-shadow .2s}
-  input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(91,108,255,.3)}
-  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--accent);border:none;cursor:pointer}
-
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:pointer}
   .switch{position:relative;display:inline-block;width:34px;height:18px;cursor:pointer}
   .switch input{opacity:0;width:0;height:0}
-  .switch span{position:absolute;inset:0;background:var(--switch-off);border-radius:999px;transition:background .25s}
-  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--switch-thumb);border-radius:50%;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+  .switch span{position:absolute;inset:0;background:var(--switch-off);border-radius:999px;transition:background .2s}
+  .switch span::before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s ease}
+  body.light .switch span::before{background:#111}
   .switch input:checked + span{background:var(--accent)}
   .switch input:checked + span::before{transform:translateX(16px)}
 
-  .seg{display:inline-flex;border:1px solid var(--seg-border);border-radius:999px;overflow:hidden}
-  .seg button{padding:5px 12px;border:none;background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .seg button.active{background:var(--ink);color:var(--bg)}
-  .seg button:not(.active):hover{background:rgba(128,128,128,.15)}
-
   .music-row{flex-direction:column;align-items:stretch;gap:8px}
-  .music-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .music-input{flex:1;min-width:120px;padding:6px 12px;border-radius:999px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--input-text);font:inherit;font-size:10px;outline:none;transition:all .2s}
-  .music-input::placeholder{color:var(--muted)}
-  .music-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,108,255,.2)}
-  .file-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-  .file-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.15)}
-  .music-player{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--glass-border);border-radius:9px;background:rgba(128,128,128,.08)}
-  .music-play{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
-  .music-play:hover{background:var(--accent-hover);transform:scale(1.06)}
-  .music-play:active{transform:scale(.94)}
-  .music-info{flex:1;font-size:10px;color:var(--muted);letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .music-info.playing{color:var(--ink)}
-  .reset-btn{padding:6px 14px;border-radius:999px;border:1px solid #d33;background:transparent;color:#d33;font:inherit;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-left:auto}
+  .music-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .music-input{flex:1;min-width:150px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--input-text);font:inherit;font-size:11px;outline:none}
+  .file-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--ink);font:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .music-player{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--row-border);border-radius:9px;background:rgba(128,128,128,.06)}
+  body.light .music-player{background:rgba(255,255,255,.45)}
+  .music-play{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .music-info{flex:1;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .reset-btn{padding:6px 14px;border-radius:8px;border:1px solid #d33;background:transparent;color:#c62828;font:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-left:auto}
+  body.light .reset-btn{color:#b71c1c;border-color:#b71c1c}
   .reset-btn:hover{background:#d33;color:#fff}
-  body.dark .reset-btn{border-color:#ff6b6b;color:#ff8b8b}
-  body.dark .reset-btn:hover{background:#d33;color:#fff}
 
-  .dash-footer{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:1px solid var(--glass-border);background:var(--footer-bg);backdrop-filter:blur(6px);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .4s ease .1s,background .3s}
-  .dashboard.settled .dash-footer{opacity:1}
-  .foot-left{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 8px rgba(31,157,85,.7);animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .eq{display:none;gap:2px;align-items:flex-end;height:12px}
-  .eq.playing{display:inline-flex}
-  .eq span{width:2px;background:var(--accent);border-radius:1px;animation:eqBar .7s ease-in-out infinite}
-  .eq span:nth-child(1){height:6px;animation-delay:0s}
-  .eq span:nth-child(2){height:11px;animation-delay:.15s}
-  .eq span:nth-child(3){height:7px;animation-delay:.3s}
-  .eq span:nth-child(4){height:10px;animation-delay:.45s}
-  @keyframes eqBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-
-  /* Back button removed */
-  .back-btn{display:none!important}
-
-  /* SVG rain animation for FALLOUT icon */
-  @keyframes rainDropDown {
-    0% { transform: translateY(-30px); opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { transform: translateY(140px); opacity: 0; }
+  /* LINK HIDER VIEW */
+  .linkhider-view{
+    position:fixed;inset:0;z-index:50;background:rgba(3,5,5,.94);overflow-y:auto;
+    padding:40px 24px 60px;display:none;flex-direction:column;align-items:center;
   }
-  .rain-streak-1 { animation: rainDropDown 3.2s linear infinite; }
-  .rain-streak-2 { animation: rainDropDown 4.1s linear infinite 0.8s; }
-  .rain-streak-3 { animation: rainDropDown 2.7s linear infinite 1.4s; }
-  .rain-drop-1 { animation: rainDropDown 5.0s ease-in infinite 0.3s; }
-  .rain-drop-2 { animation: rainDropDown 6.2s ease-in infinite 2.1s; }
-  .rain-drop-3 { animation: rainDropDown 4.6s ease-in infinite 3.4s; }
+  body.light .linkhider-view{background:rgba(227,229,231,.96)}
+  .linkhider-view.active{display:flex}
+  .lh-back{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+    border-radius:8px;border:1px solid var(--border);background:rgba(24,27,27,.9);
+    color:#aab5b3;font:inherit;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;cursor:pointer;margin-bottom:30px;transition:background .15s,color .15s;
+  }
+  body.light .lh-back{background:rgba(255,255,255,.7);color:#222}
+  .lh-back:hover{background:#2a2f2f;color:#fff}
+  body.light .lh-back:hover{background:#222;color:#fff}
+  .lh-title{text-align:center;margin-bottom:42px}
+  .lh-title h1{
+    font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:.14em;color:#d7dedc;
+    text-shadow:0 0 28px rgba(255,255,255,.28), 0 0 8px rgba(255,255,255,.2);
+    text-transform:uppercase;
+  }
+  body.light .lh-title h1{color:#16191c;text-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .lh-title p{margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.42em;color:#6d7a78;text-transform:uppercase}
+  body.light .lh-title p{color:#3d4449}
+  .lh-grid{width:100%;max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .lh-item{
+    display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.09);background:rgba(12,14,14,.85);color:#cfd8d6;
+    font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
+    text-align:left;
+  }
+  body.light .lh-item{border-color:rgba(20,20,20,.16);background:rgba(245,247,248,.88);color:#181c20}
+  .lh-item:hover{border-color:rgba(255,255,255,.28);background:rgba(24,28,28,.95);color:#fff;transform:translateY(-1px)}
+  body.light .lh-item:hover{border-color:rgba(0,0,0,.4);background:#ffffff;color:#000}
+  .lh-badge{font-size:9px;font-weight:700;padding:4px 10px;border-radius:999px;background:#aeb7b5;color:#0b0d0d}
+  body.light .lh-badge{background:#2c3237;color:#f3f5f5}
+
+  .auth-banner{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;display:none;
+    align-items:center;gap:10px;padding:10px 16px;border-radius:12px;border:1px solid var(--border);
+    background:rgba(14,17,17,.96);box-shadow:0 12px 34px rgba(0,0,0,.55);
+    font-size:11px;color:#fff;white-space:nowrap;
+  }
+  body.light .auth-banner{background:rgba(255,255,255,.96);color:#111}
+  .auth-banner.active{display:flex}
+  .auth-banner-btn{
+    padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+    background:transparent;color:#fff;font:inherit;font-size:10px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  }
+  body.light .auth-banner-btn{border-color:rgba(20,20,20,.22);color:#111}
+  .auth-banner-btn:hover{background:rgba(255,255,255,.12)}
+  body.light .auth-banner-btn:hover{background:rgba(0,0,0,.08)}
 
   @media (max-width:900px){
-    .dash-inner{padding:80px 14px 46px}
-    .top-left{left:12px}
-    .color-panel{left:12px}
-    .search{width:100%;margin-left:0}
-    .dash-footer{padding:0 14px}
-    .method-hero,.tools-hero{flex-direction:column;align-items:stretch}
-    .method-card,.tools-card-hero{flex:0 0 auto;min-height:230px;padding:22px 14px}
+    .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tm-wrap{grid-template-columns:1fr}
   }
-  @media (max-width:560px){
-    .panel-body.sites-grid{grid-template-columns:1fr}
-    .settings-body{padding:12px}
-    .setting-row{padding:8px 10px}
-    input[type=range]{width:110px}
+  @media (max-width:600px){
+    .lh-grid{grid-template-columns:1fr}
+    .search{width:100%;margin-left:0}
+    .top-right{right:12px;top:12px}
+    .discord-pill{padding:10px 16px;font-size:11px}
+    .discord-pill svg{width:18px;height:18px}
   }
 </style>
 </head>
 <body>
 
+<div class="dash-full-bg" id="dashFullBg">
+  <div class="rain-bg"><canvas class="rain-canvas"></canvas></div>
+</div>
+<div class="grid-overlay"></div>
+
 <canvas id="stars"></canvas>
-<div class="cursor-dot" id="cursorDot"></div>
 
-<div class="top-left">
-  <a class="pill join" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">
+<div class="top-right">
+  <a class="discord-pill" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.7 1.3a18.4 18.4 0 0 0-5.4 0A12 12 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.9 9.1.2 13.6.5 18a19.9 19.9 0 0 0 6 3c.5-.6.9-1.3 1.2-2-.7-.3-1.3-.6-1.9-1l.5-.4a14.2 14.2 0 0 0 12.4 0l.5.4c-.6.4-1.2.7-1.9 1 .3.7.7 1.4 1.2 2a19.8 19.8 0 0 0 6-3c.4-5.1-.7-9.5-3.2-13.6zM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
-    Join Discord
+    <span>Join Discord</span>
   </a>
-  <button class="pill" id="themeBtn">
-    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.4-.9-.9-.9H18a6 6 0 0 1-6-6V3.9c0-.5-.4-.9-.9-.9H12z"/></svg>
-    <span id="themeLabel">Dark</span>
-  </button>
-  <button class="pill" id="colorsBtn">
-    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zm-4.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
-    Colors
-  </button>
 </div>
 
-<div class="color-panel" id="colorPanel">
-  <div class="color-panel-title">Star Colour</div>
-  <div class="color-grid" id="colorGrid"></div>
-</div>
-
-<div class="atom-overlay" id="atomOverlay">
-  <div class="atom">
-    <div class="orbit"></div><div class="orbit"></div><div class="orbit"></div>
-    <div class="nucleus"></div>
-  </div>
-</div>
-
-<div class="stage" id="stage">
-  <h1>Fallout Beaming Dashboard</h1>
-  <div class="rule"></div>
-  <div class="subtitle">No Login Required</div>
-  <button class="enter-btn" id="enterBtn">
-    <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 12c-2 0-4-1-4-2 0-1.3 2.7-2 4-2s4 .7 4 2c0 1-2 2-4 2z"/></svg>
-    <span id="enterLabel">Enter Dashboard</span>
-  </button>
-  <div class="footnote">© Fallout Beaming</div>
-</div>
-
-<div class="dashboard" id="dashboard">
-  <!-- Full-screen speeding rain background behind everything -->
-  <div class="dash-full-bg" id="dashFullBg"></div>
-
-  <div class="shutter shutter-top"></div>
-  <div class="shutter shutter-bottom"></div>
-  <div class="dash-title">
-    <h1>Fallout Beaming</h1>
-    <div class="rule"></div>
+<main class="page-view" id="mainView">
+  <div class="hero">
+    <h1>Fallout</h1>
+    <div class="hero-sub">get rich or die tryin</div>
   </div>
 
-  <div class="dash-inner">
-    <div class="tabs">
-      <button class="tab active" data-tab="sites">Hooked Sites</button>
-      <button class="tab" data-tab="methods">Paid Methods</button>
-      <button class="tab" data-tab="tools">Tools</button>
-      <button class="tab" data-tab="settings">Settings</button>
-    </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="sites">Hooked Sites</button>
+    <button class="tab" data-tab="tools">Tools</button>
+    <button class="tab" data-tab="tutorials">Tutorials</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
 
-    <div class="panels">
-      <div class="panel active" data-panel="sites">
-        <div class="panel-head">
-          <h2>Hooked Sites</h2>
-          <span class="count" id="siteCount">0</span>
-          <input class="search" id="siteSearch" type="text" placeholder="Search sites..." />
-        </div>
-        <div class="panel-body sites-grid" id="siteList"></div>
+  <div class="main-card">
+    <!-- HOOKED SITES -->
+    <section class="panel-section active" id="panel-sites">
+      <div class="panel-head">
+        <h2>Hooked Sites</h2>
+        <span class="count" id="siteCount">0</span>
+        <input class="search" id="siteSearch" type="text" placeholder="Search all sites..." />
       </div>
+      <div class="list-rows" id="sitesList"></div>
 
-      <div class="panel" data-panel="methods">
-        <div class="panel-head"><h2>Paid Methods</h2><span class="count">1 Site</span></div>
-        <div class="method-hero">
-          <div class="method-card" id="methodCard">
-            <div class="method-icon" id="methodIcon"></div>
-            <h3>Beaming Methods</h3>
-            <div class="method-url">beamingmethods.lovable.app</div>
-            <p>Open the paid methods site — opens in a new tab.</p>
-            <button type="button" class="method-btn" data-open-url="https://beamingmethods.lovable.app/" data-open-title="Beaming Methods">Open Site</button>
-          </div>
-        </div>
+      <div class="sites-discord-cta">
+        <p>Join our Discord server to access exclusive free and premium methods.</p>
+        <a class="join-discord-classic" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.7 1.3a18.4 18.4 0 0 0-5.4 0A12 12 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.9 9.1.2 13.6.5 18a19.9 19.9 0 0 0 6 3c.5-.6.9-1.3 1.2-2-.7-.3-1.3-.6-1.9-1l.5-.4a14.2 14.2 0 0 0 12.4 0l.5.4c-.6.4-1.2.7-1.9 1 .3.7.7 1.4 1.2 2a19.8 19.8 0 0 0 6-3c.4-5.1-.7-9.5-3.2-13.6zM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
+          <span>Join Discord</span>
+        </a>
       </div>
+    </section>
 
-      <div class="panel" data-panel="tools">
-        <div class="panel-head"><h2>Tools</h2><span class="count">2 Tools</span></div>
-        <div class="tools-hero">
-          <div class="tools-card-hero" id="toolsCard1">
-            <div class="tools-icon" id="toolsIcon1"></div>
-            <h3>Fallout Tools</h3>
-            <p>Open the Fallout Tools dashboard on airo.ai — opens in a new tab (sign in there if prompted).</p>
-            <button type="button" class="tools-btn-hero" id="toolsBtn"
-              data-open-url="https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6VXV3MG1aeGFnOU43"
-              data-open-title="Fallout Tools">Open Tools</button>
-          </div>
-
-          <div class="tools-card-hero" id="toolsCard2">
-            <div class="tools-icon" id="toolsIcon2"></div>
-            <h3>Gamepass Tool</h3>
-            <p>Open the Gamepass Tool dashboard on airo.ai — opens in a new tab (sign in there if prompted).</p>
-            <button type="button" class="tools-btn-hero"
-              data-open-url="https://airo.ai/share/NnYyNXU3a3d0dDpjMzU6Sk9oNkZrdXBjZEpW"
-              data-open-title="Gamepass Tool">Open Gamepass Tool</button>
-          </div>
-        </div>
+    <!-- TOOLS -->
+    <section class="panel-section" id="panel-tools">
+      <div class="panel-head">
+        <h2>Tools</h2>
+        <span class="count">Tools</span>
       </div>
+      <div class="list-rows" id="toolsList"></div>
+    </section>
 
-      <div class="panel" data-panel="settings">
-        <div class="panel-head">
-          <h2>Settings</h2>
-          <button class="reset-btn" id="resetBtn">Reset All</button>
-        </div>
-        <div class="settings-body">
-          <div class="setting-row">
-            <div class="setting-label">Site Theme</div>
-            <div class="setting-control">
-              <div class="seg" id="themeSeg">
-                <button data-theme="light">Light</button>
-                <button data-theme="dark">Dark</button>
-              </div>
+    <!-- TUTORIALS & METHODS -->
+    <section class="panel-section" id="panel-tutorials">
+      <div class="tm-wrap">
+        <div class="tm-card">
+          <div class="tm-head">
+            <div class="tm-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h12v2H6a2 2 0 0 1-2-2z"/></svg>
             </div>
+            <h3>Tutorials</h3>
           </div>
-          <div class="setting-row">
-            <div class="setting-label">Star Colour</div>
-            <div class="setting-control color-mini" id="setStarColors"></div>
+          <div class="tm-list" id="tutorialsList">
+            <button type="button" class="tm-row" data-open-url="https://www.youtube.com/watch?v=fKksxz2Gdnc">
+              <span class="row-info">
+                <span class="row-title">Webhook Setup</span>
+                <span class="row-desc">Configure webhooks for real-time notifications</span>
+              </span>
+              <span class="row-arrow">↗</span>
+            </button>
+            <button type="button" class="tm-row" data-open-url="https://streamable.com/dq8b82">
+              <span class="row-info">
+                <span class="row-title">Cookie Log iOS</span>
+                <span class="row-desc">Basic cookie extraction tutorial</span>
+              </span>
+              <span class="row-arrow">↗</span>
+            </button>
+            <button type="button" class="tm-row" data-open-url="https://streamable.com/ajao1g">
+              <span class="row-info">
+                <span class="row-title">Cookie Log PC</span>
+                <span class="row-desc">Basic cookie extraction tutorial</span>
+              </span>
+              <span class="row-arrow">↗</span>
+            </button>
+            <button type="button" class="tm-row" data-open-url="https://streamable.com/fgmhpd">
+              <span class="row-info">
+                <span class="row-title">Cookie Log Android</span>
+                <span class="row-desc">Basic cookie extraction tutorial</span>
+              </span>
+              <span class="row-arrow">↗</span>
+            </button>
           </div>
-          <div class="setting-row">
-            <div class="setting-label">Text Colour</div>
-            <div class="setting-control color-mini" id="setTextColors"></div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Star Density <span class="val" id="densityVal">1200</span></div>
-            <input type="range" id="densitySlider" min="800" max="4000" step="100" value="1200">
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Star Speed <span class="val" id="speedVal">1.0×</span></div>
-            <input type="range" id="speedSlider" min="0.2" max="4" step="0.1" value="1">
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Trail Intensity <span class="val" id="trailVal">100%</span></div>
-            <input type="range" id="trailSlider" min="0" max="200" step="10" value="100">
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Cursor Dot</div>
-            <label class="switch"><input type="checkbox" id="cursorToggle" checked><span></span></label>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Shooting Stars</div>
-            <label class="switch"><input type="checkbox" id="shootToggle" checked><span></span></label>
-          </div>
-          <div class="setting-row music-row">
-            <div class="setting-label">Music</div>
-            <div class="music-controls">
-              <input type="url" class="music-input" id="musicUrl" placeholder="Paste audio link (mp3, ogg, wav)..." />
-              <label class="file-btn">Upload<input type="file" id="musicFile" accept="audio/*" hidden></label>
+        </div>
+
+        <div class="tm-card">
+          <div class="tm-head">
+            <div class="tm-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
             </div>
-            <div class="music-player">
-              <button class="music-play" id="musicPlay">▶</button>
-              <div class="music-info" id="musicInfo">No track loaded</div>
-              <input type="range" id="musicVol" min="0" max="100" value="50" style="width:90px">
+            <h3>Methods</h3>
+          </div>
+          <div class="methods-empty">
+            <p>Join our Discord server to access exclusive free and premium methods.</p>
+            <div class="methods-actions">
+              <a class="join-methods-btn" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.7 1.3a18.4 18.4 0 0 0-5.4 0A12 12 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.9 9.1.2 13.6.5 18a19.9 19.9 0 0 0 6 3c.5-.6.9-1.3 1.2-2-.7-.3-1.3-.6-1.9-1l.5-.4a14.2 14.2 0 0 0 12.4 0l.5.4c-.6.4-1.2.7-1.9 1 .3.7.7 1.4 1.2 2a19.8 19.8 0 0 0 6-3c.4-5.1-.7-9.5-3.2-13.6zM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
+                Join for Methods
+              </a>
+              <a class="paid-methods-btn" href="https://beamingmethods.lovable.app/" target="_blank" rel="noopener">
+                Paid Methods
+              </a>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="dash-footer">
-    <span class="foot-left"><span class="dot"></span> System Online <span class="eq" id="eq"><span></span><span></span><span></span><span></span></span></span>
-    <span id="starStat">Stars: 0</span>
-    <span id="clock">--:--:--</span>
-  </div>
-</div>
+    <!-- SETTINGS -->
+    <section class="panel-section" id="panel-settings">
+      <div class="panel-head">
+        <h2>Settings <span class="count" id="settingsThemeTag">Dark</span></h2>
+        <button class="reset-btn" id="resetBtn">Reset All</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-row">
+          <div class="setting-label">Site Theme</div>
+          <div class="setting-control">
+            <div class="seg" id="themeSeg">
+              <button data-theme="dark">Dark</button>
+              <button data-theme="light">Light</button>
+            </div>
+          </div>
+        </div>
 
-<div class="embed-overlay" id="embedOverlay">
-  <div class="embed-bar">
-    <button type="button" class="embed-back-btn" id="embedBackBtn">← Back</button>
-    <span class="embed-title" id="embedTitle">View</span>
-    <span class="embed-spacer"></span>
-    <a class="embed-open-btn" id="embedOpenLink" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <div class="setting-row">
+          <div class="setting-label">Star Colour</div>
+          <div class="setting-control color-mini" id="setStarColors"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Text Colour</div>
+          <div class="setting-control color-mini" id="setTextColors"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Star Density <span class="val" id="densityVal">1200</span></div>
+          <input type="range" id="densitySlider" min="800" max="4000" step="100" value="1200">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Star Speed <span class="val" id="speedVal">1.0×</span></div>
+          <input type="range" id="speedSlider" min="0.2" max="4" step="0.1" value="1">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Rain Intensity <span class="val" id="rainVal">100%</span></div>
+          <input type="range" id="rainSlider" min="0" max="200" step="10" value="100">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Falling / Shooting Stars</div>
+          <label class="switch"><input type="checkbox" id="shootToggle" checked><span></span></label>
+        </div>
+
+        <div class="setting-row music-row">
+          <div class="setting-label">Music</div>
+          <div class="music-controls">
+            <input type="url" class="music-input" id="musicUrl" placeholder="Paste audio link (mp3, ogg, wav)..." />
+            <label class="file-btn">Upload<input type="file" id="musicFile" accept="audio/*" hidden></label>
+          </div>
+          <div class="music-player">
+            <button class="music-play" id="musicPlay">▶</button>
+            <div class="music-info" id="musicInfo">No track loaded</div>
+            <input type="range" id="musicVol" min="0" max="100" value="50" style="width:90px">
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="embed-stage">
-    <iframe class="embed-iframe" id="embedIframe" title="Embedded View" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <div class="embed-loader" id="embedLoader">
-      <div class="embed-spinner"></div>
-      <div class="embed-loader-text">Loading site...</div>
-    </div>
+</main>
+
+<!-- LINK HIDER VIEW -->
+<div class="linkhider-view" id="linkHiderView">
+  <button type="button" class="lh-back" id="lhBackBtn">← BACK</button>
+  <div class="lh-title">
+    <h1>LINK HIDER</h1>
+    <p>HYPERLINK SITE</p>
   </div>
+  <div class="lh-grid" id="lhGrid"></div>
 </div>
 
 <div class="auth-banner" id="authBanner">
@@ -613,268 +616,130 @@
 <audio id="musicAudio" preload="none"></audio>
 
 <script>
-  /* ============ SPEEDING RAIN BACKGROUND (FULL BG + EVERY CARD) ============ */
-  function rainBgHTML(){
-    return `
-      <div class="rain-bg">
-        <canvas class="rain-canvas"></canvas>
-      </div>`;
-  }
+  const TAU = Math.PI * 2;
+  const $ = (id) => document.getElementById(id);
 
-  const rainCanvases = [];
-
-  function initRainCanvas(canvas){
-    const drops = [];
-    const count = 46;
-    for (let i = 0; i < count; i++) {
-      drops.push({
-        x: Math.random(),
-        y: Math.random(),
-        len: 0.08 + Math.random() * 0.18,
-        speed: 0.65 + Math.random() * 1.35,
-        alpha: 0.2 + Math.random() * 0.65,
-        width: 0.8 + Math.random() * 1.6,
-        drift: -0.16 + Math.random() * 0.06
-      });
-    }
-    const entry = { canvas, ctx: canvas.getContext('2d'), drops, w: 0, h: 0 };
-    rainCanvases.push(entry);
-    resizeRainCanvas(entry);
-    return entry;
-  }
-
-  function resizeRainCanvas(entry){
-    const c = entry.canvas;
-    const rect = c.getBoundingClientRect();
-    const w = Math.max(100, Math.floor(rect.width || 260));
-    const h = Math.max(80, Math.floor(rect.height || 180));
-    if (c.width !== w || c.height !== h) {
-      c.width = w;
-      c.height = h;
-    }
-    entry.w = w;
-    entry.h = h;
-  }
-
-  function animateRain(now){
-    const t = now * 0.001;
-    const dark = document.body.classList.contains('dark');
-
-    for (const entry of rainCanvases) {
-      const { ctx, w, h, drops } = entry;
-      if (!w || !h) continue;
-      ctx.clearRect(0, 0, w, h);
-
-      // Backdrop adapts to light/dark mode
-      const bg = ctx.createLinearGradient(0, 0, 0, h);
-      if (dark) {
-        bg.addColorStop(0, '#09211d');
-        bg.addColorStop(0.55, '#051411');
-        bg.addColorStop(1, '#030b0a');
-      } else {
-        bg.addColorStop(0, '#e8f4f7');
-        bg.addColorStop(0.55, '#f6fbfc');
-        bg.addColorStop(1, '#cfe4ea');
-      }
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle vertical glass reflections
-      ctx.save();
-      ctx.globalAlpha = dark ? 0.08 : 0.12;
-      for (let i = 0; i < 4; i++) {
-        const gx = (w / 4) * i + Math.sin(t * 0.7 + i) * 4;
-        ctx.fillStyle = dark
-          ? (i % 2 ? '#b9f3ff' : '#2f7d6c')
-          : (i % 2 ? '#5f93a6' : '#a9cfdb');
-        ctx.fillRect(gx, 0, 2, h);
-      }
-      ctx.restore();
-
-      // Fast streaking rain lines
-      for (const d of drops) {
-        d.y += d.speed * 0.045;
-        d.x += d.drift * 0.012;
-        if (d.y > 1.25) {
-          d.y = -0.25;
-          d.x = Math.random();
-        }
-        if (d.x < -0.1) d.x = 1.1;
-        if (d.x > 1.1) d.x = -0.1;
-
-        const px = d.x * w;
-        const py = d.y * h;
-        const lenPx = d.len * h;
-
-        const grad = ctx.createLinearGradient(px, py - lenPx, px, py);
-        if (dark) {
-          grad.addColorStop(0, 'rgba(190,245,255,0)');
-          grad.addColorStop(0.75, `rgba(190,245,255,${d.alpha * 0.55})`);
-          grad.addColorStop(1, `rgba(235,255,255,${d.alpha})`);
-        } else {
-          grad.addColorStop(0, 'rgba(42,84,100,0)');
-          grad.addColorStop(0.75, `rgba(42,84,100,${d.alpha * 0.42})`);
-          grad.addColorStop(1, `rgba(22,54,68,${d.alpha * 0.78})`);
-        }
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = d.width;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(px, py - lenPx);
-        ctx.lineTo(px + d.drift * 38, py);
-        ctx.stroke();
-
-        // Drop head
-        ctx.fillStyle = dark
-          ? `rgba(235,255,255,${d.alpha})`
-          : `rgba(22,54,68,${d.alpha * 0.75})`;
-        ctx.beginPath();
-        ctx.arc(px + d.drift * 38, py, d.width * 0.65, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    requestAnimationFrame(animateRain);
-  }
-
-  function attachRainBgToCards(){
-    const full = document.getElementById('dashFullBg');
-    if (full && !full.querySelector('.rain-bg')) {
-      full.innerHTML = rainBgHTML();
-      full.querySelectorAll('canvas.rain-canvas').forEach(initRainCanvas);
-    }
-    document.querySelectorAll('.item, .method-card, .tools-card-hero, .setting-row').forEach(el => {
-      if (!el.querySelector(':scope > .rain-bg')) {
-        el.insertAdjacentHTML('afterbegin', rainBgHTML());
-        el.querySelectorAll(':scope > .rain-bg canvas.rain-canvas').forEach(initRainCanvas);
-      }
-    });
-  }
-
-  /* ============ FALLOUT ICON CONFIG (unique SVG IDs per instance) ============ */
-  const FALLOUT_GIF_URL = 'fallout.gif';
-  let falloutIconSeq = 0;
-
-  function falloutIconHTML(){
-    falloutIconSeq++;
-    const uid = 'fal' + falloutIconSeq;
-    return `
-      <div class="fallout-icon-wrap">
-        <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fBg-${uid}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#eff1f0"/>
-              <stop offset="45%" stop-color="#d2d6d4"/>
-              <stop offset="100%" stop-color="#c3c8c6"/>
-            </linearGradient>
-            <radialGradient id="mist1-${uid}" cx="30%" cy="25%" r="55%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="mist2-${uid}" cx="75%" cy="75%" r="60%">
-              <stop offset="0%" stop-color="#9ea5a2" stop-opacity=".45"/>
-              <stop offset="100%" stop-color="#9ea5a2" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="softBlur-${uid}" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3.2"/>
-            </filter>
-          </defs>
-
-          <rect width="160" height="120" fill="url(#fBg-${uid})"/>
-          <rect width="160" height="120" fill="url(#mist1-${uid})"/>
-          <rect width="160" height="120" fill="url(#mist2-${uid})"/>
-
-          <g filter="url(#softBlur-${uid})" opacity="0.75">
-            <line x1="22" y1="0" x2="22" y2="120" stroke="#7c8481" stroke-width="1.4"/>
-            <line x1="48" y1="0" x2="48" y2="120" stroke="#ffffff" stroke-width="1.8"/>
-            <line x1="71" y1="0" x2="71" y2="120" stroke="#6d7572" stroke-width="1.2"/>
-            <line x1="96" y1="0" x2="96" y2="120" stroke="#ffffff" stroke-width="1.6"/>
-            <line x1="121" y1="0" x2="121" y2="120" stroke="#6e7673" stroke-width="1.4"/>
-            <line x1="143" y1="0" x2="143" y2="120" stroke="#ffffff" stroke-width="1.8"/>
-          </g>
-
-          <g class="rain-streak-1">
-            <line x1="14" y1="-20" x2="14" y2="40" stroke="#5c6461" stroke-width="1.6" opacity=".65"/>
-            <line x1="16" y1="-20" x2="16" y2="40" stroke="#ffffff" stroke-width="1" opacity=".7"/>
-          </g>
-          <g class="rain-streak-2">
-            <line x1="60" y1="-20" x2="60" y2="45" stroke="#59615e" stroke-width="1.3" opacity=".6"/>
-            <line x1="106" y1="-20" x2="106" y2="35" stroke="#5e6663" stroke-width="1.5" opacity=".6"/>
-          </g>
-          <g class="rain-streak-3">
-            <line x1="134" y1="-20" x2="134" y2="48" stroke="#ffffff" stroke-width="1.8" opacity=".8"/>
-            <line x1="84" y1="-20" x2="84" y2="38" stroke="#5d6562" stroke-width="1.2" opacity=".55"/>
-          </g>
-
-          <g class="rain-drop-1">
-            <path d="M126 -4 C130 3 133 7 133 12 A6.5 6.5 0 1 1 119 12 C119 7 122 3 126 -4 Z"
-                  fill="#8d9693" fill-opacity=".55" stroke="#3e4643" stroke-width="1.4"/>
-            <ellipse cx="123.5" cy="12" rx="2" ry="3.2" fill="#ffffff" opacity=".85"/>
-          </g>
-          <g class="rain-drop-2">
-            <path d="M34 -4 C38 3 41 7 41 12 A6.5 6.5 0 1 1 27 12 C27 7 30 3 34 -4 Z"
-                  fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
-            <ellipse cx="31.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
-          </g>
-          <g class="rain-drop-3">
-            <path d="M146 -4 C150 3 153 7 153 12 A6.5 6.5 0 1 1 139 12 C139 7 142 3 146 -4 Z"
-                  fill="#8d9693" fill-opacity=".5" stroke="#3e4643" stroke-width="1.3"/>
-            <ellipse cx="143.5" cy="12" rx="1.8" ry="3" fill="#ffffff" opacity=".8"/>
-          </g>
-
-          <g fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd">
-            <path d="M8 47 H27 V53.5 H15 V58 H24 V64 H15 V75 H8 Z"/>
-            <path d="M31 75 V51 Q31 47 35 47 H49 Q53 47 53 51 V75 H46 V64.5 H38 V75 Z M38 58.5 H46 V53.5 H38 Z"/>
-            <path d="M56 47 H63 V68.5 H72 V75 H56 Z"/>
-            <path d="M75 47 H82 V68.5 H91 V75 H75 Z"/>
-            <path d="M94 51 Q94 47 98 47 H112 Q116 47 116 51 V71 Q116 75 112 75 H98 Q94 75 94 71 Z M101 53.5 H109 V68.5 H101 Z"/>
-            <path d="M118 47 H125 V68 H129 V47 H136 V71 Q136 75 132 75 H122 Q118 75 118 71 Z"/>
-            <path d="M139 47 H157 V53.5 H151.5 V75 H144.5 V53.5 H139 Z"/>
-          </g>
-        </svg>
-        <img class="fallout-gif-overlay" src="${FALLOUT_GIF_URL}" alt="FALLOUT" loading="lazy"
-             onload="this.classList.add('loaded')"
-             onerror="this.remove()">
-      </div>`;
-  }
-
-  /* ============ SITE DATA ============ */
-  const HOOKED_SITES = [
+  const SITES = [
+    {
+      name: "Aeuther sites",
+      desc: "Discord OAuth site — aethen.us",
+      url: "https://discord.com/oauth2/authorize?response_type=code&client_id=1581101760708087830&redirect_uri=https%3A%2F%2Faethen.us%2Fdiscord&scope=identify+guilds+guilds.join",
+      preview: "https://aethen.us/discord"
+    },
     {
       name: "Logged.tg",
+      desc: "Discord OAuth site — logged.tg",
       url: "https://discord.com/oauth2/authorize?client_id=1579572663339188438&redirect_uri=https://www.logged.tg/api/auth&response_type=code&scope=identify&prompt=none&state=eyJyZWZlcnJhbCI6ImZhbGxvdXQiLCJfX0xPQ0FMX1BBU1NFRCI6eyJfX0lOSVRJQUxfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2F1dGgvZmFsbG91dCIsIl9fUkVESVJFQ1RfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2Rhc2hib2FyZCIsIl9fQ0FMTEJBQ0tfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2FwaS9hdXRoIiwiX19TV0FQX0hPU1QiOiJ3d3cubG9nZ2VkLnRnIn19",
-      preview: "https://www.logged.tg/dashboard",
-      status: "live", desc: "Discord OAuth site — logged.tg"
+      preview: "https://www.logged.tg/dashboard"
     },
     {
       name: "Beamers.si",
+      desc: "Discord OAuth site — app.beamers.si",
       url: "https://discord.com/oauth2/authorize?client_id=1485166413864763473&redirect_uri=https%3A%2F%2Fapp.beamers.si%2Fauth%2Fcallback&response_type=code&scope=identify&state=MTU0NzY2NDE5MTIyODM0NjQzOQ.56a9ab6056c06668adf7320c8a9031894af19d29c8122b1f84905ca81483dd79",
-      preview: "https://app.beamers.si/",
-      status: "live", desc: "Discord OAuth site — app.beamers.si"
+      preview: "https://app.beamers.si/"
     }
   ];
 
-  /* Populate FALLOUT icons */
-  document.getElementById('methodIcon').innerHTML = falloutIconHTML();
-  document.getElementById('toolsIcon1').innerHTML = falloutIconHTML();
-  document.getElementById('toolsIcon2').innerHTML = falloutIconHTML();
+  const TOOLS = [
+    {
+      name: "Cookie refresher Tool",
+      desc: "Open the Cookie refresher Tool dashboard on airo.ai",
+      url: "https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6VXV3MG1aeGFnOU43"
+    },
+    {
+      name: "Gamepass Tool",
+      desc: "Open the Gamepass Tool dashboard on airo.ai",
+      url: "https://airo.ai/share/NnYyNXU3a3d0dDpjMzU6Sk9oNkZrdXBjZEpW"
+    },
+    {
+      name: "Beaming Methods",
+      desc: "Open the paid methods site — beamingmethods.lovable.app",
+      url: "https://beamingmethods.lovable.app/"
+    },
+    {
+      name: "Hyperlink",
+      desc: "Discord hyperlink generator — opens Link Hider",
+      action: "linkhider"
+    }
+  ];
 
-  /* ============ SETTINGS ============ */
-  const SETTINGS_KEY = 'fb-settings';
-  const SETTINGS = {
-    theme: 'light', starColor: 'theme', textColor: '',
-    density: 1200, speed: 1, trail: 100, cursor: true, shooters: true,
-    musicUrl: '', musicVol: 0.5
-  };
-  function loadSettings(){
-    try { const raw = localStorage.getItem(SETTINGS_KEY); if (raw) Object.assign(SETTINGS, JSON.parse(raw)); } catch{}
+  const LINK_HIDER_ITEMS = [
+    { name: "shorturl.asia", url: "https://shorturl.asia", badge: "Recommended" },
+    { name: "is.gd", url: "https://is.gd" },
+    { name: "TinyURL", url: "https://tinyurl.com" },
+    { name: "Bit.ly", url: "https://bitly.com" },
+    { name: "Rebrand.ly", url: "https://rebrandly.com" },
+    { name: "Cutt.ly", url: "https://cutt.ly" },
+    { name: "click.ly", url: "https://click.ly" },
+    { name: "tiny.cc", url: "https://tiny.cc" },
+    { name: "shorter.me", url: "https://shorter.me" },
+    { name: "shorter.gg", url: "https://shorter.gg" },
+    { name: "spoo.me", url: "https://spoo.me" },
+    { name: "reurl.cc", url: "https://reurl.cc" },
+    { name: "href.li", url: "https://href.li" },
+    { name: "rb.gy", url: "https://rb.gy" },
+    { name: "t2m.io", url: "https://t2m.io" },
+    { name: "click.ru", url: "https://click.ru" },
+    { name: "v.gd", url: "https://v.gd" },
+    { name: "short.io", url: "https://short.io" },
+    { name: "kurze.links", url: "https://kurze.links" }
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function renderSites(filter = ''){
+    const q = filter.trim().toLowerCase();
+    const rows = SITES.filter(s => !q || s.name.toLowerCase().includes(q) || (s.desc||'').toLowerCase().includes(q));
+    $('siteCount').textContent = rows.length;
+    if (!rows.length) {
+      $('sitesList').innerHTML = `<div class="empty-msg">No sites found</div>`;
+      return;
+    }
+    $('sitesList').innerHTML = rows.map(s => `
+      <button type="button" class="list-row" data-open-url="${esc(s.url)}" data-preview-url="${esc(s.preview || s.url)}" data-open-title="${esc(s.name)}">
+        <span class="row-info">
+          <span class="row-title">${esc(s.name)}</span>
+          <span class="row-desc">${esc(s.desc)}</span>
+        </span>
+        <span class="row-arrow">↗</span>
+      </button>
+    `).join('');
   }
-  function saveSettings(){ try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); } catch{} }
-  loadSettings();
+  $('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
+  renderSites();
 
-  /* ============ MOBILE ============ */
-  const mobileMQ = window.matchMedia('(hover:none),(pointer:coarse)');
-  function isMobileView(){ return mobileMQ.matches || window.innerWidth <= 820; }
+  $('toolsList').innerHTML = TOOLS.map(t => {
+    if (t.action === 'linkhider') {
+      return `
+        <button type="button" class="list-row" data-open-linkhider="1">
+          <span class="row-info">
+            <span class="row-title">${esc(t.name)}</span>
+            <span class="row-desc">${esc(t.desc)}</span>
+          </span>
+          <span class="row-arrow">↗</span>
+        </button>`;
+    }
+    return `
+      <button type="button" class="list-row" data-open-url="${esc(t.url)}" data-open-title="${esc(t.name)}">
+        <span class="row-info">
+          <span class="row-title">${esc(t.name)}</span>
+          <span class="row-desc">${esc(t.desc)}</span>
+        </span>
+        <span class="row-arrow">↗</span>
+      </button>`;
+  }).join('');
+
+  $('lhGrid').innerHTML = LINK_HIDER_ITEMS.map(item => `
+    <button type="button" class="lh-item" data-open-url="${esc(item.url)}" data-open-title="${esc(item.name)}">
+      <span>${esc(item.name)}</span>
+      ${item.badge ? `<span class="lh-badge">${esc(item.badge)}</span>` : ''}
+    </button>
+  `).join('');
+
+  $('lhBackBtn').addEventListener('click', () => {
+    $('linkHiderView').classList.remove('active');
+  });
+
   function isDiscordAuthUrl(url){
     try {
       const h = new URL(url).hostname.toLowerCase();
@@ -882,27 +747,124 @@
     } catch { return /discord\.(com|gg)/i.test(url||''); }
   }
 
-  /* ============ THEME ============ */
-  const themeBtn = document.getElementById('themeBtn');
-  const themeLabel = document.getElementById('themeLabel');
-  const themeSeg = document.getElementById('themeSeg');
+  const authBanner = $('authBanner');
+  const authBannerText = $('authBannerText');
+  const authPreviewBtn = $('authPreviewBtn');
+  const authCancelBtn = $('authCancelBtn');
 
-  function applyTheme(dark){
-    document.body.classList.toggle('dark', dark);
-    themeLabel.textContent = dark ? 'Light' : 'Dark';
-    SETTINGS.theme = dark ? 'dark' : 'light';
-    saveSettings();
-    themeSeg.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('active', (b.dataset.theme === 'dark') === dark);
-    });
-    applyTextColor();
+  let discordAuthPopup = null, discordAuthPoll = null, discordPending = null;
+
+  function finishDiscordAuth(openSite){
+    clearInterval(discordAuthPoll); discordAuthPoll = null;
+    authBanner.classList.remove('active');
+    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
+    discordAuthPopup = null;
+    if (openSite && discordPending) window.open(discordPending.url, '_blank', 'noopener');
+    discordPending = null;
   }
-  themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
-  themeSeg.querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => applyTheme(b.dataset.theme === 'dark'));
+
+  function openDiscordAuthPopup(url, siteUrl, title){
+    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
+    clearInterval(discordAuthPoll);
+    const w = 620, h = 780;
+    const left = Math.max(0, (window.screen.width - w) / 2);
+    const top = Math.max(0, (window.screen.height - h) / 2);
+    const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
+    if (!popup) {
+      window.open(siteUrl, '_blank', 'noopener');
+      return;
+    }
+    discordAuthPopup = popup;
+    discordPending = { url: siteUrl, title };
+
+    authBannerText.textContent = 'Waiting for Discord authorization...';
+    authPreviewBtn.textContent = 'Open site now';
+    authCancelBtn.textContent = 'Cancel';
+    authPreviewBtn.onclick = () => finishDiscordAuth(true);
+    authCancelBtn.onclick = () => finishDiscordAuth(false);
+    authBanner.classList.add('active');
+
+    discordAuthPoll = setInterval(() => {
+      if (!discordAuthPopup || discordAuthPopup.closed) finishDiscordAuth(true);
+    }, 300);
+  }
+
+  document.addEventListener('click', (e) => {
+    const lhTrigger = e.target.closest('[data-open-linkhider]');
+    if (lhTrigger) {
+      $('linkHiderView').classList.add('active');
+      return;
+    }
+
+    const btn = e.target.closest('[data-open-url]');
+    if (!btn) return;
+    const url = btn.dataset.openUrl;
+    const siteUrl = btn.dataset.previewUrl || url;
+    const title = btn.dataset.openTitle || 'View';
+    if (!url) return;
+
+    if (isDiscordAuthUrl(url)) {
+      openDiscordAuthPopup(url, siteUrl, title);
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
   });
 
-  /* ============ COLOR OPTIONS ============ */
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.panel-section').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + tab.dataset.tab);
+      });
+    });
+  });
+
+  /* ============================================================
+     PER-THEME SETTINGS (FIXED: Text Colour + all settings work
+     independently in Dark & Light themes)
+     ============================================================ */
+  const SETTINGS_KEY = 'fb-theme-settings-v2';
+
+  const DEFAULT_PROFILE = {
+    starColor: 'theme',
+    textColor: '',
+    density: 1200,
+    speed: 1,
+    rain: 100,
+    shooters: true,
+    musicUrl: '',
+    musicVol: 0.5
+  };
+
+  const STATE = {
+    theme: 'dark',
+    profiles: {
+      dark: { ...DEFAULT_PROFILE },
+      light: { ...DEFAULT_PROFILE }
+    }
+  };
+
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.theme) STATE.theme = parsed.theme === 'light' ? 'light' : 'dark';
+      if (parsed && parsed.profiles) {
+        if (parsed.profiles.dark) Object.assign(STATE.profiles.dark, parsed.profiles.dark);
+        if (parsed.profiles.light) Object.assign(STATE.profiles.light, parsed.profiles.light);
+      }
+    }
+  } catch{}
+
+  function saveSettings(){
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(STATE)); } catch{}
+  }
+
+  function currentProfile(){
+    return STATE.profiles[STATE.theme] || STATE.profiles.dark;
+  }
+
   const STAR_OPTIONS = [
     { id:'theme', label:'Default' },
     { id:'#ff3b30', label:'Red' }, { id:'#ff9500', label:'Orange' },
@@ -932,498 +894,437 @@
       else if (opt.id === 'rainbow') c.classList.add('swatch-rainbow');
       else if (opt.id === '') c.style.background = 'linear-gradient(135deg, var(--ink) 50%, transparent 50%)';
       else c.style.background = opt.id;
-      const l = document.createElement('span');
-      l.className = 'swatch-label';
-      l.textContent = opt.label;
-      b.append(c, l);
+      b.appendChild(c);
       b.addEventListener('click', () => onPick(opt.id));
       container.appendChild(b);
     });
   }
 
-  const colorsBtn = document.getElementById('colorsBtn');
-  const colorPanel = document.getElementById('colorPanel');
-  const colorGrid = document.getElementById('colorGrid');
-  buildSwatches(colorGrid, STAR_OPTIONS, SETTINGS.starColor, (id) => {
-    SETTINGS.starColor = id; saveSettings(); refreshColorUI();
-  });
-  colorsBtn.addEventListener('click', (e) => { e.stopPropagation(); colorPanel.classList.toggle('open'); });
-  document.addEventListener('click', (e) => {
-    if (!colorPanel.classList.contains('open')) return;
-    if (colorPanel.contains(e.target) || colorsBtn.contains(e.target)) return;
-    colorPanel.classList.remove('open');
-  });
-
-  const setStarColors = document.getElementById('setStarColors');
-  const setTextColors = document.getElementById('setTextColors');
-  buildSwatches(setStarColors, STAR_OPTIONS, SETTINGS.starColor, (id) => {
-    SETTINGS.starColor = id; saveSettings(); refreshColorUI();
-  });
-  buildSwatches(setTextColors, TEXT_OPTIONS, SETTINGS.textColor, (id) => {
-    SETTINGS.textColor = id; saveSettings(); applyTextColor(); refreshColorUI();
-  });
-
   function refreshColorUI(){
-    [colorGrid, setStarColors].forEach(g => {
-      g.querySelectorAll('.swatch').forEach(b => b.classList.toggle('selected', b.dataset.color === SETTINGS.starColor));
+    const prof = currentProfile();
+    buildSwatches($('setStarColors'), STAR_OPTIONS, prof.starColor, (id) => {
+      currentProfile().starColor = id;
+      saveSettings();
+      refreshColorUI();
     });
-    setTextColors.querySelectorAll('.swatch').forEach(b => b.classList.toggle('selected', b.dataset.color === SETTINGS.textColor));
+    buildSwatches($('setTextColors'), TEXT_OPTIONS, prof.textColor, (id) => {
+      currentProfile().textColor = id;
+      saveSettings();
+      applyTextColor();
+      refreshColorUI();
+    });
   }
+
   function applyTextColor(){
-    if (SETTINGS.textColor) document.body.style.setProperty('--ink', SETTINGS.textColor);
-    else document.body.style.removeProperty('--ink');
+    const prof = currentProfile();
+    const root = document.documentElement;
+    // FIX: override both --ink and --ink-custom scoped to the active theme class,
+    // and remove inline overrides when switching back to Default.
+    if (prof.textColor) {
+      root.style.setProperty('--ink', prof.textColor);
+      root.style.setProperty('--ink-custom', prof.textColor);
+    } else {
+      root.style.removeProperty('--ink');
+      root.style.removeProperty('--ink-custom');
+    }
   }
-  function hexToRgb(hex){
-    const h = hex.replace('#',''); const n = parseInt(h, 16);
-    return [(n>>16)&255, (n>>8)&255, n&255];
+
+  function applyTheme(theme, animateSwitch){
+    STATE.theme = theme === 'light' ? 'light' : 'dark';
+    const isLight = STATE.theme === 'light';
+    document.body.classList.toggle('light', isLight);
+    $('themeSeg').querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', (b.dataset.theme === 'light') === isLight);
+    });
+    $('settingsThemeTag').textContent = isLight ? 'Light' : 'Dark';
+    saveSettings();
+    syncSettingsUI();
+    applyTextColor();
+    resizeAll();
+    if (animateSwitch && $('settingsThemeTag').animate) {
+      $('settingsThemeTag').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], {duration:220});
+    }
   }
 
-  /* ============ SLIDERS / TOGGLES ============ */
-  const densitySlider = document.getElementById('densitySlider');
-  const speedSlider = document.getElementById('speedSlider');
-  const trailSlider = document.getElementById('trailSlider');
-  const densityVal = document.getElementById('densityVal');
-  const speedVal = document.getElementById('speedVal');
-  const trailVal = document.getElementById('trailVal');
-  const cursorToggle = document.getElementById('cursorToggle');
-  const shootToggle = document.getElementById('shootToggle');
+  function syncSettingsUI(){
+    const prof = currentProfile();
+    $('densitySlider').value = prof.density;
+    $('densityVal').textContent = prof.density;
+    $('speedSlider').value = prof.speed;
+    $('speedVal').textContent = Number(prof.speed).toFixed(1) + '×';
+    $('rainSlider').value = prof.rain;
+    $('rainVal').textContent = prof.rain + '%';
+    $('shootToggle').checked = !!prof.shooters;
+    $('musicUrl').value = prof.musicUrl || '';
+    $('musicVol').value = Math.round((prof.musicVol ?? 0.5) * 100);
+    musicAudio.volume = prof.musicVol ?? 0.5;
+    if (prof.musicUrl) setMusicSource(prof.musicUrl, prof.musicUrl.split('/').pop().slice(0, 32) || 'Track');
+    else setMusicSource('', 'No track loaded');
+  }
 
-  densitySlider.value = SETTINGS.density; densityVal.textContent = SETTINGS.density;
-  speedSlider.value = SETTINGS.speed; speedVal.textContent = SETTINGS.speed.toFixed(1) + '×';
-  trailSlider.value = SETTINGS.trail; trailVal.textContent = SETTINGS.trail + '%';
-  cursorToggle.checked = SETTINGS.cursor;
-  shootToggle.checked = SETTINGS.shooters;
+  $('themeSeg').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => applyTheme(b.dataset.theme, true));
+  });
 
-  densitySlider.addEventListener('input', () => { SETTINGS.density = +densitySlider.value; densityVal.textContent = SETTINGS.density; saveSettings(); resize(); });
-  speedSlider.addEventListener('input', () => { SETTINGS.speed = +speedSlider.value; speedVal.textContent = SETTINGS.speed.toFixed(1) + '×'; saveSettings(); });
-  trailSlider.addEventListener('input', () => { SETTINGS.trail = +trailSlider.value; trailVal.textContent = SETTINGS.trail + '%'; saveSettings(); });
-  cursorToggle.addEventListener('change', () => { SETTINGS.cursor = cursorToggle.checked; saveSettings(); if (!SETTINGS.cursor) cursorDot.style.opacity = '0'; });
-  shootToggle.addEventListener('change', () => { SETTINGS.shooters = shootToggle.checked; saveSettings(); });
+  $('densitySlider').addEventListener('input', (e) => {
+    currentProfile().density = +e.target.value;
+    $('densityVal').textContent = currentProfile().density;
+    saveSettings();
+    resizeAll();
+  });
+  $('speedSlider').addEventListener('input', (e) => {
+    currentProfile().speed = +e.target.value;
+    $('speedVal').textContent = Number(currentProfile().speed).toFixed(1) + '×';
+    saveSettings();
+  });
+  $('rainSlider').addEventListener('input', (e) => {
+    currentProfile().rain = +e.target.value;
+    $('rainVal').textContent = currentProfile().rain + '%';
+    saveSettings();
+    rainCanvases.forEach(resizeRainCanvas);
+  });
+  $('shootToggle').addEventListener('change', (e) => {
+    currentProfile().shooters = e.target.checked;
+    saveSettings();
+  });
 
-  /* ============ MUSIC ============ */
-  const musicAudio = document.getElementById('musicAudio');
-  const musicUrl = document.getElementById('musicUrl');
-  const musicFile = document.getElementById('musicFile');
-  const musicPlay = document.getElementById('musicPlay');
-  const musicInfo = document.getElementById('musicInfo');
-  const musicVol = document.getElementById('musicVol');
-  const eq = document.getElementById('eq');
-
-  musicUrl.value = SETTINGS.musicUrl;
-  musicVol.value = Math.round(SETTINGS.musicVol * 100);
-  musicAudio.volume = SETTINGS.musicVol;
+  /* MUSIC */
+  const musicAudio = $('musicAudio');
+  const musicUrl = $('musicUrl');
+  const musicFile = $('musicFile');
+  const musicPlay = $('musicPlay');
+  const musicInfo = $('musicInfo');
+  const musicVol = $('musicVol');
 
   function setMusicSource(src, name){
     musicAudio.src = src;
     musicInfo.textContent = name || 'Track loaded';
-    musicInfo.classList.remove('playing');
     musicPlay.textContent = '▶';
-    eq.classList.remove('playing');
   }
   musicUrl.addEventListener('change', () => {
     const url = musicUrl.value.trim();
-    SETTINGS.musicUrl = url; saveSettings();
+    currentProfile().musicUrl = url;
+    saveSettings();
     if (url) setMusicSource(url, url.split('/').pop().slice(0, 32) || 'URL track');
     else setMusicSource('', 'No track loaded');
   });
   musicFile.addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const url = URL.createObjectURL(f);
-    setMusicSource(url, f.name);
-    musicInfo.textContent = f.name + ' (resets on reload)';
+    setMusicSource(URL.createObjectURL(f), f.name);
   });
-  musicVol.addEventListener('input', () => { SETTINGS.musicVol = +musicVol.value / 100; musicAudio.volume = SETTINGS.musicVol; saveSettings(); });
+  musicVol.addEventListener('input', () => {
+    currentProfile().musicVol = +musicVol.value / 100;
+    musicAudio.volume = currentProfile().musicVol;
+    saveSettings();
+  });
   musicPlay.addEventListener('click', async () => {
     if (!musicAudio.src) return;
     if (musicAudio.paused) {
-      try {
-        await musicAudio.play();
-        musicPlay.textContent = '⏸';
-        musicInfo.classList.add('playing');
-        eq.classList.add('playing');
-      } catch { musicInfo.textContent = 'Unable to play'; }
+      try { await musicAudio.play(); musicPlay.textContent = '⏸'; }
+      catch { musicInfo.textContent = 'Unable to play'; }
     } else {
-      musicAudio.pause();
-      musicPlay.textContent = '▶';
-      musicInfo.classList.remove('playing');
-      eq.classList.remove('playing');
+      musicAudio.pause(); musicPlay.textContent = '▶';
     }
   });
-  musicAudio.addEventListener('ended', () => { musicPlay.textContent = '▶'; musicInfo.classList.remove('playing'); eq.classList.remove('playing'); });
-  if (SETTINGS.musicUrl) setMusicSource(SETTINGS.musicUrl, SETTINGS.musicUrl.split('/').pop().slice(0, 32) || 'Track');
+  musicAudio.addEventListener('ended', () => { musicPlay.textContent = '▶'; });
 
-  /* ============ RESET ============ */
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    try { localStorage.removeItem(SETTINGS_KEY); localStorage.removeItem('fb-theme'); localStorage.removeItem('fb-star-color'); } catch{}
+  $('resetBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(SETTINGS_KEY); } catch{}
     location.reload();
   });
 
-  /* ============ CANVAS / STARFIELD ============ */
-  const canvas = document.getElementById('stars');
-  const ctx = canvas.getContext('2d');
-  const cursorDot = document.getElementById('cursorDot');
+  /* ============ RAIN BACKGROUND ============ */
+  const rainCanvases = [];
+  function makeRainDrop(){
+    return {
+      x: Math.random(), y: Math.random(),
+      len: 0.14 + Math.random() * 0.24,
+      speed: 1.4 + Math.random() * 2.2,
+      alpha: 0.25 + Math.random() * 0.55,
+      width: 1.0 + Math.random() * 1.3,
+      drift: -0.13 + Math.random() * 0.05
+    };
+  }
+  function initRainCanvas(canvas, isFull){
+    const entry = {
+      canvas, ctx: canvas.getContext('2d', { alpha: false }),
+      drops: [], w: 0, h: 0, isFull: !!isFull, visible: false, lastCheck: 0
+    };
+    rainCanvases.push(entry);
+    resizeRainCanvas(entry);
+  }
+  function resizeRainCanvas(entry){
+    const c = entry.canvas;
+    if (!c.isConnected) return;
+    const rect = c.getBoundingClientRect();
+    const w = Math.floor(rect.width), h = Math.floor(rect.height);
+    if (w < 4 || h < 4) { entry.visible = false; return; }
+    entry.visible = true;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const pw = Math.floor(w * dpr), ph = Math.floor(h * dpr);
+    if (c.width !== pw || c.height !== ph) {
+      c.width = pw; c.height = ph;
+      entry.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    entry.w = w; entry.h = h;
 
-  let stars = [];
-  const trail = [];
-  const MAX_TRAIL = 220;
+    const rainSetting = currentProfile().rain;
+    const mult = Math.max(0, rainSetting / 100);
+    const area = w * h;
+    const baseCount = entry.isFull
+      ? Math.min(90, Math.max(36, Math.floor(area / 18000)))
+      : Math.min(16, Math.max(6, Math.floor(area / 6500)));
+    const targetCount = Math.round(baseCount * mult);
+
+    while (entry.drops.length < targetCount) entry.drops.push(makeRainDrop());
+    if (entry.drops.length > targetCount) entry.drops.length = targetCount;
+  }
+  document.querySelectorAll('canvas.rain-canvas').forEach(c => {
+    initRainCanvas(c, c.closest('.dash-full-bg') !== null);
+  });
+
+  function drawRain(now, dt){
+    const prof = currentProfile();
+    if (document.hidden || prof.rain <= 0) return;
+    const light = STATE.theme === 'light';
+    const rainMult = prof.rain / 100;
+    const step = dt * 0.06 * (0.75 + rainMult * 0.5);
+    const bgColor = light ? '#e3e5e7' : '#06110f';
+    const streakColor = light ? '40,44,48' : '170,240,255';
+    const headColor = light ? '20,24,28' : '235,255,255';
+
+    for (let i = 0; i < rainCanvases.length; i++) {
+      const entry = rainCanvases[i];
+      const c = entry.canvas;
+      if (!c.isConnected) continue;
+      if (!entry.visible || (now - entry.lastCheck) > 900) {
+        entry.lastCheck = now;
+        resizeRainCanvas(entry);
+      }
+      if (!entry.visible) continue;
+
+      const { ctx, w, h, drops } = entry;
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalAlpha = light ? 0.05 : 0.06;
+      ctx.fillStyle = light ? '#2a2f33' : '#8adfc8';
+      const barW = Math.max(1.5, w * 0.008);
+      for (let j = 1; j < 4; j++) ctx.fillRect((w / 4) * j, 0, barW, h);
+      ctx.globalAlpha = 1;
+
+      ctx.lineCap = 'round';
+      for (let j = 0; j < drops.length; j++) {
+        const d = drops[j];
+        d.y += d.speed * step;
+        if (d.y > 1.18) { d.y = -0.18; d.x = Math.random(); }
+
+        const px = d.x * w, py = d.y * h;
+        const lenPx = d.len * h;
+        const dx = d.drift * lenPx * 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(px, py - lenPx);
+        ctx.lineTo(px + dx, py);
+        ctx.strokeStyle = `rgba(${streakColor},${(d.alpha * (light ? 0.16 : 0.8)).toFixed(2)})`;
+        ctx.lineWidth = light ? Math.max(0.7, d.width * 0.75) : d.width;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px + dx, py, d.width * 0.85, 0, TAU);
+        ctx.fillStyle = `rgba(${headColor},${(d.alpha * (light ? 0.22 : 1.25)).toFixed(2)})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  /* ============ STARS + FALLING STARS ============ */
+  const starCanvas = $('stars');
+  const starCtx = starCanvas.getContext('2d');
   const shooters = [];
-  let lastPointer = null;
-  let pointerX = 0, pointerY = 0, pointerInside = false;
   let shootTimer = 0;
+  let stars = [];
 
-  function resize(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const count = Math.min(4000, Math.max(400, Math.floor((canvas.width * canvas.height) / SETTINGS.density)));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.5 + 0.2,
-      vy: (Math.random() * 0.2 + 0.05) * SETTINGS.speed,
-      vx: (Math.random() - 0.5) * 0.04 * SETTINGS.speed,
-      twinkle: Math.random() * 0.015 + 0.003,
-      d: Math.random() < 0.5 ? 1 : -1,
-      hue: Math.random() * 360
-    }));
-    trail.length = 0;
-    if (isMobileView() || !SETTINGS.cursor) cursorDot.style.opacity = '0';
-    document.getElementById('starStat').textContent = 'Stars: ' + count.toLocaleString();
+  function hexToRgb(hex){
+    const h = hex.replace('#',''); const n = parseInt(h, 16);
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+
+  function resizeAll(){
+    const w = window.innerWidth, h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+    starCanvas.width = Math.floor(w * dpr);
+    starCanvas.height = Math.floor(h * dpr);
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const prof = currentProfile();
+    const rawCount = Math.floor((w * h) / Math.max(800, prof.density));
+    const count = Math.min(1600, Math.max(260, rawCount));
+    stars = new Array(count);
+    for (let i = 0; i < count; i++) {
+      stars[i] = {
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.45 + 0.45,
+        a: Math.random() * 0.55 + 0.35,
+        vy: (Math.random() * 0.28 + 0.08) * prof.speed,
+        vx: (Math.random() - 0.5) * 0.04 * prof.speed,
+        hue: Math.random() * 360,
+        twinkle: Math.random() * 0.02 + 0.005,
+        d: Math.random() < 0.5 ? 1 : -1
+      };
+    }
     rainCanvases.forEach(resizeRainCanvas);
   }
 
-  function addTrailPoint(x, y){
-    if (SETTINGS.trail <= 0) return;
-    const mult = SETTINGS.trail / 100;
-    if (lastPointer) {
-      const dx = x - lastPointer.x, dy = y - lastPointer.y;
-      const dist = Math.hypot(dx, dy);
-      const steps = Math.min(9, Math.max(1, Math.floor(dist / 5)));
-      for (let i = 1; i <= steps; i++) {
-        const t = i / steps;
-        trail.push({
-          x: lastPointer.x + dx * t, y: lastPointer.y + dy * t,
-          r: Math.random() * 1.4 + 1.1, alpha: 0.62,
-          decay: (Math.random() * 0.016 + 0.010) / mult,
-          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-          hue: Math.random() * 360
-        });
-      }
-    }
-    const cap = Math.round(MAX_TRAIL * mult);
-    if (trail.length > cap) trail.splice(0, trail.length - cap);
-    lastPointer = { x, y };
+  function spawnFallingStar(w, h){
+    const fromTopLeft = Math.random() < 0.5;
+    const angle = fromTopLeft ? (Math.PI / 4 + (Math.random() - 0.5) * 0.35) : (Math.PI * 0.75 + (Math.random() - 0.5) * 0.35);
+    const speed = 8 + Math.random() * 7;
+    shooters.push({
+      x: fromTopLeft ? Math.random() * w * 0.7 : w * 0.3 + Math.random() * w * 0.7,
+      y: Math.random() * h * 0.35,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      len: 90 + Math.random() * 90,
+      width: 2 + Math.random() * 1.4,
+      hue: Math.random() * 360
+    });
   }
 
-  window.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || isMobileView()) return;
-    pointerX = e.clientX; pointerY = e.clientY;
-    if (!pointerInside) { pointerInside = true; if (SETTINGS.cursor) cursorDot.style.opacity = '1'; }
-    addTrailPoint(e.clientX, e.clientY);
-  });
-  window.addEventListener('pointerleave', () => { pointerInside = false; cursorDot.style.opacity = '0'; lastPointer = null; });
-  window.addEventListener('pointerenter', () => { if (isMobileView()) return; pointerInside = true; if (SETTINGS.cursor) cursorDot.style.opacity = '1'; });
+  function drawStars(now, dt){
+    if (document.hidden) return;
+    const prof = currentProfile();
+    const w = window.innerWidth, h = window.innerHeight;
+    const light = STATE.theme === 'light';
+    const rainbow = prof.starColor === 'rainbow';
+    const baseHue = rainbow ? (now * 0.03) % 360 : 0;
 
-  function spawnShooter(){
-    if (!SETTINGS.shooters) return;
-    const angle = Math.PI / 4 + (Math.random() - 0.5) * 0.5;
-    const speed = 7 + Math.random() * 6;
-    shooters.push({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height * 0.5,
-      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-      life: 1, hue: Math.random() * 360, len: 60 + Math.random() * 80
-    });
+    let r = light ? 28 : 255, g = light ? 30 : 255, b = light ? 34 : 255;
+    if (!rainbow && prof.starColor !== 'theme') [r,g,b] = hexToRgb(prof.starColor);
+
+    starCtx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < stars.length; i++) {
+      const st = stars[i];
+      st.y += st.vy * dt;
+      st.x += st.vx * dt;
+      st.a += st.twinkle * st.d * dt;
+      if (st.a >= 0.95) { st.a = 0.95; st.d = -1; }
+      if (st.a <= 0.25) { st.a = 0.25; st.d = 1; }
+
+      if (st.y > h + 4) { st.y = -4; st.x = Math.random() * w; }
+      if (st.x < -4) st.x = w + 4;
+      if (st.x > w + 4) st.x = -4;
+
+      if (light) {
+        if ((i % 3) !== 0) continue;
+        starCtx.beginPath();
+        starCtx.arc(st.x, st.y, Math.max(0.9, st.r * 0.85), 0, TAU);
+        starCtx.fillStyle = rainbow
+          ? `hsla(${(baseHue + st.hue) % 360},75%,35%,${Math.min(0.9, st.a).toFixed(2)})`
+          : `rgba(${r},${g},${b},${(Math.min(0.88, st.a * 0.85)).toFixed(2)})`;
+        starCtx.fill();
+      } else {
+        starCtx.beginPath();
+        starCtx.arc(st.x, st.y, st.r, 0, TAU);
+        starCtx.fillStyle = rainbow
+          ? `hsla(${(baseHue + st.hue) % 360},95%,62%,${st.a.toFixed(2)})`
+          : `rgba(${r},${g},${b},${st.a.toFixed(2)})`;
+        starCtx.fill();
+      }
+    }
+
+    if (prof.shooters) {
+      shootTimer -= dt;
+      if (shootTimer <= 0) {
+        shootTimer = 35 + Math.random() * 65;
+        spawnFallingStar(w, h);
+      }
+    }
+
+    for (let i = shooters.length - 1; i >= 0; i--) {
+      const s = shooters[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life -= dt * 0.018;
+      if (s.life <= 0 || s.x > w + 160 || s.x < -160 || s.y > h + 160 || s.y < -160) {
+        shooters.splice(i, 1);
+        continue;
+      }
+
+      const tailX = s.x - s.vx * (s.len / 10);
+      const tailY = s.y - s.vy * (s.len / 10);
+
+      if (light && !rainbow) {
+        starCtx.save();
+        starCtx.strokeStyle = `rgba(35,38,42,${(s.life * 0.55).toFixed(2)})`;
+        starCtx.lineWidth = 1.4;
+        starCtx.setLineDash([2, 3]);
+        starCtx.beginPath();
+        starCtx.moveTo(s.x, s.y);
+        starCtx.lineTo(tailX, tailY);
+        starCtx.stroke();
+        starCtx.setLineDash([]);
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, 2.2 * s.life, 0, TAU);
+        starCtx.fillStyle = `rgba(20,22,24,${Math.min(0.9, s.life).toFixed(2)})`;
+        starCtx.fill();
+        starCtx.restore();
+      } else {
+        const grad = starCtx.createLinearGradient(s.x, s.y, tailX, tailY);
+        if (rainbow) {
+          grad.addColorStop(0, `hsl(${(baseHue + s.hue) % 360},95%,72%)`);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+        } else {
+          grad.addColorStop(0, `rgba(${r},${g},${b},${Math.min(1, s.life * 1.2).toFixed(2)})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+        }
+
+        starCtx.save();
+        starCtx.strokeStyle = grad;
+        starCtx.lineWidth = s.width * Math.max(0.4, s.life);
+        starCtx.lineCap = 'round';
+        starCtx.beginPath();
+        starCtx.moveTo(s.x, s.y);
+        starCtx.lineTo(tailX, tailY);
+        starCtx.stroke();
+
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, Math.max(1.5, s.width * 1.1 * s.life), 0, TAU);
+        starCtx.fillStyle = rainbow
+          ? `hsl(${(baseHue + s.hue) % 360},100%,85%)`
+          : `rgba(255,255,255,${Math.min(1, s.life * 1.3).toFixed(2)})`;
+        starCtx.fill();
+        starCtx.restore();
+      }
+    }
   }
 
   let lastFrame = performance.now();
-  function draw(now){
-    const dt = Math.min(2, (now - lastFrame) / 16.6);
+  function frame(now){
+    const dtMs = Math.min(50, now - lastFrame);
     lastFrame = now;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const dark = document.body.classList.contains('dark');
-    const rainbow = SETTINGS.starColor === 'rainbow';
-    const baseHue = rainbow ? (performance.now() * 0.03) % 360 : 0;
-
-    let r = 20, g = 20, b = 20;
-    if (!rainbow) {
-      if (SETTINGS.starColor === 'theme') {
-        if (dark) { r = 240; g = 240; b = 250; } else { r = 20; g = 20; b = 20; }
-      } else [r,g,b] = hexToRgb(SETTINGS.starColor);
+    const dt = dtMs / 16.6667;
+    if (!document.hidden) {
+      drawStars(now, dt);
+      drawRain(now, dt);
     }
-
-    for (const st of stars) {
-      st.y += st.vy * dt; st.x += st.vx * dt;
-      if (st.y - st.r > canvas.height) { st.y = -st.r; st.x = Math.random() * canvas.width; }
-      if (st.x < -st.r) st.x = canvas.width + st.r;
-      if (st.x > canvas.width + st.r) st.x = -st.r;
-      st.a += st.twinkle * st.d * dt;
-      if (st.a >= 0.85) { st.a = 0.85; st.d = -1; }
-      if (st.a <= 0.15) { st.a = 0.15; st.d = 1; }
-      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fillStyle = rainbow ? `hsla(${(baseHue + st.hue) % 360},95%,58%,${st.a})` : `rgba(${r},${g},${b},${st.a})`;
-      ctx.fill();
-    }
-
-    if (!isMobileView() && SETTINGS.cursor) {
-      for (let i = trail.length - 1; i >= 0; i--) {
-        const p = trail[i];
-        p.x += p.vx * dt; p.y += p.vy * dt; p.alpha -= p.decay * dt;
-        if (p.alpha <= 0) trail.splice(i, 1);
-      }
-      if (trail.length > 1) {
-        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        for (let i = 1; i < trail.length; i++) {
-          const a = trail[i-1], c = trail[i];
-          const alpha = Math.min(a.alpha, c.alpha) * 0.55;
-          if (alpha <= 0) continue;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y);
-          ctx.strokeStyle = rainbow ? `hsla(${(baseHue + c.hue) % 360},95%,60%,${alpha})` : `rgba(${r},${g},${b},${alpha})`;
-          ctx.lineWidth = Math.max(1, Math.min(3.4, c.r * 1.2));
-          ctx.stroke();
-        }
-      }
-      for (const p of trail) {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        if (rainbow) {
-          ctx.fillStyle = `hsla(${(baseHue + p.hue) % 360},95%,62%,${p.alpha})`;
-          ctx.shadowColor = `hsla(${(baseHue + p.hue) % 360},95%,62%,.9)`;
-        } else {
-          ctx.fillStyle = `rgba(${r},${g},${b},${p.alpha})`;
-          ctx.shadowColor = `rgba(${r},${g},${b},.85)`;
-        }
-        ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
-      }
-      if (pointerInside) {
-        cursorDot.style.transform = `translate(${pointerX}px, ${pointerY}px) translate(-50%,-50%)`;
-        const c = rainbow ? `hsl(${baseHue},95%,58%)` : `rgb(${r},${g},${b})`;
-        cursorDot.style.background = c;
-        cursorDot.style.boxShadow = `0 0 12px ${c}`;
-      }
-    } else if (cursorDot.style.opacity !== '0') {
-      cursorDot.style.opacity = '0';
-    }
-
-    if (SETTINGS.shooters) {
-      shootTimer -= dt;
-      if (shootTimer <= 0) { shootTimer = 120 + Math.random() * 240; spawnShooter(); }
-    }
-    for (let i = shooters.length - 1; i >= 0; i--) {
-      const s = shooters[i];
-      s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt * 0.02;
-      if (s.life <= 0 || s.x > canvas.width + 100 || s.y > canvas.height + 100) { shooters.splice(i, 1); continue; }
-      ctx.save(); ctx.globalAlpha = s.life;
-      ctx.strokeStyle = rainbow ? `hsl(${(baseHue + s.hue) % 360},95%,70%)` : `rgb(${Math.min(255, r+90)},${Math.min(255, g+90)},${Math.min(255, b+90)})`;
-      ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 12;
-      ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(s.x, s.y);
-      ctx.lineTo(s.x - s.vx * (s.len / 10), s.y - s.vy * (s.len / 10));
-      ctx.stroke(); ctx.restore();
-    }
-
-    requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
   }
 
-  window.addEventListener('resize', resize);
-
-  /* ============ HELPERS ============ */
-  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function hostOf(url){ try { return new URL(url).hostname; } catch { return url || '—'; } }
-
-  /* ============ EMBED OVERLAY ============ */
-  const embedOverlay = document.getElementById('embedOverlay');
-  const embedIframe = document.getElementById('embedIframe');
-  const embedTitle = document.getElementById('embedTitle');
-  const embedOpenLink = document.getElementById('embedOpenLink');
-  const embedBackBtn = document.getElementById('embedBackBtn');
-  const embedLoader = document.getElementById('embedLoader');
-  let embedLoadTimer = null;
-
-  function openEmbed(url, title){
-    embedTitle.textContent = title || 'View';
-    embedOpenLink.href = url;
-    embedOverlay.classList.add('active');
-    embedLoader.classList.add('visible');
-    embedIframe.src = 'about:blank';
-    clearTimeout(embedLoadTimer);
-    setTimeout(() => { embedIframe.src = url; }, 60);
-    embedLoadTimer = setTimeout(() => embedLoader.classList.remove('visible'), 6000);
-  }
-  embedIframe.addEventListener('load', () => {
-    if (!embedOverlay.classList.contains('active')) return;
-    if (!embedIframe.src || embedIframe.src === 'about:blank') return;
-    clearTimeout(embedLoadTimer);
-    embedLoader.classList.remove('visible');
-  });
-  function closeEmbed(){
-    clearTimeout(embedLoadTimer);
-    embedLoader.classList.remove('visible');
-    embedOverlay.classList.remove('active');
-    embedIframe.src = 'about:blank';
-  }
-  embedBackBtn.addEventListener('click', closeEmbed);
-
-  /* ============ AUTH BANNER ============ */
-  const authBanner = document.getElementById('authBanner');
-  const authBannerText = document.getElementById('authBannerText');
-  const authPreviewBtn = document.getElementById('authPreviewBtn');
-  const authCancelBtn = document.getElementById('authCancelBtn');
-
-  /* ============ DISCORD AUTH POPUP (Hooked Sites) ============ */
-  let discordAuthPopup = null, discordAuthPoll = null, discordPending = null;
-
-  function finishDiscordAuth(openSite){
-    clearInterval(discordAuthPoll); discordAuthPoll = null;
-    authBanner.classList.remove('active');
-    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
-    discordAuthPopup = null;
-    if (openSite && discordPending) {
-      window.open(discordPending.url, '_blank', 'noopener');
-    }
-    discordPending = null;
-  }
-
-  function openDiscordAuthPopup(url, siteUrl, title){
-    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
-    clearInterval(discordAuthPoll);
-    const w = 620, h = 780;
-    const left = Math.max(0, (window.screen.width - w) / 2);
-    const top = Math.max(0, (window.screen.height - h) / 2);
-    const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
-    if (!popup) {
-      window.open(siteUrl, '_blank', 'noopener');
-      return;
-    }
-    discordAuthPopup = popup;
-    discordPending = { url: siteUrl, title };
-
-    authBannerText.textContent = 'Waiting for Discord authorization...';
-    authPreviewBtn.textContent = 'Open site now';
-    authCancelBtn.textContent = 'Cancel';
-    authPreviewBtn.onclick = () => finishDiscordAuth(true);
-    authCancelBtn.onclick = () => finishDiscordAuth(false);
-    authBanner.classList.add('active');
-
-    discordAuthPoll = setInterval(() => {
-      if (!discordAuthPopup || discordAuthPopup.closed) finishDiscordAuth(true);
-    }, 400);
-  }
-
-  /* ============ UNIFIED OPEN HANDLER (NEW TAB FOR EVERYTHING) ============ */
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-open-url]');
-    if (!btn) return;
-    const url = btn.dataset.openUrl;
-    const siteUrl = btn.dataset.previewUrl || url;
-    const title = btn.dataset.openTitle || 'View';
-    if (!url || btn.dataset.busy === '1') return;
-    const original = btn.textContent;
-
-    if (isDiscordAuthUrl(url)) {
-      btn.disabled = true; btn.textContent = 'Opening...';
-      openDiscordAuthPopup(url, siteUrl, title);
-      setTimeout(() => { btn.disabled = false; btn.textContent = original; }, 900);
-      return;
-    }
-
-    btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Opening...';
-    window.open(url, '_blank', 'noopener');
-    setTimeout(() => {
-      btn.disabled = false; btn.textContent = original; btn.dataset.busy = '0';
-    }, 700);
-  });
-
-  /* ============ RENDER SITES ============ */
-  const siteList = document.getElementById('siteList');
-  const siteCount = document.getElementById('siteCount');
-
-  function renderSites(filter = ''){
-    const q = filter.trim().toLowerCase();
-    const rows = HOOKED_SITES.filter(s => !q || s.name.toLowerCase().includes(q) || (s.url||'').toLowerCase().includes(q));
-    siteCount.textContent = rows.length;
-    if (!rows.length) { siteList.innerHTML = '<div class="empty">No sites found</div>'; return; }
-    siteList.innerHTML = rows.map(s => {
-      const status = (s.status || 'live').toLowerCase();
-      const label = status === 'live' ? 'LIVE' : status === 'down' ? 'DOWN' : 'TESTING';
-      const hasUrl = s.url && s.url !== '#';
-      return `
-        <div class="item site-card">
-          ${rainBgHTML()}
-          <div class="icon-badge">${falloutIconHTML()}</div>
-          <div class="item-name">${esc(s.name)}</div>
-          <div class="item-url">${esc(hostOf(s.url))}</div>
-          <div class="item-desc">${esc(s.desc || '')}</div>
-          <span class="pill-tag site-status ${esc(status)}">${esc(label)}</span>
-          <button type="button" class="auth-btn" data-open-url="${esc(s.url)}" data-preview-url="${esc(s.preview || s.url)}" data-open-title="${esc(s.name)}" ${hasUrl ? '' : 'disabled'}>Authorize with Discord</button>
-        </div>`;
-    }).join('');
-    siteList.querySelectorAll('canvas.rain-canvas').forEach(initRainCanvas);
-  }
-  document.getElementById('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
-  renderSites();
-
-  /* Attach speeding rain backgrounds to full dashboard + all cards */
-  attachRainBgToCards();
-
-  /* ============ TABS ============ */
-  const tabs = document.querySelectorAll('.tab');
-  const panels = document.querySelectorAll('.panel');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.toggle('active', t === tab));
-      panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
-      setTimeout(() => rainCanvases.forEach(resizeRainCanvas), 60);
-    });
-  });
-
-  /* ============ CLOCK ============ */
-  const clockEl = document.getElementById('clock');
-  function tick(){ clockEl.textContent = new Date().toLocaleTimeString(); }
-  tick(); setInterval(tick, 1000);
-
-  /* ============ NAVIGATION (NO BACK BUTTON) ============ */
-  const stage = document.getElementById('stage');
-  const dashboard = document.getElementById('dashboard');
-  const enterBtn = document.getElementById('enterBtn');
-  const enterLabel = document.getElementById('enterLabel');
-  const atomOverlay = document.getElementById('atomOverlay');
-
-  let busy = false, timers = [];
-  function after(ms, fn){ timers.push(setTimeout(fn, ms)); }
-
-  enterBtn.addEventListener('click', () => {
-    if (busy) return; busy = true;
-    enterBtn.classList.add('pressed');
-    after(420, () => enterBtn.classList.remove('pressed'));
-    enterBtn.disabled = true; enterLabel.textContent = 'Entering...';
-    after(260, () => atomOverlay.classList.add('active'));
-    after(1180, () => atomOverlay.classList.remove('active'));
-    after(1280, () => {
-      stage.classList.add('hidden');
-      dashboard.classList.remove('settled');
-      dashboard.classList.add('visible');
-      after(1600, () => {
-        dashboard.classList.add('settled');
-        rainCanvases.forEach(resizeRainCanvas);
-      });
-    });
-  });
-
-  /* ============ KEYBOARD SHORTCUTS ============ */
-  document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === 'e' || e.key === 'E') { if (!dashboard.classList.contains('visible')) enterBtn.click(); }
-    if (e.key === 'b' || e.key === 'B') { if (embedOverlay.classList.contains('active')) closeEmbed(); }
-    if (e.key === 'm' || e.key === 'M') { if (musicAudio.src) musicPlay.click(); }
-    if (e.key === 'c' || e.key === 'C') { colorPanel.classList.toggle('open'); }
+  window.addEventListener('resize', resizeAll);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) lastFrame = performance.now();
   });
 
   /* ============ INIT ============ */
-  applyTheme(SETTINGS.theme === 'dark');
-  applyTextColor();
+  applyTheme(STATE.theme, false);
   refreshColorUI();
-  resize();
-  requestAnimationFrame(draw);
-  requestAnimationFrame(animateRain);
+  syncSettingsUI();
+  resizeAll();
+  requestAnimationFrame(frame);
 </script>
-
 </body>
 </html>
