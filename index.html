@@ -12,7 +12,6 @@
     --row-border:rgba(255,255,255,.06);
     --border:rgba(255,255,255,.09);
     --ink:#f3f5f5;
-    --ink-custom:#f3f5f5;
     --muted:#7d8a88;
     --accent:#5b6cff;
     --accent-hover:#4a5ae8;
@@ -31,7 +30,6 @@
     --row-border:rgba(20,20,20,.12);
     --border:rgba(20,20,20,.16);
     --ink:#111315;
-    --ink-custom:#111315;
     --muted:#4b5156;
     --rain-bg:#e3e5e7;
     --rain-scrim:linear-gradient(180deg, rgba(227,229,231,.10), rgba(215,218,221,.20));
@@ -115,7 +113,6 @@
   .page-view::-webkit-scrollbar{width:6px}
   .page-view::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:999px}
 
-  /* ANIMATED HERO LOGO + SUBTITLE */
   .hero{text-align:center;margin-bottom:26px;user-select:none;position:relative}
   .hero h1{
     position:relative;
@@ -228,7 +225,6 @@
 
   .empty-msg{padding:28px;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-  /* CLASSIC JOIN DISCORD PROMPT UNDER HOOKED SITES */
   .sites-discord-cta{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;gap:14px;padding:26px 20px 24px;border-top:1px solid var(--row-border);
@@ -246,7 +242,6 @@
   .join-discord-classic:active{transform:scale(.97)}
   .join-discord-classic svg{width:18px;height:18px;fill:currentColor}
 
-  /* TUTORIALS & METHODS */
   .tm-wrap{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .tm-card{border:1px solid var(--border);border-radius:14px;background:var(--panel-head);overflow:hidden;display:flex;flex-direction:column}
   .tm-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--row-border)}
@@ -297,7 +292,6 @@
   body.light .paid-methods-btn:hover{background:rgba(255,255,255,.85)}
   .paid-methods-btn:active{transform:scale(.97)}
 
-  /* SETTINGS */
   .settings-body{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
   .setting-row{
     display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -343,7 +337,6 @@
   body.light .reset-btn{color:#b71c1c;border-color:#b71c1c}
   .reset-btn:hover{background:#d33;color:#fff}
 
-  /* LINK HIDER VIEW */
   .linkhider-view{
     position:fixed;inset:0;z-index:50;background:rgba(3,5,5,.94);overflow-y:auto;
     padding:40px 24px 60px;display:none;flex-direction:column;align-items:center;
@@ -441,7 +434,6 @@
   </div>
 
   <div class="main-card">
-    <!-- HOOKED SITES -->
     <section class="panel-section active" id="panel-sites">
       <div class="panel-head">
         <h2>Hooked Sites</h2>
@@ -459,7 +451,6 @@
       </div>
     </section>
 
-    <!-- TOOLS -->
     <section class="panel-section" id="panel-tools">
       <div class="panel-head">
         <h2>Tools</h2>
@@ -468,7 +459,6 @@
       <div class="list-rows" id="toolsList"></div>
     </section>
 
-    <!-- TUTORIALS & METHODS -->
     <section class="panel-section" id="panel-tutorials">
       <div class="tm-wrap">
         <div class="tm-card">
@@ -533,7 +523,6 @@
       </div>
     </section>
 
-    <!-- SETTINGS -->
     <section class="panel-section" id="panel-settings">
       <div class="panel-head">
         <h2>Settings <span class="count" id="settingsThemeTag">Dark</span></h2>
@@ -597,7 +586,6 @@
   </div>
 </main>
 
-<!-- LINK HIDER VIEW -->
 <div class="linkhider-view" id="linkHiderView">
   <button type="button" class="lh-back" id="lhBackBtn">← BACK</button>
   <div class="lh-title">
@@ -619,6 +607,22 @@
   const TAU = Math.PI * 2;
   const $ = (id) => document.getElementById(id);
 
+  /* Declare music elements FIRST so no TDZ / ReferenceError during init */
+  const musicAudio = $('musicAudio');
+  const musicUrl = $('musicUrl');
+  const musicFile = $('musicFile');
+  const musicPlay = $('musicPlay');
+  const musicInfo = $('musicInfo');
+  const musicVol = $('musicVol');
+
+  function setMusicSource(src, name){
+    if (!musicAudio) return;
+    musicAudio.src = src || '';
+    musicInfo.textContent = name || 'No track loaded';
+    musicPlay.textContent = '▶';
+  }
+
+  /* ============ SITES / TOOLS / LINK HIDER DATA ============ */
   const SITES = [
     {
       name: "Aeuther sites",
@@ -740,6 +744,7 @@
     $('linkHiderView').classList.remove('active');
   });
 
+  /* ============ DISCORD AUTH POPUP ============ */
   function isDiscordAuthUrl(url){
     try {
       const h = new URL(url).hostname.toLowerCase();
@@ -810,20 +815,16 @@
     window.open(url, '_blank', 'noopener');
   });
 
-  const tabs = document.querySelectorAll('.tab');
-  tabs.forEach(tab => {
+  document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
       document.querySelectorAll('.panel-section').forEach(p => {
         p.classList.toggle('active', p.id === 'panel-' + tab.dataset.tab);
       });
     });
   });
 
-  /* ============================================================
-     PER-THEME SETTINGS (FIXED: Text Colour + all settings work
-     independently in Dark & Light themes)
-     ============================================================ */
+  /* ============ PER-THEME SETTINGS ============ */
   const SETTINGS_KEY = 'fb-theme-settings-v2';
 
   const DEFAULT_PROFILE = {
@@ -918,18 +919,11 @@
   function applyTextColor(){
     const prof = currentProfile();
     const root = document.documentElement;
-    // FIX: override both --ink and --ink-custom scoped to the active theme class,
-    // and remove inline overrides when switching back to Default.
-    if (prof.textColor) {
-      root.style.setProperty('--ink', prof.textColor);
-      root.style.setProperty('--ink-custom', prof.textColor);
-    } else {
-      root.style.removeProperty('--ink');
-      root.style.removeProperty('--ink-custom');
-    }
+    if (prof.textColor) root.style.setProperty('--ink', prof.textColor);
+    else root.style.removeProperty('--ink');
   }
 
-  function applyTheme(theme, animateSwitch){
+  function applyTheme(theme){
     STATE.theme = theme === 'light' ? 'light' : 'dark';
     const isLight = STATE.theme === 'light';
     document.body.classList.toggle('light', isLight);
@@ -941,9 +935,6 @@
     syncSettingsUI();
     applyTextColor();
     resizeAll();
-    if (animateSwitch && $('settingsThemeTag').animate) {
-      $('settingsThemeTag').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], {duration:220});
-    }
   }
 
   function syncSettingsUI(){
@@ -955,15 +946,15 @@
     $('rainSlider').value = prof.rain;
     $('rainVal').textContent = prof.rain + '%';
     $('shootToggle').checked = !!prof.shooters;
-    $('musicUrl').value = prof.musicUrl || '';
-    $('musicVol').value = Math.round((prof.musicVol ?? 0.5) * 100);
-    musicAudio.volume = prof.musicVol ?? 0.5;
+    musicUrl.value = prof.musicUrl || '';
+    musicVol.value = Math.round((prof.musicVol ?? 0.5) * 100);
+    if (musicAudio) musicAudio.volume = prof.musicVol ?? 0.5;
     if (prof.musicUrl) setMusicSource(prof.musicUrl, prof.musicUrl.split('/').pop().slice(0, 32) || 'Track');
     else setMusicSource('', 'No track loaded');
   }
 
   $('themeSeg').querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => applyTheme(b.dataset.theme, true));
+    b.addEventListener('click', () => applyTheme(b.dataset.theme));
   });
 
   $('densitySlider').addEventListener('input', (e) => {
@@ -988,19 +979,7 @@
     saveSettings();
   });
 
-  /* MUSIC */
-  const musicAudio = $('musicAudio');
-  const musicUrl = $('musicUrl');
-  const musicFile = $('musicFile');
-  const musicPlay = $('musicPlay');
-  const musicInfo = $('musicInfo');
-  const musicVol = $('musicVol');
-
-  function setMusicSource(src, name){
-    musicAudio.src = src;
-    musicInfo.textContent = name || 'Track loaded';
-    musicPlay.textContent = '▶';
-  }
+  /* Music controls */
   musicUrl.addEventListener('change', () => {
     const url = musicUrl.value.trim();
     currentProfile().musicUrl = url;
@@ -1014,7 +993,7 @@
   });
   musicVol.addEventListener('input', () => {
     currentProfile().musicVol = +musicVol.value / 100;
-    musicAudio.volume = currentProfile().musicVol;
+    if (musicAudio) musicAudio.volume = currentProfile().musicVol;
     saveSettings();
   });
   musicPlay.addEventListener('click', async () => {
@@ -1320,7 +1299,7 @@
   });
 
   /* ============ INIT ============ */
-  applyTheme(STATE.theme, false);
+  applyTheme(STATE.theme);
   refreshColorUI();
   syncSettingsUI();
   resizeAll();
