@@ -15,8 +15,6 @@
     --muted:#7d8a88;
     --accent:#5b6cff;
     --accent-hover:#4a5ae8;
-    --rain-bg:#06110f;
-    --rain-scrim:linear-gradient(180deg, rgba(3,8,7,.38), rgba(2,6,5,.62));
     --grid-line:rgba(255,255,255,.025);
     --switch-off:rgba(255,255,255,.22);
     --range-track:rgba(255,255,255,.22);
@@ -24,28 +22,21 @@
     --input-text:#fff;
   }
   body.light {
-    --bg:#e3e5e7;
-    --panel:rgba(235,237,239,.84);
-    --panel-head:rgba(228,230,232,.84);
-    --row-border:rgba(20,20,20,.12);
-    --border:rgba(20,20,20,.16);
+    --bg:#ffffff;
+    --panel:rgba(248,249,250,.94);
+    --panel-head:rgba(240,242,244,.94);
+    --row-border:rgba(20,20,20,.10);
+    --border:rgba(20,20,20,.14);
     --ink:#111315;
     --muted:#4b5156;
-    --rain-bg:#e3e5e7;
-    --rain-scrim:linear-gradient(180deg, rgba(227,229,231,.10), rgba(215,218,221,.20));
     --grid-line:rgba(0,0,0,.035);
     --switch-off:rgba(20,20,20,.24);
     --range-track:rgba(20,20,20,.24);
-    --input-bg:rgba(255,255,255,.72);
+    --input-bg:rgba(255,255,255,.92);
     --input-text:#111315;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;background:var(--bg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
-
-  .dash-full-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:var(--rain-bg)}
-  .rain-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--rain-bg)}
-  .rain-bg canvas.rain-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .rain-bg::after{content:"";position:absolute;inset:0;background:var(--rain-scrim);pointer-events:none}
 
   .grid-overlay{
     position:fixed;inset:0;z-index:2;pointer-events:none;
@@ -58,6 +49,15 @@
   }
 
   #stars{position:fixed;inset:0;z-index:3;display:block;pointer-events:none}
+
+  /* MOUSE TRAIL + CURSOR DOT */
+  #trailCanvas{position:fixed;inset:0;z-index:199;display:block;pointer-events:none}
+  .cursor-dot{
+    position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+    pointer-events:none;z-index:200;opacity:0;transition:opacity .12s;
+    will-change:transform;transform:translate3d(-100px,-100px,0);
+  }
+  @media (hover:none),(pointer:coarse){.cursor-dot,#trailCanvas{display:none!important}}
 
   .top-right{position:fixed;top:18px;right:24px;z-index:30}
   .discord-pill{
@@ -140,7 +140,7 @@
     background:var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;
     position:relative;isolation:isolate;
   }
-  body.light .main-card{box-shadow:0 12px 32px rgba(0,0,0,.14)}
+  body.light .main-card{box-shadow:0 12px 32px rgba(0,0,0,.10)}
 
   .panel-section{display:none}
   .panel-section.active{display:block}
@@ -154,7 +154,7 @@
     font-size:10px;letter-spacing:.1em;padding:3px 9px;border-radius:999px;
     background:rgba(128,128,128,.2);color:var(--muted);text-transform:uppercase;
   }
-  body.light .count{background:rgba(0,0,0,.1);color:#2a2f33}
+  body.light .count{background:rgba(0,0,0,.08);color:#2a2f33}
   .search{
     margin-left:auto;padding:8px 14px;border-radius:10px;border:1px solid var(--border);
     background:var(--input-bg);color:var(--input-text);font:inherit;font-size:12px;
@@ -164,20 +164,35 @@
   .search:focus{border-color:var(--accent)}
 
   .list-rows{display:flex;flex-direction:column}
-  .list-row{
-    width:100%;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;
-    border-bottom:1px solid var(--row-border);transition:background .14s;font:inherit;
-    text-decoration:none;
+  .site-row-wrap{
+    display:flex;align-items:stretch;gap:10px;padding:0 20px;
+    border-bottom:1px solid var(--row-border);
+    transition:background .14s;
   }
-  .list-row:last-child{border-bottom:none}
-  .list-row:hover{background:rgba(128,128,128,.08)}
-  body.light .list-row:hover{background:rgba(0,0,0,.045)}
+  .site-row-wrap:last-child{border-bottom:none}
+  .site-row-wrap:hover{background:rgba(128,128,128,.08)}
+  body.light .site-row-wrap:hover{background:rgba(0,0,0,.04)}
+
+  .list-row{
+    flex:1;min-width:0;text-align:left;border:none;background:transparent;color:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;
+    transition:background .14s;font:inherit;text-decoration:none;
+  }
   .row-info{min-width:0;display:flex;flex-direction:column;gap:4px}
   .row-title{font-size:14px;font-weight:700;color:var(--ink)}
   .row-desc{font-size:12px;color:var(--muted);line-height:1.35}
   .row-arrow{flex-shrink:0;color:var(--muted);font-size:15px;transition:transform .14s,color .14s}
   .list-row:hover .row-arrow{color:var(--ink);transform:translate(2px,-2px)}
+
+  .site-direct-link{
+    display:inline-flex;align-items:center;gap:5px;align-self:center;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(128,128,128,.08);color:var(--muted);font:inherit;font-size:10px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+    white-space:nowrap;transition:all .15s;
+  }
+  body.light .site-direct-link{background:rgba(255,255,255,.8)}
+  .site-direct-link:hover{border-color:var(--ink);color:var(--ink);background:rgba(128,128,128,.18)}
 
   .empty-msg{padding:28px;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
@@ -206,7 +221,7 @@
     background:rgba(128,128,128,.08);display:flex;align-items:center;justify-content:center;
     color:var(--muted);flex-shrink:0;
   }
-  body.light .tm-icon{background:rgba(255,255,255,.55)}
+  body.light .tm-icon{background:rgba(255,255,255,.8)}
   .tm-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
   .tm-head h3{font-size:15px;font-weight:700;color:var(--ink)}
 
@@ -219,7 +234,7 @@
   }
   .tm-row:last-child{border-bottom:none}
   .tm-row:hover{background:rgba(128,128,128,.08)}
-  body.light .tm-row:hover{background:rgba(0,0,0,.045)}
+  body.light .tm-row:hover{background:rgba(0,0,0,.04)}
   .tm-row .row-title{font-size:13.5px}
   .tm-row .row-desc{font-size:11.5px}
 
@@ -244,9 +259,9 @@
     font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;
     cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s,transform .12s;min-width:210px;
   }
-  body.light .paid-methods-btn{background:rgba(255,255,255,.55)}
+  body.light .paid-methods-btn{background:rgba(255,255,255,.8)}
   .paid-methods-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.16);transform:translateY(-1px)}
-  body.light .paid-methods-btn:hover{background:rgba(255,255,255,.85)}
+  body.light .paid-methods-btn:hover{background:#ffffff}
   .paid-methods-btn:active{transform:scale(.97)}
 
   .settings-body{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
@@ -255,7 +270,7 @@
     padding:12px 16px;border:1px solid var(--row-border);border-radius:12px;
     background:rgba(128,128,128,.04);flex-wrap:wrap;transition:border-color .15s;
   }
-  body.light .setting-row{background:rgba(255,255,255,.42)}
+  body.light .setting-row{background:rgba(255,255,255,.75)}
   .setting-row:hover{border-color:var(--border)}
   .setting-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink)}
   .setting-label .val{color:var(--muted);font-weight:400;margin-left:6px}
@@ -287,7 +302,7 @@
   .music-input{flex:1;min-width:150px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--input-text);font:inherit;font-size:11px;outline:none}
   .file-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--ink);font:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
   .music-player{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--row-border);border-radius:9px;background:rgba(128,128,128,.06)}
-  body.light .music-player{background:rgba(255,255,255,.45)}
+  body.light .music-player{background:rgba(255,255,255,.75)}
   .music-play{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .music-info{flex:1;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .reset-btn{padding:6px 14px;border-radius:8px;border:1px solid #d33;background:transparent;color:#c62828;font:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-left:auto}
@@ -298,7 +313,7 @@
     position:fixed;inset:0;z-index:50;background:rgba(3,5,5,.94);overflow-y:auto;
     padding:40px 24px 60px;display:none;flex-direction:column;align-items:center;
   }
-  body.light .linkhider-view{background:rgba(227,229,231,.96)}
+  body.light .linkhider-view{background:rgba(255,255,255,.98)}
   .linkhider-view.active{display:flex}
   .lh-back{
     align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
@@ -306,7 +321,7 @@
     color:#aab5b3;font:inherit;font-size:11px;font-weight:700;letter-spacing:.12em;
     text-transform:uppercase;cursor:pointer;margin-bottom:30px;transition:background .15s,color .15s;
   }
-  body.light .lh-back{background:rgba(255,255,255,.7);color:#222}
+  body.light .lh-back{background:rgba(255,255,255,.9);color:#222}
   .lh-back:hover{background:#2a2f2f;color:#fff}
   body.light .lh-back:hover{background:#222;color:#fff}
   .lh-title{text-align:center;margin-bottom:42px}
@@ -325,28 +340,11 @@
     font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
     text-align:left;text-decoration:none;
   }
-  body.light .lh-item{border-color:rgba(20,20,20,.16);background:rgba(245,247,248,.88);color:#181c20}
+  body.light .lh-item{border-color:rgba(20,20,20,.14);background:rgba(248,249,250,.95);color:#181c20}
   .lh-item:hover{border-color:rgba(255,255,255,.28);background:rgba(24,28,28,.95);color:#fff;transform:translateY(-1px)}
-  body.light .lh-item:hover{border-color:rgba(0,0,0,.4);background:#ffffff;color:#000}
+  body.light .lh-item:hover{border-color:rgba(0,0,0,.35);background:#ffffff;color:#000}
   .lh-badge{font-size:9px;font-weight:700;padding:4px 10px;border-radius:999px;background:#aeb7b5;color:#0b0d0d}
   body.light .lh-badge{background:#2c3237;color:#f3f5f5}
-
-  .auth-banner{
-    position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;display:none;
-    align-items:center;gap:10px;padding:10px 16px;border-radius:12px;border:1px solid var(--border);
-    background:rgba(14,17,17,.96);box-shadow:0 12px 34px rgba(0,0,0,.55);
-    font-size:11px;color:#fff;white-space:nowrap;
-  }
-  body.light .auth-banner{background:rgba(255,255,255,.96);color:#111}
-  .auth-banner.active{display:flex}
-  .auth-banner-btn{
-    padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
-    background:transparent;color:#fff;font:inherit;font-size:10px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;
-  }
-  body.light .auth-banner-btn{border-color:rgba(20,20,20,.22);color:#111}
-  .auth-banner-btn:hover{background:rgba(255,255,255,.12)}
-  body.light .auth-banner-btn:hover{background:rgba(0,0,0,.08)}
 
   @media (max-width:900px){
     .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -358,17 +356,17 @@
     .top-right{right:12px;top:12px}
     .discord-pill{padding:10px 16px;font-size:11px}
     .discord-pill svg{width:18px;height:18px}
+    .site-row-wrap{padding:0 14px;flex-direction:column;gap:0}
+    .site-direct-link{align-self:flex-start;margin-bottom:12px}
   }
 </style>
 </head>
 <body>
 
-<div class="dash-full-bg" id="dashFullBg">
-  <div class="rain-bg"><canvas class="rain-canvas"></canvas></div>
-</div>
 <div class="grid-overlay"></div>
-
 <canvas id="stars"></canvas>
+<canvas id="trailCanvas"></canvas>
+<div class="cursor-dot" id="cursorDot"></div>
 
 <div class="top-right">
   <a class="discord-pill" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">
@@ -507,8 +505,8 @@
         </div>
 
         <div class="setting-row">
-          <div class="setting-label">Star Density <span class="val" id="densityVal">1200</span></div>
-          <input type="range" id="densitySlider" min="800" max="4000" step="100" value="1200">
+          <div class="setting-label">Star Density <span class="val" id="densityVal">450</span></div>
+          <input type="range" id="densitySlider" min="200" max="2000" step="50" value="450">
         </div>
 
         <div class="setting-row">
@@ -517,8 +515,13 @@
         </div>
 
         <div class="setting-row">
-          <div class="setting-label">Rain Intensity <span class="val" id="rainVal">100%</span></div>
-          <input type="range" id="rainSlider" min="0" max="200" step="10" value="100">
+          <div class="setting-label">Trail Intensity <span class="val" id="trailVal">100%</span></div>
+          <input type="range" id="trailSlider" min="0" max="200" step="10" value="100">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">Mouse Trail</div>
+          <label class="switch"><input type="checkbox" id="cursorToggle" checked><span></span></label>
         </div>
 
         <div class="setting-row">
@@ -552,19 +555,12 @@
   <div class="lh-grid" id="lhGrid"></div>
 </div>
 
-<div class="auth-banner" id="authBanner">
-  <span id="authBannerText">Waiting for Discord authorization...</span>
-  <a class="auth-banner-btn" id="authPreviewBtn" href="#" target="_blank" rel="noopener">Open site now</a>
-  <button type="button" class="auth-banner-btn" id="authCancelBtn">Cancel</button>
-</div>
-
 <audio id="musicAudio" preload="none"></audio>
 
 <script>
   const TAU = Math.PI * 2;
   const $ = (id) => document.getElementById(id);
 
-  /* ============ DOM REFS ============ */
   const musicAudio = $('musicAudio');
   const musicUrl = $('musicUrl');
   const musicFile = $('musicFile');
@@ -572,12 +568,12 @@
   const musicInfo = $('musicInfo');
   const musicVol = $('musicVol');
 
-  const starCanvas = $('stars');
-  const starCtx = starCanvas.getContext('2d');
-  const rainCanvases = [];
-  const shooters = [];
-  let shootTimer = 0;
-  let stars = [];
+  function setMusicSource(src, name){
+    if (!musicAudio) return;
+    musicAudio.src = src || '';
+    musicInfo.textContent = name || 'No track loaded';
+    musicPlay.textContent = '▶';
+  }
 
   /* ============ DATA ============ */
   const SITES = [
@@ -585,19 +581,19 @@
       name: "Aeuther sites",
       desc: "Discord OAuth site — aethen.us",
       url: "https://discord.com/oauth2/authorize?response_type=code&client_id=1581101760708087830&redirect_uri=https%3A%2F%2Faethen.us%2Fdiscord&scope=identify+guilds+guilds.join",
-      preview: "https://aethen.us/discord"
+      site: "https://aethen.us/discord"
     },
     {
       name: "Logged.tg",
       desc: "Discord OAuth site — logged.tg",
       url: "https://discord.com/oauth2/authorize?client_id=1579572663339188438&redirect_uri=https://www.logged.tg/api/auth&response_type=code&scope=identify&prompt=none&state=eyJyZWZlcnJhbCI6ImZhbGxvdXQiLCJfX0xPQ0FMX1BBU1NFRCI6eyJfX0lOSVRJQUxfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2F1dGgvZmFsbG91dCIsIl9fUkVESVJFQ1RfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2Rhc2hib2FyZCIsIl9fQ0FMTEJBQ0tfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2FwaS9hdXRoIiwiX19TV0FQX0hPU1QiOiJ3d3cubG9nZ2VkLnRnIn19",
-      preview: "https://www.logged.tg/dashboard"
+      site: "https://www.logged.tg/dashboard"
     },
     {
       name: "Beamers.si",
       desc: "Discord OAuth site — app.beamers.si",
       url: "https://discord.com/oauth2/authorize?client_id=1485166413864763473&redirect_uri=https%3A%2F%2Fapp.beamers.si%2Fauth%2Fcallback&response_type=code&scope=identify&state=MTU0NzY2NDE5MTIyODM0NjQzOQ.56a9ab6056c06668adf7320c8a9031894af19d29c8122b1f84905ca81483dd79",
-      preview: "https://app.beamers.si/"
+      site: "https://app.beamers.si/"
     }
   ];
 
@@ -648,14 +644,7 @@
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  function isDiscordAuthUrl(url){
-    try {
-      const h = new URL(url).hostname.toLowerCase();
-      return h === 'discord.com' || h.endsWith('.discord.com') || h === 'discord.gg' || h.endsWith('.discord.gg');
-    } catch { return /discord\.(com|gg)/i.test(url||''); }
-  }
-
-  /* ============ RENDER SITES AS REAL LINKS (works on Vercel/GitHub) ============ */
+  /* ============ RENDER ============ */
   function renderSites(filter = ''){
     const q = filter.trim().toLowerCase();
     const rows = SITES.filter(s => !q || s.name.toLowerCase().includes(q) || (s.desc||'').toLowerCase().includes(q));
@@ -664,48 +653,47 @@
       $('sitesList').innerHTML = `<div class="empty-msg">No sites found</div>`;
       return;
     }
-    $('sitesList').innerHTML = rows.map(s => {
-      const discord = isDiscordAuthUrl(s.url);
-      const href = discord ? (s.preview || s.url) : s.url;
-      return `
-        <a class="list-row" href="${esc(href)}" target="_blank" rel="noopener"
-           data-discord-auth="${discord ? '1' : '0'}"
-           data-discord-url="${esc(s.url)}"
-           data-open-title="${esc(s.name)}">
+    $('sitesList').innerHTML = rows.map(s => `
+      <div class="site-row-wrap">
+        <a class="list-row" href="${esc(s.url)}" target="_blank" rel="noopener">
           <span class="row-info">
             <span class="row-title">${esc(s.name)}</span>
             <span class="row-desc">${esc(s.desc)}</span>
           </span>
           <span class="row-arrow">↗</span>
-        </a>`;
-    }).join('');
+        </a>
+        <a class="site-direct-link" href="${esc(s.site)}" target="_blank" rel="noopener">Site ↗</a>
+      </div>
+    `).join('');
   }
   $('siteSearch').addEventListener('input', (e) => renderSites(e.target.value));
   renderSites();
 
-  /* TOOLS AS REAL LINKS */
   $('toolsList').innerHTML = TOOLS.map(t => {
     if (t.action === 'linkhider') {
       return `
-        <button type="button" class="list-row" data-open-linkhider="1">
+        <div class="site-row-wrap">
+          <button type="button" class="list-row" data-open-linkhider="1">
+            <span class="row-info">
+              <span class="row-title">${esc(t.name)}</span>
+              <span class="row-desc">${esc(t.desc)}</span>
+            </span>
+            <span class="row-arrow">↗</span>
+          </button>
+        </div>`;
+    }
+    return `
+      <div class="site-row-wrap">
+        <a class="list-row" href="${esc(t.url)}" target="_blank" rel="noopener">
           <span class="row-info">
             <span class="row-title">${esc(t.name)}</span>
             <span class="row-desc">${esc(t.desc)}</span>
           </span>
           <span class="row-arrow">↗</span>
-        </button>`;
-    }
-    return `
-      <a class="list-row" href="${esc(t.url)}" target="_blank" rel="noopener" data-open-title="${esc(t.name)}">
-        <span class="row-info">
-          <span class="row-title">${esc(t.name)}</span>
-          <span class="row-desc">${esc(t.desc)}</span>
-        </span>
-        <span class="row-arrow">↗</span>
-      </a>`;
+        </a>
+      </div>`;
   }).join('');
 
-  /* LINK HIDER ITEMS AS REAL LINKS */
   $('lhGrid').innerHTML = LINK_HIDER_ITEMS.map(item => `
     <a class="lh-item" href="${esc(item.url)}" target="_blank" rel="noopener">
       <span>${esc(item.name)}</span>
@@ -717,89 +705,14 @@
     $('linkHiderView').classList.remove('active');
   });
 
-  /* ============ DISCORD AUTH POPUP FLOW ============ */
-  const authBanner = $('authBanner');
-  const authBannerText = $('authBannerText');
-  const authPreviewBtn = $('authPreviewBtn');
-  const authCancelBtn = $('authCancelBtn');
-
-  let discordAuthPopup = null, discordAuthPoll = null, discordPending = null;
-
-  function finishDiscordAuth(openSite){
-    clearInterval(discordAuthPoll); discordAuthPoll = null;
-    authBanner.classList.remove('active');
-    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
-    discordAuthPopup = null;
-
-    if (openSite && discordPending) {
-      // Try to open, but if popup blocker blocks it, leave a direct link in the banner
-      const win = window.open(discordPending.url, '_blank', 'noopener');
-      if (!win) {
-        // Keep banner visible with a real link user can click
-        authPreviewBtn.href = discordPending.url;
-        authPreviewBtn.textContent = 'Click to open ' + (discordPending.title || 'site');
-        authBannerText.textContent = 'Authorization complete — click to open site';
-        authCancelBtn.textContent = 'Close';
-        authCancelBtn.onclick = () => authBanner.classList.remove('active');
-        authBanner.classList.add('active');
-      }
-    }
-    discordPending = null;
-  }
-
-  function openDiscordAuthPopup(url, siteUrl, title){
-    if (discordAuthPopup && !discordAuthPopup.closed) { try { discordAuthPopup.close(); } catch{} }
-    clearInterval(discordAuthPoll);
-    const w = 620, h = 780;
-    const left = Math.max(0, (window.screen.width - w) / 2);
-    const top = Math.max(0, (window.screen.height - h) / 2);
-    const popup = window.open(url, 'DiscordAuthPopup', `width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`);
-    if (!popup) {
-      // Popup blocked -> open site directly via anchor click (works on Vercel)
-      const a = document.createElement('a');
-      a.href = siteUrl;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      return;
-    }
-    discordAuthPopup = popup;
-    discordPending = { url: siteUrl, title };
-
-    authBannerText.textContent = 'Waiting for Discord authorization...';
-    authPreviewBtn.href = siteUrl;
-    authPreviewBtn.textContent = 'Open site now';
-    authCancelBtn.textContent = 'Cancel';
-    authCancelBtn.onclick = () => finishDiscordAuth(false);
-    authBanner.classList.add('active');
-
-    discordAuthPoll = setInterval(() => {
-      if (!discordAuthPopup || discordAuthPopup.closed) finishDiscordAuth(true);
-    }, 300);
-  }
-
-  /* Handle Discord OAuth row clicks (intercept native navigation for popup auth) */
   document.addEventListener('click', (e) => {
     const lhTrigger = e.target.closest('[data-open-linkhider]');
     if (lhTrigger) {
       e.preventDefault();
       $('linkHiderView').classList.add('active');
-      return;
-    }
-
-    const discordLink = e.target.closest('[data-discord-auth="1"]');
-    if (discordLink) {
-      e.preventDefault();
-      const authUrl = discordLink.dataset.discordUrl;
-      const siteUrl = discordLink.getAttribute('href') || authUrl;
-      const title = discordLink.dataset.openTitle || 'View';
-      openDiscordAuthPopup(authUrl, siteUrl, title);
     }
   });
 
-  /* ============ TABS ============ */
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
@@ -810,14 +723,15 @@
   });
 
   /* ============ PER-THEME SETTINGS ============ */
-  const SETTINGS_KEY = 'fb-theme-settings-v3';
+  const SETTINGS_KEY = 'fb-theme-settings-v6';
 
   const DEFAULT_PROFILE = {
     starColor: 'theme',
     textColor: '',
-    density: 1200,
+    density: 450,
     speed: 1,
-    rain: 100,
+    trail: 100,
+    cursor: true,
     shooters: true,
     musicUrl: '',
     musicVol: 0.5
@@ -892,6 +806,7 @@
       currentProfile().starColor = id;
       saveSettings();
       refreshColorUI();
+      updateCursorDotStyle();
     });
     buildSwatches($('setTextColors'), TEXT_OPTIONS, prof.textColor, (id) => {
       currentProfile().textColor = id;
@@ -901,14 +816,10 @@
     });
   }
 
-  /* FIX: apply inline --ink on body (beats body.light CSS rule) */
   function applyTextColor(){
     const prof = currentProfile();
-    if (prof.textColor) {
-      document.body.style.setProperty('--ink', prof.textColor);
-    } else {
-      document.body.style.removeProperty('--ink');
-    }
+    if (prof.textColor) document.body.style.setProperty('--ink', prof.textColor);
+    else document.body.style.removeProperty('--ink');
   }
 
   function applyTheme(theme){
@@ -923,13 +834,7 @@
     syncSettingsUI();
     applyTextColor();
     resizeAll();
-  }
-
-  function setMusicSource(src, name){
-    if (!musicAudio) return;
-    musicAudio.src = src || '';
-    musicInfo.textContent = name || 'No track loaded';
-    musicPlay.textContent = '▶';
+    updateCursorDotStyle();
   }
 
   function syncSettingsUI(){
@@ -938,8 +843,9 @@
     $('densityVal').textContent = prof.density;
     $('speedSlider').value = prof.speed;
     $('speedVal').textContent = Number(prof.speed).toFixed(1) + '×';
-    $('rainSlider').value = prof.rain;
-    $('rainVal').textContent = prof.rain + '%';
+    $('trailSlider').value = prof.trail;
+    $('trailVal').textContent = prof.trail + '%';
+    $('cursorToggle').checked = !!prof.cursor;
     $('shootToggle').checked = !!prof.shooters;
     musicUrl.value = prof.musicUrl || '';
     musicVol.value = Math.round((prof.musicVol ?? 0.5) * 100);
@@ -963,18 +869,21 @@
     $('speedVal').textContent = Number(currentProfile().speed).toFixed(1) + '×';
     saveSettings();
   });
-  $('rainSlider').addEventListener('input', (e) => {
-    currentProfile().rain = +e.target.value;
-    $('rainVal').textContent = currentProfile().rain + '%';
+  $('trailSlider').addEventListener('input', (e) => {
+    currentProfile().trail = +e.target.value;
+    $('trailVal').textContent = currentProfile().trail + '%';
     saveSettings();
-    rainCanvases.forEach(resizeRainCanvas);
+  });
+  $('cursorToggle').addEventListener('change', (e) => {
+    currentProfile().cursor = e.target.checked;
+    saveSettings();
+    if (!e.target.checked) resetMouseAndTrail();
   });
   $('shootToggle').addEventListener('change', (e) => {
     currentProfile().shooters = e.target.checked;
     saveSettings();
   });
 
-  /* MUSIC LISTENERS */
   musicUrl.addEventListener('change', () => {
     const url = musicUrl.value.trim();
     currentProfile().musicUrl = url;
@@ -1007,114 +916,48 @@
     location.reload();
   });
 
-  /* ============ RAIN BACKGROUND ============ */
-  function makeRainDrop(){
-    return {
-      x: Math.random(), y: Math.random(),
-      len: 0.14 + Math.random() * 0.24,
-      speed: 1.4 + Math.random() * 2.2,
-      alpha: 0.25 + Math.random() * 0.55,
-      width: 1.0 + Math.random() * 1.3,
-      drift: -0.13 + Math.random() * 0.05
-    };
-  }
-  function initRainCanvas(canvas, isFull){
-    const entry = {
-      canvas, ctx: canvas.getContext('2d', { alpha: false }),
-      drops: [], w: 0, h: 0, isFull: !!isFull, visible: false, lastCheck: 0
-    };
-    rainCanvases.push(entry);
-    resizeRainCanvas(entry);
-  }
-  function resizeRainCanvas(entry){
-    const c = entry.canvas;
-    if (!c.isConnected) return;
-    const rect = c.getBoundingClientRect();
-    const w = Math.floor(rect.width), h = Math.floor(rect.height);
-    if (w < 4 || h < 4) { entry.visible = false; return; }
-    entry.visible = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    const pw = Math.floor(w * dpr), ph = Math.floor(h * dpr);
-    if (c.width !== pw || c.height !== ph) {
-      c.width = pw; c.height = ph;
-      entry.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    entry.w = w; entry.h = h;
+  /* ============ STARS + MOUSE TRAIL ============ */
+  const starCanvas = $('stars');
+  const starCtx = starCanvas.getContext('2d');
+  const trailCanvas = $('trailCanvas');
+  const trailCtx = trailCanvas.getContext('2d');
+  const cursorDot = $('cursorDot');
 
-    const rainSetting = currentProfile().rain;
-    const mult = Math.max(0, rainSetting / 100);
-    const area = w * h;
-    const baseCount = entry.isFull
-      ? Math.min(90, Math.max(36, Math.floor(area / 18000)))
-      : Math.min(16, Math.max(6, Math.floor(area / 6500)));
-    const targetCount = Math.round(baseCount * mult);
+  const shooters = [];
+  let shootTimer = 0;
+  let stars = [];
 
-    while (entry.drops.length < targetCount) entry.drops.push(makeRainDrop());
-    if (entry.drops.length > targetCount) entry.drops.length = targetCount;
-  }
-  document.querySelectorAll('canvas.rain-canvas').forEach(c => {
-    initRainCanvas(c, c.closest('.dash-full-bg') !== null);
-  });
+  let trailPoints = [];
+  let lastTrailPos = null;
+  let pointerInside = false;
 
-  function drawRain(now, dt){
-    const prof = currentProfile();
-    if (document.hidden || prof.rain <= 0) return;
-    const light = STATE.theme === 'light';
-    const rainMult = prof.rain / 100;
-    const step = dt * 0.06 * (0.75 + rainMult * 0.5);
-    const bgColor = light ? '#e3e5e7' : '#06110f';
-    const streakColor = light ? '40,44,48' : '170,240,255';
-    const headColor = light ? '20,24,28' : '235,255,255';
+  const mobileMQ = window.matchMedia('(hover:none),(pointer:coarse)');
+  function isMobileView(){ return mobileMQ.matches || window.innerWidth <= 820; }
 
-    for (let i = 0; i < rainCanvases.length; i++) {
-      const entry = rainCanvases[i];
-      const c = entry.canvas;
-      if (!c.isConnected) continue;
-      if (!entry.visible || (now - entry.lastCheck) > 900) {
-        entry.lastCheck = now;
-        resizeRainCanvas(entry);
-      }
-      if (!entry.visible) continue;
-
-      const { ctx, w, h, drops } = entry;
-      ctx.fillStyle = bgColor;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.globalAlpha = light ? 0.05 : 0.06;
-      ctx.fillStyle = light ? '#2a2f33' : '#8adfc8';
-      const barW = Math.max(1.5, w * 0.008);
-      for (let j = 1; j < 4; j++) ctx.fillRect((w / 4) * j, 0, barW, h);
-      ctx.globalAlpha = 1;
-
-      ctx.lineCap = 'round';
-      for (let j = 0; j < drops.length; j++) {
-        const d = drops[j];
-        d.y += d.speed * step;
-        if (d.y > 1.18) { d.y = -0.18; d.x = Math.random(); }
-
-        const px = d.x * w, py = d.y * h;
-        const lenPx = d.len * h;
-        const dx = d.drift * lenPx * 1.5;
-
-        ctx.beginPath();
-        ctx.moveTo(px, py - lenPx);
-        ctx.lineTo(px + dx, py);
-        ctx.strokeStyle = `rgba(${streakColor},${(d.alpha * (light ? 0.16 : 0.8)).toFixed(2)})`;
-        ctx.lineWidth = light ? Math.max(0.7, d.width * 0.75) : d.width;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(px + dx, py, d.width * 0.85, 0, TAU);
-        ctx.fillStyle = `rgba(${headColor},${(d.alpha * (light ? 0.22 : 1.25)).toFixed(2)})`;
-        ctx.fill();
-      }
-    }
-  }
-
-  /* ============ STARS + FALLING STARS ============ */
   function hexToRgb(hex){
     const h = hex.replace('#',''); const n = parseInt(h, 16);
     return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+
+  function updateCursorDotStyle(){
+    const prof = currentProfile();
+    if (!prof.cursor) return;
+    const light = STATE.theme === 'light';
+    const rainbow = prof.starColor === 'rainbow';
+    let color;
+    if (rainbow) color = `hsl(${(performance.now() * 0.03) % 360},95%,58%)`;
+    else if (prof.starColor === 'theme') color = light ? '#111315' : '#ffffff';
+    else color = prof.starColor;
+    cursorDot.style.background = color;
+    cursorDot.style.boxShadow = `0 0 10px ${color}`;
+  }
+
+  function resetMouseAndTrail(){
+    lastTrailPos = null;
+    trailPoints.length = 0;
+    if (trailCtx) trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+    const prof = currentProfile();
+    if (!prof.cursor || isMobileView()) cursorDot.style.opacity = '0';
   }
 
   function resizeAll(){
@@ -1125,14 +968,18 @@
     starCanvas.height = Math.floor(h * dpr);
     starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    trailCanvas.width = Math.floor(w * dpr);
+    trailCanvas.height = Math.floor(h * dpr);
+    trailCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     const prof = currentProfile();
-    const rawCount = Math.floor((w * h) / Math.max(800, prof.density));
-    const count = Math.min(1600, Math.max(260, rawCount));
+    const rawCount = Math.floor((w * h) / Math.max(180, prof.density));
+    const count = Math.min(3200, Math.max(500, rawCount));
     stars = new Array(count);
     for (let i = 0; i < count; i++) {
       stars[i] = {
         x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.45 + 0.45,
+        r: Math.random() * 1.4 + 0.45,
         a: Math.random() * 0.55 + 0.35,
         vy: (Math.random() * 0.28 + 0.08) * prof.speed,
         vx: (Math.random() - 0.5) * 0.04 * prof.speed,
@@ -1141,8 +988,129 @@
         d: Math.random() < 0.5 ? 1 : -1
       };
     }
-    rainCanvases.forEach(resizeRainCanvas);
+    resetMouseAndTrail();
   }
+
+  function addTrailPoint(x, y){
+    const prof = currentProfile();
+    if (!prof.cursor || prof.trail <= 0 || isMobileView()) return;
+
+    if (lastTrailPos) {
+      const dx = x - lastTrailPos.x;
+      const dy = y - lastTrailPos.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 1.5) return;
+      const steps = Math.min(8, Math.max(1, Math.floor(dist / 6)));
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        trailPoints.push({
+          x: lastTrailPos.x + dx * t,
+          y: lastTrailPos.y + dy * t,
+          life: 1
+        });
+      }
+    } else {
+      trailPoints.push({ x, y, life: 1 });
+    }
+    lastTrailPos = { x, y };
+
+    const mult = prof.trail / 100;
+    const maxPts = Math.min(220, Math.max(24, Math.round(95 * mult)));
+    if (trailPoints.length > maxPts) {
+      trailPoints.splice(0, trailPoints.length - maxPts);
+    }
+  }
+
+  function drawTrail(dt){
+    const w = window.innerWidth, h = window.innerHeight;
+    trailCtx.clearRect(0, 0, w, h);
+    const prof = currentProfile();
+    if (trailPoints.length === 0 || !prof.cursor || isMobileView() || document.hidden || prof.trail <= 0) return;
+
+    const mult = prof.trail / 100;
+    const fadeRate = (0.075 / Math.max(0.5, mult)) * dt;
+
+    let writeIdx = 0;
+    for (let i = 0; i < trailPoints.length; i++) {
+      const p = trailPoints[i];
+      p.life -= fadeRate;
+      if (p.life > 0.02) {
+        trailPoints[writeIdx++] = p;
+      }
+    }
+    trailPoints.length = writeIdx;
+    if (trailPoints.length === 0) return;
+
+    const light = STATE.theme === 'light';
+    const rainbow = prof.starColor === 'rainbow';
+    const baseHue = rainbow ? (performance.now() * 0.03) % 360 : 0;
+    let r = light ? 17 : 255, g = light ? 19 : 255, b = light ? 21 : 255;
+    if (!rainbow && prof.starColor !== 'theme') [r,g,b] = hexToRgb(prof.starColor);
+
+    trailCtx.lineCap = 'round';
+    trailCtx.lineJoin = 'round';
+
+    for (let i = 1; i < trailPoints.length; i++) {
+      const a = trailPoints[i - 1];
+      const c = trailPoints[i];
+      const alpha = Math.min(a.life, c.life);
+      if (alpha <= 0.02) continue;
+
+      trailCtx.beginPath();
+      trailCtx.moveTo(a.x, a.y);
+      trailCtx.lineTo(c.x, c.y);
+      trailCtx.lineWidth = Math.max(1, 3.4 * alpha);
+      trailCtx.strokeStyle = rainbow
+        ? `hsla(${(baseHue + i * 6) % 360},95%,${light ? '45%' : '62%'},${(alpha * 0.75).toFixed(2)})`
+        : `rgba(${r},${g},${b},${(alpha * 0.65).toFixed(2)})`;
+      trailCtx.stroke();
+    }
+
+    for (let i = 0; i < trailPoints.length; i++) {
+      const p = trailPoints[i];
+      const alpha = p.life;
+      if (alpha <= 0.02) continue;
+      trailCtx.beginPath();
+      trailCtx.arc(p.x, p.y, Math.max(0.6, 2.2 * alpha), 0, TAU);
+      trailCtx.fillStyle = rainbow
+        ? `hsla(${(baseHue + i * 6) % 360},95%,${light ? '45%' : '64%'},${Math.min(1, alpha).toFixed(2)})`
+        : `rgba(${r},${g},${b},${Math.min(1, alpha * 0.9).toFixed(2)})`;
+      trailCtx.fill();
+    }
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || isMobileView()) return;
+    const prof = currentProfile();
+    if (!prof.cursor) return;
+
+    if (!pointerInside) {
+      pointerInside = true;
+      lastTrailPos = null;
+      cursorDot.style.opacity = '1';
+    }
+
+    cursorDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%,-50%)`;
+    addTrailPoint(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => {
+    pointerInside = false;
+    resetMouseAndTrail();
+  });
+
+  window.addEventListener('pointerenter', (e) => {
+    if (isMobileView() || e.pointerType === 'touch') return;
+    const prof = currentProfile();
+    pointerInside = true;
+    lastTrailPos = { x: e.clientX, y: e.clientY };
+    if (prof.cursor) cursorDot.style.opacity = '1';
+  });
+
+  window.addEventListener('blur', () => {
+    pointerInside = false;
+    resetMouseAndTrail();
+  });
 
   function spawnFallingStar(w, h){
     const fromTopLeft = Math.random() < 0.5;
@@ -1168,7 +1136,7 @@
     const rainbow = prof.starColor === 'rainbow';
     const baseHue = rainbow ? (now * 0.03) % 360 : 0;
 
-    let r = light ? 28 : 255, g = light ? 30 : 255, b = light ? 34 : 255;
+    let r = light ? 24 : 255, g = light ? 26 : 255, b = light ? 30 : 255;
     if (!rainbow && prof.starColor !== 'theme') [r,g,b] = hexToRgb(prof.starColor);
 
     starCtx.clearRect(0, 0, w, h);
@@ -1185,22 +1153,12 @@
       if (st.x < -4) st.x = w + 4;
       if (st.x > w + 4) st.x = -4;
 
-      if (light) {
-        if ((i % 3) !== 0) continue;
-        starCtx.beginPath();
-        starCtx.arc(st.x, st.y, Math.max(0.9, st.r * 0.85), 0, TAU);
-        starCtx.fillStyle = rainbow
-          ? `hsla(${(baseHue + st.hue) % 360},75%,35%,${Math.min(0.9, st.a).toFixed(2)})`
-          : `rgba(${r},${g},${b},${(Math.min(0.88, st.a * 0.85)).toFixed(2)})`;
-        starCtx.fill();
-      } else {
-        starCtx.beginPath();
-        starCtx.arc(st.x, st.y, st.r, 0, TAU);
-        starCtx.fillStyle = rainbow
-          ? `hsla(${(baseHue + st.hue) % 360},95%,62%,${st.a.toFixed(2)})`
-          : `rgba(${r},${g},${b},${st.a.toFixed(2)})`;
-        starCtx.fill();
-      }
+      starCtx.beginPath();
+      starCtx.arc(st.x, st.y, st.r, 0, TAU);
+      starCtx.fillStyle = rainbow
+        ? `hsla(${(baseHue + st.hue) % 360},${light ? '75%' : '95%'},${light ? '35%' : '62%'},${st.a.toFixed(2)})`
+        : `rgba(${r},${g},${b},${st.a.toFixed(2)})`;
+      starCtx.fill();
     }
 
     if (prof.shooters) {
@@ -1226,7 +1184,7 @@
 
       if (light && !rainbow) {
         starCtx.save();
-        starCtx.strokeStyle = `rgba(35,38,42,${(s.life * 0.55).toFixed(2)})`;
+        starCtx.strokeStyle = `rgba(35,38,42,${(s.life * 0.6).toFixed(2)})`;
         starCtx.lineWidth = 1.4;
         starCtx.setLineDash([2, 3]);
         starCtx.beginPath();
@@ -1276,7 +1234,7 @@
     const dt = dtMs / 16.6667;
     if (!document.hidden) {
       drawStars(now, dt);
-      drawRain(now, dt);
+      drawTrail(dt);
     }
     requestAnimationFrame(frame);
   }
@@ -1284,6 +1242,7 @@
   window.addEventListener('resize', resizeAll);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) lastFrame = performance.now();
+    else resetMouseAndTrail();
   });
 
   /* ============ INIT ============ */
@@ -1291,6 +1250,7 @@
   refreshColorUI();
   syncSettingsUI();
   resizeAll();
+  updateCursorDotStyle();
   requestAnimationFrame(frame);
 </script>
 </body>
