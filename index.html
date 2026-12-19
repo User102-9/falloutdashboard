@@ -361,6 +361,51 @@
   .lh-badge{font-size:9px;font-weight:700;padding:4px 10px;border-radius:999px;background:#aeb7b5;color:#0b0d0d}
   body.light .lh-badge{background:#2c3237;color:#f3f5f5}
 
+  /* DUAL HOOKED SITE MODAL */
+  .dual-modal-overlay{
+    position:fixed;inset:0;z-index:10000;
+    display:none;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(4px);
+    padding:20px;
+  }
+  body.light .dual-modal-overlay{background:rgba(0,0,0,.35)}
+  .dual-modal-overlay.active{display:flex}
+  .dual-modal{
+    width:100%;max-width:460px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--ink);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    padding:24px;
+  }
+  .dual-modal h3{
+    font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    margin-bottom:12px;color:var(--ink);
+  }
+  .dual-modal p{
+    font-size:13px;line-height:1.6;color:var(--muted);
+    margin-bottom:20px;
+  }
+  .dual-modal-actions{
+    display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+  }
+  .dual-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:10px 18px;border-radius:10px;border:1px solid var(--border);
+    background:transparent;color:var(--ink);font:inherit;font-size:11px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+    cursor:pointer;transition:all .15s;
+  }
+  .dual-btn:hover{border-color:var(--ink);background:rgba(128,128,128,.12)}
+  .dual-btn.primary{
+    background:var(--ink);color:var(--bg);border-color:var(--ink);
+  }
+  .dual-btn.primary:hover{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+  }
+
   @media (max-width:900px){
     .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .tm-wrap{grid-template-columns:1fr}
@@ -569,6 +614,18 @@
   <div class="lh-grid" id="lhGrid"></div>
 </div>
 
+<!-- DUAL HOOKED SITE MODAL -->
+<div class="dual-modal-overlay" id="dualModalOverlay">
+  <div class="dual-modal" role="dialog" aria-modal="true" aria-labelledby="dualModalTitle">
+    <h3 id="dualModalTitle">Dual Hooked Site</h3>
+    <p id="dualModalText">A dual hooked site is a fraudulent phishing page or scam generator that secretly sends stolen credentials or session cookies to two different destinations at once—usually the scammer's webhook and a hidden webhook hardcoded by the tool's creator.</p>
+    <div class="dual-modal-actions">
+      <button type="button" class="dual-btn secondary" id="dualCancelBtn">Cancel</button>
+      <a class="dual-btn primary" id="dualContinueBtn" href="#" target="_blank" rel="noopener">Continue</a>
+    </div>
+  </div>
+</div>
+
 <audio id="musicAudio" preload="none"></audio>
 
 <script>
@@ -667,7 +724,7 @@
     }
     $('sitesList').innerHTML = rows.map(s => `
       <div class="site-row-wrap">
-        <a class="list-row" href="${esc(s.url)}" target="_blank" rel="noopener">
+        <a class="list-row" href="${esc(s.url)}" target="_blank" rel="noopener" data-hooked-row="1">
           <span class="row-info">
             <span class="row-title">${esc(s.name)}</span>
             <span class="row-desc">${esc(s.desc)}</span>
@@ -734,8 +791,60 @@
     });
   });
 
+  /* ============ DUAL HOOKED SITE MODAL ============ */
+  const dualModalOverlay = $('dualModalOverlay');
+  const dualCancelBtn = $('dualCancelBtn');
+  const dualContinueBtn = $('dualContinueBtn');
+  let dualPendingUrl = '';
+
+  function openDualModal(url){
+    dualPendingUrl = url || '#';
+    dualContinueBtn.href = dualPendingUrl;
+    dualModalOverlay.classList.add('active');
+    setTimeout(() => dualContinueBtn.focus(), 50);
+  }
+
+  function closeDualModal(){
+    dualModalOverlay.classList.remove('active');
+    dualPendingUrl = '';
+  }
+
+  // Intercept clicks on Hooked Sites main rows
+  document.addEventListener('click', (e) => {
+    const hookedRow = e.target.closest('#sitesList [data-hooked-row="1"]');
+    if (hookedRow) {
+      e.preventDefault();
+      const url = hookedRow.getAttribute('href') || '#';
+      openDualModal(url);
+    }
+  });
+
+  dualCancelBtn.addEventListener('click', closeDualModal);
+  dualModalOverlay.addEventListener('click', (e) => {
+    if (e.target === dualModalOverlay) closeDualModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dualModalOverlay.classList.contains('active')) closeDualModal();
+  });
+
+  // Continue opens the site in a new tab reliably
+  dualContinueBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = dualPendingUrl;
+    if (url && url !== '#') {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    closeDualModal();
+  });
+
   /* ============ PER-THEME SETTINGS ============ */
-  const SETTINGS_KEY = 'fb-theme-settings-v9';
+  const SETTINGS_KEY = 'fb-theme-settings-v10';
 
   const DEFAULT_PROFILE = {
     starColor: 'theme',
@@ -966,9 +1075,7 @@
 
   function clearTrail(){
     trailPts = [];
-    if (trailCtx) {
-      trailCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    }
+    if (trailCtx) trailCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   }
 
   function drawMouseTrail(now){
@@ -985,7 +1092,6 @@
     let cut = 0;
     while (cut < trailPts.length && trailPts[cut].time < cutoff) cut++;
     if (cut > 0) trailPts.splice(0, cut);
-
     if (trailPts.length < 2) return;
 
     const dark = STATE.theme === 'dark';
@@ -999,14 +1105,12 @@
     for (let i = 1; i < trailPts.length; i++) {
       const p0 = trailPts[i - 1];
       const p1 = trailPts[i];
-
       const age0 = (now - p0.time) / TRAIL_DURATION;
       const age1 = (now - p1.time) / TRAIL_DURATION;
       const t0 = Math.max(0, 1 - age0);
       const t1 = Math.max(0, 1 - age1);
       if (t1 <= 0) continue;
 
-      // Soft fade at tail end: stronger curve on older points so tail dissolves smoothly
       const a0 = Math.pow(t0, 1.65);
       const a1 = Math.pow(t1, 1.35);
       const width = maxWidth * Math.pow(t1, 0.9);
