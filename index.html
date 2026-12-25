@@ -177,7 +177,7 @@
   .tool-item:hover .tool-action{border-color:var(--accent);color:var(--accent)}
   .tool-item:hover .tool-action:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-  /* SITES — always hooked, single button that opens the original OAuth/API URL */
+  /* SITES */
   .site-list{display:flex;flex-direction:column}
   .site-item{
     position:relative;
@@ -207,6 +207,14 @@
   }
   .site-item.hooked .site-index{color:var(--accent)}
 
+  .site-item.down::before{
+    content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;
+    background:repeating-linear-gradient(180deg, #c62828 0 4px, transparent 4px 10px);
+    opacity:.55;
+  }
+  .site-item.down .site-index{color:#c62828}
+  body.light .site-item.down .site-index{color:#b71c1c}
+
   .site-stuck{
     display:flex;align-items:center;gap:9px;margin-top:6px;flex-wrap:wrap;
     font-family:"Courier New",Courier,monospace;font-size:9px;letter-spacing:.14em;
@@ -218,6 +226,13 @@
     opacity:.85;animation:stuckLine .85s steps(1) infinite;
   }
   .site-stuck .stuck-pct{color:var(--ink);font-weight:700}
+
+  .site-item.down .site-stuck .stuck-bar{
+    background:repeating-linear-gradient(90deg, #c62828 0 5px, transparent 5px 9px);
+    animation:none;opacity:.75;
+  }
+  .site-item.down .site-stuck .stuck-pct{color:#c62828}
+  body.light .site-item.down .site-stuck .stuck-pct{color:#b71c1c}
 
   .site-btn-main{
     display:inline-flex;align-items:center;justify-content:center;
@@ -256,6 +271,33 @@
     0%{box-shadow:0 0 0 0 rgba(91,108,255,.55)}
     100%{box-shadow:0 0 0 16px rgba(91,108,255,0)}
   }
+
+  .site-btn-main.down{
+    position:relative;flex-direction:column;gap:7px;
+    min-width:128px;padding:10px 18px 11px;
+    border-radius:5px;border:1px dashed var(--border);
+    background:transparent;color:var(--muted);
+    font-family:"Courier New",Courier,monospace;
+    font-size:10.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
+    overflow:hidden;cursor:not-allowed;opacity:.85;
+  }
+  .site-btn-main.down::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, transparent 0 3px, var(--row-border) 3px 4px);
+    opacity:.5;
+  }
+  .site-btn-main.down .site-btn-label{position:relative;display:inline-flex;align-items:center;gap:4px}
+  .site-btn-main.down .down-x{color:#c62828;font-weight:900}
+  body.light .site-btn-main.down .down-x{color:#b71c1c}
+  .site-btn-main.down .stuck-line{
+    position:relative;display:block;width:100%;height:4px;
+    background:repeating-linear-gradient(90deg, #c62828 0 5px, transparent 5px 9px);
+    opacity:.7;
+  }
+  body.light .site-btn-main.down .stuck-line{
+    background:repeating-linear-gradient(90deg, #b71c1c 0 5px, transparent 5px 9px);
+  }
+  .site-btn-main.down:hover{background:transparent;border-color:var(--border);color:var(--muted)}
 
   @keyframes stuckScan{0%,45%{transform:translateY(0)}50%,100%{transform:translateY(2px)}}
   @keyframes stuckLine{0%,60%{background-position:0 0}61%,100%{background-position:8px 0}}
@@ -399,6 +441,24 @@
   body.light .reset-btn{color:#b71c1c;border-color:#b71c1c}
   .reset-btn:hover{background:#d33;color:#fff}
 
+  /* Appearance opener card */
+  .appearance-open{
+    position:relative;display:flex;flex-direction:column;gap:14px;
+    padding:22px;border:1px dashed var(--border);background:var(--row-hover);
+  }
+  .appearance-open p{
+    font-size:12px;line-height:1.6;color:var(--muted);max-width:420px;
+  }
+  .appearance-open-btn{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:var(--bg);
+    font:inherit;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+  }
+  .appearance-open-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
   .linkhider-view{
     position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;
     padding:44px 28px 72px;display:none;flex-direction:column;align-items:center;
@@ -537,7 +597,7 @@
     color:var(--muted);opacity:.85;
   }
 
-  /* NOTICE POPUP (only shown once after entering the dashboard) */
+  /* NOTICE POPUP */
   .launch-modal-overlay{
     position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;
     background:rgba(0,0,0,.58);backdrop-filter:blur(5px);padding:20px;
@@ -626,6 +686,40 @@
   .launch-actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .launch-actions .dual-btn.primary{flex:1;min-width:150px}
 
+  /* ============ APPEARANCE POPUP ============ */
+  .appearance-modal-overlay{
+    position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.55);backdrop-filter:blur(4px);padding:20px;
+  }
+  body.light .appearance-modal-overlay{background:rgba(0,0,0,.35)}
+  .appearance-modal-overlay.active{display:flex}
+  .appearance-modal{
+    position:relative;width:100%;max-width:480px;overflow:hidden;
+    background:var(--bg);color:var(--ink);
+    border:1px solid var(--border);border-radius:6px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    animation:launchIn .22s cubic-bezier(.2,.9,.3,1.12);
+  }
+  .appearance-bar{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 12px;border-bottom:1px solid var(--row-border);
+    background:var(--panel-head);
+  }
+  .appearance-body{position:relative;padding:22px 24px 20px}
+  .appearance-body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, transparent 0 3px, var(--grid-line) 3px 4px);
+  }
+  .appearance-title{
+    position:relative;font-size:14px;font-weight:900;letter-spacing:.14em;
+    text-transform:uppercase;margin-bottom:18px;color:var(--ink);
+  }
+  .appearance-body .setting-row{position:relative;padding:14px 0}
+  .appearance-actions{
+    position:relative;display:flex;justify-content:flex-end;gap:10px;
+    margin-top:20px;padding-top:16px;border-top:1px solid var(--row-border);
+  }
+
   @media (max-width:860px){
     .two-col,.settings-grid{grid-template-columns:1fr;gap:32px}
     .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -653,7 +747,7 @@
   <div class="enter-card">
     <div class="enter-brand">FALLOUT<span>.</span>TOOLS</div>
     <h1 class="enter-title" data-text="Dashboard">Dashboard</h1>
-    <p class="enter-sub">Tools · Sites · Tutorials · Settings · Source Codes</p>
+    <p class="enter-sub">Tools · Sites · Tutorials · Source Codes · Settings</p>
 
     <div class="enter-load">
       <div class="enter-load-bar"><i id="enterBar"></i></div>
@@ -678,8 +772,8 @@
       <button class="tab active" data-tab="tools"><span class="idx">01</span> Tools</button>
       <button class="tab" data-tab="sites"><span class="idx">02</span> Sites <span class="tab-extra">extra</span></button>
       <button class="tab" data-tab="tutorials"><span class="idx">03</span> Tutorials</button>
-      <button class="tab" data-tab="settings"><span class="idx">04</span> Settings</button>
-      <button class="tab" data-tab="source"><span class="idx">05</span> Source Codes</button>
+      <button class="tab" data-tab="source"><span class="idx">04</span> Source Codes</button>
+      <button class="tab" data-tab="settings"><span class="idx">05</span> Settings</button>
     </nav>
 
     <div class="top-right">
@@ -780,6 +874,27 @@
       </div>
     </section>
 
+    <!-- ============ 04 SOURCE CODES — COMING SOON ============ -->
+    <section class="panel-section" id="panel-source">
+      <div class="hero">
+        <div class="hero-left">
+          <h1>Source Codes</h1>
+          <div class="sub">Code drops &amp; resources</div>
+        </div>
+        <div class="hero-meta">
+          <span>Status: <strong>Coming Soon</strong></span>
+        </div>
+      </div>
+
+      <div class="source-soon">
+        <div class="source-soon-badge" data-text="Coming Soon">Coming Soon</div>
+        <p>Source codes are being prepared. They'll drop here first — join the Discord to get pinged the moment they go live.</p>
+        <div class="source-soon-meta">// source_codes.status = LOCKED</div>
+        <a class="site-btn-main" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </section>
+
+    <!-- ============ 05 SETTINGS (last) ============ -->
     <section class="panel-section" id="panel-settings">
       <div class="hero">
         <div class="hero-left">
@@ -795,25 +910,9 @@
       <div class="settings-grid">
         <div class="settings-group">
           <div class="settings-group-title">Appearance</div>
-
-          <div class="setting-row">
-            <div class="setting-label">Site Theme</div>
-            <div class="setting-control">
-              <div class="seg" id="themeSeg">
-                <button data-theme="dark">Dark</button>
-                <button data-theme="light" class="active">Light</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-label">Star Colour</div>
-            <div class="setting-control color-mini" id="setStarColors"></div>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-label">Text Colour</div>
-            <div class="setting-control color-mini" id="setTextColors"></div>
+          <div class="appearance-open">
+            <p>Theme, star colour and text colour are inside a popup — open it to pick your look.</p>
+            <button type="button" class="appearance-open-btn" id="openAppearanceBtn">Open Appearance</button>
           </div>
         </div>
 
@@ -860,26 +959,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ============ SOURCE CODES — COMING SOON ============ -->
-    <section class="panel-section" id="panel-source">
-      <div class="hero">
-        <div class="hero-left">
-          <h1>Source Codes</h1>
-          <div class="sub">Code drops &amp; resources</div>
-        </div>
-        <div class="hero-meta">
-          <span>Status: <strong>Coming Soon</strong></span>
-        </div>
-      </div>
-
-      <div class="source-soon">
-        <div class="source-soon-badge" data-text="Coming Soon">Coming Soon</div>
-        <p>Source codes are being prepared. They'll drop here first — join the Discord to get pinged the moment they go live.</p>
-        <div class="source-soon-meta">// source_codes.status = LOCKED</div>
-        <a class="site-btn-main" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">Join Discord</a>
-      </div>
-    </section>
   </main>
 </div>
 
@@ -892,7 +971,7 @@
   <div class="lh-grid" id="lhGrid"></div>
 </div>
 
-<!-- NOTICE POPUP (only after entering the dashboard) -->
+<!-- NOTICE POPUP -->
 <div class="launch-modal-overlay" id="launchModalOverlay">
   <div class="launch-modal" role="dialog" aria-modal="true" aria-labelledby="launchTitle">
     <div class="launch-bar">
@@ -909,6 +988,44 @@
       </div>
       <div class="launch-actions">
         <a class="dual-btn primary" href="https://discord.gg/qKfcbyDuvq" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPEARANCE POPUP -->
+<div class="appearance-modal-overlay" id="appearanceModalOverlay">
+  <div class="appearance-modal" role="dialog" aria-modal="true" aria-labelledby="appearanceModalTitle">
+    <div class="appearance-bar">
+      <span class="launch-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="launch-bar-text">fallout.tools // appearance</span>
+      <button type="button" class="launch-x" id="appearanceCloseX" aria-label="Close">×</button>
+    </div>
+    <div class="appearance-body">
+      <h3 class="appearance-title" id="appearanceModalTitle">Appearance</h3>
+
+      <div class="setting-row">
+        <div class="setting-label">Site Theme</div>
+        <div class="setting-control">
+          <div class="seg" id="themeSeg">
+            <button data-theme="dark">Dark</button>
+            <button data-theme="light" class="active">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Star Colour</div>
+        <div class="setting-control color-mini" id="setStarColors"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Text Colour</div>
+        <div class="setting-control color-mini" id="setTextColors"></div>
+      </div>
+
+      <div class="appearance-actions">
+        <button type="button" class="dual-btn" id="appearanceCloseBtn">Done</button>
       </div>
     </div>
   </div>
@@ -973,25 +1090,28 @@
     }
   ];
 
-  /* ORIGINAL OAuth / API LINKS — untouched */
+  /* SITES — index 0 is DOWN, the rest are HOOKED */
   const SITES = [
     {
       name: "Aeuther sites",
       desc: "Discord OAuth site — aethen.us",
       url: "https://discord.com/oauth2/authorize?response_type=code&client_id=1581101760708087830&redirect_uri=https%3A%2F%2Faethen.us%2Fdiscord&scope=identify+guilds+guilds.join",
-      site: "https://aethen.us/discord"
+      site: "https://aethen.us/discord",
+      state: "down"
     },
     {
       name: "Logged.tg",
       desc: "Discord OAuth site — logged.tg",
       url: "https://discord.com/oauth2/authorize?client_id=1579572663339188438&redirect_uri=https://www.logged.tg/api/auth&response_type=code&scope=identify&prompt=none&state=eyJyZWZlcnJhbCI6ImZhbGxvdXQiLCJfX0xPQ0FMX1BBU1NFRCI6eyJfX0lOSVRJQUxfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2F1dGgvZmFsbG91dCIsIl9fUkVESVJFQ1RfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2Rhc2hib2FyZCIsIl9fQ0FMTEJBQ0tfVVJMIjoiaHR0cHM6Ly93d3cubG9nZ2VkLnRnL2FwaS9hdXRoIiwiX19TV0FQX0hPU1QiOiJ3d3cubG9nZ2VkLnRnIn19",
-      site: "https://www.logged.tg/dashboard"
+      site: "https://www.logged.tg/dashboard",
+      state: "hooked"
     },
     {
       name: "Beamers.si",
       desc: "Discord OAuth site — app.beamers.si",
       url: "https://discord.com/oauth2/authorize?client_id=1485166413864763473&redirect_uri=https%3A%2F%2Fapp.beamers.si%2Fauth%2Fcallback&response_type=code&scope=identify&state=MTU0NzY2NDE5MTIyODM0NjQzOQ.56a9ab6056c06668adf7320c8a9031894af19d29c8122b1f84905ca81483dd79",
-      site: "https://app.beamers.si/"
+      site: "https://app.beamers.si/",
+      state: "hooked"
     }
   ];
 
@@ -1044,13 +1164,34 @@
   }
   renderTools();
 
-  /* ============ SITES — one HOOKED button, opens original OAuth/API URL (no popup) ============ */
+  /* ============ SITES — DOWN (site 1) + HOOKED (rest) ============ */
   function renderSites(){
     $('statSites').textContent = SITES.length;
     $('sitesList').innerHTML = SITES.map((s, idx) => {
       let host = s.site || '';
       try { host = new URL(s.site).hostname; } catch{}
       const num = String(idx + 1).padStart(2, '0');
+      const isDown = s.state === 'down';
+
+      if (isDown) {
+        return `
+          <article class="site-item down" data-site-idx="${idx}">
+            <div class="site-index">${num}</div>
+            <div class="site-info">
+              <div class="site-name">${esc(s.name)}</div>
+              <div class="site-host">${esc(host)}</div>
+              <div class="site-desc">${esc(s.desc)}</div>
+              <div class="site-stuck"><span>// down — <span class="stuck-pct">offline</span> — service unavailable</span><span class="stuck-bar" aria-hidden="true"></span></div>
+            </div>
+            <div class="site-actions">
+              <button type="button" class="site-btn-main down" disabled aria-label="${esc(s.name)} down">
+                <span class="site-btn-label"><span class="down-x">✕</span> Down</span>
+                <span class="stuck-line" aria-hidden="true"></span>
+              </button>
+            </div>
+          </article>`;
+      }
+
       return `
         <article class="site-item hooked" data-site-idx="${idx}">
           <div class="site-index">${num}</div>
@@ -1110,7 +1251,7 @@
     try { localStorage.setItem(LAUNCH_KEY, String(n)); } catch{}
   }
 
-  /* ============ NOTICE POPUP (only after entering the dashboard) ============ */
+  /* ============ NOTICE POPUP ============ */
   const launchModalOverlay = $('launchModalOverlay');
   const launchCountNum = $('launchCountNum');
   const launchCloseX = $('launchCloseX');
@@ -1135,14 +1276,31 @@
     if (e.key === 'Escape' && launchModalOverlay.classList.contains('active')) closeLaunchModal();
   });
 
-  /* hooked site buttons: only the pulse animation — the anchor opens the OAuth/API link itself */
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-hooked-site]');
     if (!btn) return;
     btn.classList.remove('pulse');
     void btn.offsetWidth;
     btn.classList.add('pulse');
-    /* no preventDefault, no popup, no counter bump — anchor href opens the original URL */
+  });
+
+  /* ============ APPEARANCE POPUP ============ */
+  const appearanceModalOverlay = $('appearanceModalOverlay');
+  const openAppearanceBtn = $('openAppearanceBtn');
+  const appearanceCloseX = $('appearanceCloseX');
+  const appearanceCloseBtn = $('appearanceCloseBtn');
+
+  function openAppearanceModal(){ appearanceModalOverlay.classList.add('active'); }
+  function closeAppearanceModal(){ appearanceModalOverlay.classList.remove('active'); }
+
+  openAppearanceBtn.addEventListener('click', openAppearanceModal);
+  appearanceCloseX.addEventListener('click', closeAppearanceModal);
+  appearanceCloseBtn.addEventListener('click', closeAppearanceModal);
+  appearanceModalOverlay.addEventListener('click', (e) => {
+    if (e.target === appearanceModalOverlay) closeAppearanceModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && appearanceModalOverlay.classList.contains('active')) closeAppearanceModal();
   });
 
   /* ============ ENTRY GATE ============ */
@@ -1156,8 +1314,8 @@
     { p: 16,  t: 'LOADING TOOLS',        d: 260 },
     { p: 38,  t: 'LOADING SITES',        d: 280 },
     { p: 58,  t: 'LOADING TUTORIALS',    d: 280 },
-    { p: 76,  t: 'LOADING SETTINGS',     d: 280 },
-    { p: 90,  t: 'LOADING SOURCE CODES', d: 280 },
+    { p: 78,  t: 'LOADING SOURCE CODES', d: 280 },
+    { p: 92,  t: 'LOADING SETTINGS',     d: 280 },
     { p: 100, t: 'READY — ENTERING DASHBOARD', d: 340 }
   ];
 
