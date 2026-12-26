@@ -686,7 +686,7 @@
   .launch-actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .launch-actions .dual-btn.primary{flex:1;min-width:150px}
 
-  /* ============ APPEARANCE POPUP ============ */
+  /* ============ APPEARANCE / ONBOARDING POPUP ============ */
   .appearance-modal-overlay{
     position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
     background:rgba(0,0,0,.55);backdrop-filter:blur(4px);padding:20px;
@@ -700,6 +700,7 @@
     box-shadow:0 30px 80px rgba(0,0,0,.55);
     animation:launchIn .22s cubic-bezier(.2,.9,.3,1.12);
   }
+  .appearance-modal{max-height:calc(100vh - 40px);overflow-y:auto}
   .appearance-bar{
     display:flex;align-items:center;gap:10px;
     padding:9px 12px;border-bottom:1px solid var(--row-border);
@@ -713,6 +714,10 @@
   .appearance-title{
     position:relative;font-size:14px;font-weight:900;letter-spacing:.14em;
     text-transform:uppercase;margin-bottom:18px;color:var(--ink);
+  }
+  .onboard-desc{
+    position:relative;font-size:12px;line-height:1.55;color:var(--muted);
+    margin:-6px 0 14px;max-width:420px;
   }
   .appearance-body .setting-row{position:relative;padding:14px 0}
   .appearance-actions{
@@ -993,6 +998,56 @@
   </div>
 </div>
 
+<!-- ============ FIRST-RUN ONBOARDING POPUP ============ -->
+<div class="appearance-modal-overlay" id="onboardOverlay">
+  <div class="appearance-modal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <div class="appearance-bar">
+      <span class="launch-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="launch-bar-text">fallout.tools // quick setup</span>
+      <button type="button" class="launch-x" id="onboardCloseX" aria-label="Close">×</button>
+    </div>
+    <div class="appearance-body">
+      <h3 class="appearance-title" id="onboardTitle">Make It Yours</h3>
+      <p class="onboard-desc">Pick your theme, text colour and mouse trail. It's saved on this device, so you won't be asked again.</p>
+
+      <div class="setting-row">
+        <div class="setting-label">Site Theme</div>
+        <div class="setting-control">
+          <div class="seg" id="onboardThemeSeg">
+            <button type="button" data-theme="dark">Dark</button>
+            <button type="button" data-theme="light" class="active">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Star Colour</div>
+        <div class="setting-control color-mini" id="onboardStarColors"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Text Colour</div>
+        <div class="setting-control color-mini" id="onboardTextColors"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Mouse Trail</div>
+        <label class="switch"><input type="checkbox" id="onboardCursorToggle" checked><span></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Mouse Trail Thickness <span class="val" id="onboardTrailVal">100%</span></div>
+        <input type="range" id="onboardTrailSlider" min="0" max="200" step="10" value="100">
+      </div>
+
+      <div class="appearance-actions">
+        <button type="button" class="dual-btn" id="onboardSkipBtn">Skip</button>
+        <button type="button" class="dual-btn primary" id="onboardSaveBtn">Save &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- APPEARANCE POPUP -->
 <div class="appearance-modal-overlay" id="appearanceModalOverlay">
   <div class="appearance-modal" role="dialog" aria-modal="true" aria-labelledby="appearanceModalTitle">
@@ -1056,7 +1111,7 @@
       num: "01",
       name: "Cookie refresher Tool",
       desc: "Refresh and keep session cookies alive — opens the airo.ai refresher dashboard with live cookie rotation.",
-      url: "https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6dnhmTjNmSEtCLXVL",
+      url: "https://airo.ai/share/OG5mbnF3MmVwcTpjMzU6dnhmTjNmSEtCLXVLQ",
       tag: "AIRO",
       actionLabel: "Launch",
       meta: "AUTO-REFRESH / SESSION KEEPER"
@@ -1303,6 +1358,70 @@
     if (e.key === 'Escape' && appearanceModalOverlay.classList.contains('active')) closeAppearanceModal();
   });
 
+  /* ============ FIRST-RUN ONBOARDING ============ */
+  const ONBOARD_KEY = 'fb-onboarded-v1';
+  const onboardOverlay = $('onboardOverlay');
+  let pendingLaunchCount = 0;
+
+  function isOnboarded(){
+    try { return localStorage.getItem(ONBOARD_KEY) === '1'; } catch { return false; }
+  }
+  function markOnboarded(){
+    try { localStorage.setItem(ONBOARD_KEY, '1'); } catch{}
+  }
+
+  function syncOnboardUI(){
+    const prof = currentProfile();
+    $('onboardCursorToggle').checked = !!prof.cursor;
+    $('onboardTrailSlider').value = prof.trail;
+    $('onboardTrailVal').textContent = prof.trail + '%';
+    const isLight = STATE.theme === 'light';
+    document.querySelectorAll('#onboardThemeSeg button').forEach(b => {
+      b.classList.toggle('active', (b.dataset.theme === 'light') === isLight);
+    });
+    refreshColorUI();
+  }
+
+  function openOnboard(count){
+    pendingLaunchCount = count;
+    syncOnboardUI();
+    onboardOverlay.classList.add('active');
+    setTimeout(() => { try { $('onboardSaveBtn').focus(); } catch{} }, 40);
+  }
+
+  function completeOnboard(){
+    markOnboarded();
+    saveSettings();
+    onboardOverlay.classList.remove('active');
+    openLaunchModal(pendingLaunchCount);
+  }
+
+  $('onboardThemeSeg').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => applyTheme(b.dataset.theme));
+  });
+  $('onboardCursorToggle').addEventListener('change', (e) => {
+    currentProfile().cursor = e.target.checked;
+    saveSettings();
+    $('cursorToggle').checked = e.target.checked;
+    if (!e.target.checked) clearTrail();
+  });
+  $('onboardTrailSlider').addEventListener('input', (e) => {
+    currentProfile().trail = +e.target.value;
+    $('onboardTrailVal').textContent = currentProfile().trail + '%';
+    saveSettings();
+    $('trailSlider').value = currentProfile().trail;
+    $('trailVal').textContent = currentProfile().trail + '%';
+  });
+  $('onboardSaveBtn').addEventListener('click', completeOnboard);
+  $('onboardSkipBtn').addEventListener('click', completeOnboard);
+  $('onboardCloseX').addEventListener('click', completeOnboard);
+  onboardOverlay.addEventListener('click', (e) => {
+    if (e.target === onboardOverlay) completeOnboard();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && onboardOverlay.classList.contains('active')) completeOnboard();
+  });
+
   /* ============ ENTRY GATE ============ */
   const enterOverlay = $('enterOverlay');
   const enterBtn = $('enterBtn');
@@ -1340,7 +1459,8 @@
     writeLaunchCount(count);
     setTimeout(() => {
       enterOverlay.style.display = 'none';
-      openLaunchModal(count);
+      if (!isOnboarded()) openOnboard(count);
+      else openLaunchModal(count);
     }, 560);
   }
 
@@ -1386,6 +1506,7 @@
   ];
 
   function buildSwatches(container, options, current, onPick){
+    if (!container) return;
     container.innerHTML = '';
     options.forEach(opt => {
       const b = document.createElement('button');
@@ -1406,12 +1527,12 @@
 
   function refreshColorUI(){
     const prof = currentProfile();
-    buildSwatches($('setStarColors'), STAR_OPTIONS, prof.starColor, (id) => {
-      currentProfile().starColor = id; saveSettings(); refreshColorUI();
-    });
-    buildSwatches($('setTextColors'), TEXT_OPTIONS, prof.textColor, (id) => {
-      currentProfile().textColor = id; saveSettings(); applyTextColor(); refreshColorUI();
-    });
+    const pickStar = (id) => { currentProfile().starColor = id; saveSettings(); refreshColorUI(); };
+    const pickText = (id) => { currentProfile().textColor = id; saveSettings(); applyTextColor(); refreshColorUI(); };
+    buildSwatches($('setStarColors'), STAR_OPTIONS, prof.starColor, pickStar);
+    buildSwatches($('setTextColors'), TEXT_OPTIONS, prof.textColor, pickText);
+    buildSwatches($('onboardStarColors'), STAR_OPTIONS, prof.starColor, pickStar);
+    buildSwatches($('onboardTextColors'), TEXT_OPTIONS, prof.textColor, pickText);
   }
 
   function applyTextColor(){
@@ -1424,7 +1545,7 @@
     STATE.theme = theme === 'light' ? 'light' : 'dark';
     const isLight = STATE.theme === 'light';
     document.body.classList.toggle('light', isLight);
-    $('themeSeg').querySelectorAll('button').forEach(b => {
+    document.querySelectorAll('#themeSeg button, #onboardThemeSeg button').forEach(b => {
       b.classList.toggle('active', (b.dataset.theme === 'light') === isLight);
     });
     $('settingsThemeTag').textContent = isLight ? 'Light' : 'Dark';
@@ -1507,6 +1628,7 @@
     try {
       localStorage.removeItem(SETTINGS_KEY);
       localStorage.removeItem(LAUNCH_KEY);
+      localStorage.removeItem(ONBOARD_KEY);
     } catch{}
     location.reload();
   });
